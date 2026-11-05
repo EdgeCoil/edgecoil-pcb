@@ -27,6 +27,8 @@ from collections import Counter
 
 import pcbnew
 
+from .geom import is_key_switch
+
 # 2.5.0 since 2026-11-02: it stops once the score stops improving and still writes the SES, naming the
 # connections it left; 2.1.0 went on passing until killed and left nothing to inspect. Frozen boards
 # replay routing.json and never run it.
@@ -308,7 +310,7 @@ def crowded_pins(board):
         if (not pins or any(p.IsOnLayer(pcbnew.F_Paste) for p in pins)
                 or any(p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD for p in fp.Pads())):
             continue
-        switch = fp.GetFPIDAsString().startswith("Button_Switch_Keyboard:")
+        switch = is_key_switch(fp)
         layers = (pcbnew.F_Cu, pcbnew.B_Cu) if switch else (pcbnew.B_Cu if fp.GetLayer() == pcbnew.F_Cu else pcbnew.F_Cu,)
         pitch = pcbnew.FromMM(2.6)
         for pad in pins:

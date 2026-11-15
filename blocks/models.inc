@@ -240,14 +240,18 @@ Bin vin gnd I = (V(vout,gnd)*max(V(il,gnd),0)/(max(V(vin,gnd),1)*{eta}) + 22u) *
 .ends AP63200
 
 * ---------------- sim1: input parts (datasheets in the audit folder sim1/ds) ----------------
-* D1 SS56 (R+O, C18199169): 60 V; VF <= 0.70 V at 5 A (the 50-60 V column); IR <= 0.2 mA at 25 C. Fitted ~0.45 V at 0.2 A.
+* D1 SS56 (R+O, C18199169): 60 V; VF <= 0.70 V at 5 A (the 50-60 V column); IR <= 0.2 mA at 25 C. The model gives
+* 0.294 V at 0.2 A and 0.586 V at 5 A: a low-drop, typical fit (conservative for peaks, optimistic for headroom).
 .model DSS56 D(IS=2e-5 N=1.2 RS=0.04 BV=60 IBV=0.2m CJO=200p)
 * D3 SS34 (MDD, C8678): 40 V; VF <= 0.55 V at 3 A, its only guaranteed point. typ: ~0.34 V at 0.45 A; max: the
 * guaranteed 0.55 V reached already at 0.45 A (the USB budget's corner).
 .model DSS34T D(IS=5e-6 N=1.1 RS=0.03 BV=40 IBV=0.5m CJO=250p)
 .model DSS34M D(IS=1.4e-8 N=1.1 RS=0.05 BV=40 IBV=0.5m CJO=250p)
 * D2 SMAJ18CA (R+O, C19077539): bidirectional, VRWM 18 V, VBR 20.0-22.1 V at 1 mA, VC 29.2 V at IPP 13.7 A (10/1000 us):
-* dynamic R (29.2 - 22.1)/13.7 = 0.52 ohm. Two junctions back to back; bv sets the corner.
+* dynamic R (29.2 - 22.1)/13.7 = 0.52 ohm. Two junctions back to back; bv sets the corner, BUT the clamp sits ~0.55 V
+* above bv (the forward junction in series): bv 20 gives 20.55 V at 1 mA and bv 22.1 gives 30.25 V at 13.7 A (measured
+* in ngspice, review 2026-11-16). For the datasheet's VBR, pass bv = VBR - 0.55. The Lite's sim passed 20.0-22.1, so
+* its TVS sat 0.55 V high; it never reached the TVS (worst +VIN_F 19.3 V), which still holds against the true 20.0 V.
 .subckt TVSBI a k params: bv=21
 D1 a m DTVSB
 D2 k m DTVSB

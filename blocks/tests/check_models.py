@@ -208,7 +208,7 @@ XD2 vin_fB 0 TVSBI bv=21
 D1 vin_fB vinB DSS56
 XC1 vinB 0 MLCC c0=10u v0=12 m=1.5 k=1 esr=5m vop=12""",
         stim="""* 16 V hot-plugged at 10 us through 0.3 m of cable (0.2 ohm, 0.3 uH), 50 mA load; then the supply reversed
-* (-16 V) at 2 ms: D1 blocks it, D2 clamps +VIN_F
+* (-16 V) at 2 ms: D1 blocks it (16 V is under D2's 18 V standoff: D2 does not conduct)
 VsA sA 0 PWL(0 0 10u 0 10.1u 16 2m 16 2.001m -16)
 VsB sB 0 PWL(0 0 10u 0 10.1u 16 2m 16 2.001m -16)
 RsA sA s1A 0.2

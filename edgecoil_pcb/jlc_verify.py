@@ -253,7 +253,7 @@ def main(paths):
         x0, y0, rot = jlc_place(lcsc, 0.0, 0.0, 0.0, fp.GetFPIDAsString().split(":")[-1])
         bad += bool(problems)
         print(f"{'BAD' if problems else 'ok '} {lcsc:>10} rot {rot:>3.0f} off ({x0:.3f},{y0:.3f}) {fp.GetReference():>4} "
-              f"{fp.GetFPIDAsString().split(':')[1][:34]:34} [{package[:30]}] pads {worst:.2f} centre {max(centre):.3f}"
+              f"{fp.GetFPIDAsString().split(':')[-1][:34]:34} [{package[:30]}] pads {worst:.2f} centre {max(centre):.3f}"
               + (f"  {'; '.join(problems)}" if problems else "") + (f"  ({'; '.join(notes)})" if notes else ""))
     return 1 if bad else 0
 

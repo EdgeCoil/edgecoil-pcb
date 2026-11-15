@@ -78,6 +78,22 @@ with tempfile.TemporaryDirectory() as tmp:
         d = mutated_block(os.path.join(tmp, label.split(": ")[1].replace(" ", "_")), name, change)
         cases.append((label, ["python3", "blocks/tests/drc_block.py", os.path.join(BLOCKS, name),
                               os.path.join(d, "block.json")]))
+    # jlc_parts with JLC's answer planted (no network): a Standard-only part must fail.
+    bom = os.path.join(tmp, "bom.csv")
+    open(bom, "w").write("Comment,Designator,Footprint,LCSC Part #\nS3,U1,X,C2913204\n")
+    stub = ("import sys; from edgecoil_pcb import jlc_parts as J; "
+            "r, f = J.check(sys.argv[1], 5, lambda c: {'componentCode': c, 'stockCount': 9999, "
+            "'componentLibraryType': 'expand', 'componentProductType': 2}); print(chr(10).join(f)); sys.exit(1 if f else 0)")
+    cases.append(("jlc_parts: a Standard-only module", ["python3", "-c", stub, bom]))
+    # viapad: a via planted in a pad of a board the block test builds (the LDO block, DRC_DUMP keeps it).
+    dump = os.path.join(tmp, "ldo-drc")
+    plant = ("import sys, pcbnew; b = pcbnew.LoadBoard(sys.argv[1]); "
+             "p = b.FindFootprintByReference('C1').Pads()[0]; v = pcbnew.PCB_VIA(b); v.SetPosition(p.GetPosition()); "
+             "v.SetWidth(pcbnew.FromMM(0.6)); v.SetDrill(pcbnew.FromMM(0.3)); v.SetNet(p.GetNet()); b.Add(v); "
+             "b.Save(sys.argv[1] + '.via.kicad_pcb')")
+    cases.append(("viapad: a via in C1's pad",
+                  ["bash", "-c", f"DRC_DUMP={dump} python3 blocks/tests/drc_block.py {os.path.join(BLOCKS, 'ldo-ldl1117')} >/dev/null 2>&1; "
+                                 f"python3 -c \"{plant}\" {dump}.kicad_pcb && python3 -m edgecoil_pcb.viapad {dump}.kicad_pcb.via.kicad_pcb"]))
     # check_models reads the blocks next to it, so it runs from a copy of the whole blocks tree.
     copy = os.path.join(tmp, "models", "blocks")
     shutil.copytree(BLOCKS, copy)
@@ -90,7 +106,8 @@ with tempfile.TemporaryDirectory() as tmp:
     # Each fault must be caught for its own reason, not by a crash: the expected words in the output.
     expect = {cases[0][0]: "reaches no pad", cases[1][0]: "needs library", cases[2][0]: "courtyard",
               cases[3][0]: "courtyard", cases[4][0]: "stale", cases[5][0]: "via_dangling",
-              cases[6][0]: "clearance", cases[7][0]: " BAD "}
+              cases[6][0]: "clearance", cases[7][0]: "Standard-only", cases[8][0]: "mask opening",
+              cases[9][0]: " BAD "}
     for label, cmd in cases:
         r = run(cmd)
         why = r.stdout + r.stderr

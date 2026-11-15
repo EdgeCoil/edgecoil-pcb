@@ -89,6 +89,29 @@ KiCad's: by number, or by anode/cathode where the libraries number them differen
 nine of nine planted errors. `jlc.PROVENANCE` records each check; the build warns about any part
 without one.
 
+## Before ordering, and simulating (from the wiegand-bridge Lite, 2026-11-16)
+
+- `python3 -m edgecoil_pcb.jlc_parts jlc-bom.csv [--boards 5]` asks JLC's parts search, live, for each
+  part's class, stock (fails under N boards' worth) and **`componentProductType` 2, "Standard only"**:
+  Economic PCBA refuses such a part, and the whole order must go Standard. JLC does not document the
+  field; it was inferred from four quoted modules (the S3-WROOM-1 and S3-MINI-1 were 2 and refused, the
+  C3-WROOM-02 and C6-WROOM-1 0 and accepted). The S3-MINI-1 passed every stock and class check and still
+  blocked the Lite's order.
+- `python3 -m edgecoil_pcb.viapad board.kicad_pcb [REF.PAD,...]` finds vias of **any** net in a pad's
+  solder-mask opening (via ring against the pad grown by its mask expansion, real shapes). KiCad DRC passes
+  a same-net via in a pad, and a check that looked only at GND vias let a +3V3 via sit in a capacitor's
+  paste pad on the Lite. Name the pads where vias are meant (a module's centre pads, an exposed pad). It
+  finds that via on the Lite's audit-round-3 board (0.284 mm², as measured then) and nothing on the
+  cec-bridge, the tune-buttons or the date-label-printer.
+- `python3 -m edgecoil_pcb.copper board.kicad_pcb outdir NET,NET,... [--paths paths.json]` writes the
+  routed copper of the named nets as SPICE (`cu.inc`) and the no-copper control (`lumped.inc`), with
+  effective R and shortest-path L between pad groups (`extract.txt`). Two or four layers (JLC04161H-7628);
+  the ground net ideal, every other net reduced (the Lite: 1 s against 4 minutes, same answer). It
+  reproduces the Lite's own extraction exactly.
+- `edgecoil_pcb.sim`: `run(path, deck)` returns each `.meas` result; `monte_carlo(corners, n, build,
+  outdir)` runs every corner's draws on three workers, seeded so a copper run and its lumped twin draw
+  the same parts.
+
 ## Licences
 
 Code: MIT. Circuit blocks: CERN-OHL-S-2.0. The toolkit ships no third-party symbol or footprint

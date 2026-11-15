@@ -67,7 +67,10 @@ class Block:
             dx, dy = _rot(p["at"][0], p["at"][1], rot)
             out.append(Part(refs.get(p["ref"], prefix + p["ref"]), lib(p["sym"]) if p["sym"] else p["sym"], lib(p["fp"]), p["value"],
                             {k: (self._net(v, nets, prefix) if v else "") for k, v in p["pins"].items()},
-                            (round(at[0] + dx, 6), round(at[1] + dy, 6)), (p["rot"] + rot) % 360,
+                            # a back part is set to rot and then flipped left-right (angle -> 180 - angle),
+                            # so turning the block by rot turns its stored angle the other way
+                            (round(at[0] + dx, 6), round(at[1] + dy, 6)),
+                            ((p["rot"] - rot) if p.get("side", "F") == "B" else (p["rot"] + rot)) % 360,
                             mpn=p.get("mpn", ""), note=p.get("note", ""), lcsc=p.get("lcsc", ""),
                             side=p.get("side", "F")))
         return out

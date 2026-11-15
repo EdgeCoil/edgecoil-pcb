@@ -181,6 +181,72 @@ Rc3 sclA 0 1meg
 Rc4 sdaA 0 1meg""",
         tran="2u 100m", compare=["v(xa.vrtc) v(vrtcB)", "i(V3A) i(V3B)"],
         planted=("R52 100 -> 1k", "R52 3v3 3v3_rtc {100*k_r52}", "R52 3v3 3v3_rtc {1000*k_r52}")),
+    # The wiegand-bridge Lite rev 3 blocks: the parts as the Lite's sim1 netlist (sim/board.py) writes them.
+    "buck-ap63200": dict(
+        block="XA v3A 0 vinA buck_ap63200",
+        flat="""XC2 vinB 0 MLCC c0=10u v0=12 m=1.5 k=1 esr=5m vop=12
+XU2 vinB v3B fbB 0 AP63200 vref=0.8 gp=18 wi=1.5e5 rsw=0.2 lind=6.8u tss=4m vuv=3.5
+R91 v3B fbB 47000
+R92 fbB 0 15000
+C47 v3B fbB 470p
+XC4 v3B 0 MLCC c0=20.2u v0=5 m=1.75 k=1 esr=4.7m vop=3.3
+XC5 v3B 0 MLCC c0=20.2u v0=5 m=1.75 k=1 esr=4.7m vop=3.3""",
+        stim="""* 12 V at 0.5 ms behind 0.2 ohm (the Lite's terminal source); 3V3 load 45 mA, a 350 mA burst at 8 ms in 1 us
+VsA sA 0 PWL(0 0 0.5m 0 0.501m 12)
+VsB sB 0 PWL(0 0 0.5m 0 0.501m 12)
+RsA sA vinA 0.2
+RsB sB vinB 0.2
+ILA v3A 0 PWL(0 0 6m 45m 8m 45m 8.001m 395m 10m 395m 10.001m 45m)
+ILB v3B 0 PWL(0 0 6m 45m 8m 45m 8.001m 395m 10m 395m 10.001m 45m)""",
+        tol_i=5e-5,
+        tran="50n 12m", compare=["v(v3A) v(v3B)", "v(xa.fb) v(fbB)", "i(VsA) i(VsB)"],
+        planted=("R92 15k -> 16k (3.31 -> 3.15 V)", "R92 fb gnd {r92}", "R92 fb gnd {r92*16/15}")),
+    "input-protect-12v": dict(
+        block="XA vinA 0 rawA input_protect_12v",
+        flat="""RF1 rawB vin_fB 0.15
+XD2 vin_fB 0 TVSBI bv=21
+D1 vin_fB vinB DSS56
+XC1 vinB 0 MLCC c0=10u v0=12 m=1.5 k=1 esr=5m vop=12""",
+        stim="""* 16 V hot-plugged at 10 us through 0.3 m of cable (0.2 ohm, 0.3 uH), 50 mA load; then the supply reversed
+* (-16 V) at 2 ms: D1 blocks it, D2 clamps +VIN_F
+VsA sA 0 PWL(0 0 10u 0 10.1u 16 2m 16 2.001m -16)
+VsB sB 0 PWL(0 0 10u 0 10.1u 16 2m 16 2.001m -16)
+RsA sA s1A 0.2
+RsB sB s1B 0.2
+LsA s1A rawA 0.3u
+LsB s1B rawB 0.3u
+RlA vinA 0 320
+RlB vinB 0 320""",
+        tran="5n 3m", compare=["v(vinA) v(vinB)", "v(xa.vin_f) v(vin_fB)", "i(VsA) i(VsB)"],
+        planted=("F1 0.15 -> 1.0 ohm", "RF1 vin_raw vin_f {rf1}", "RF1 vin_raw vin_f 1.0")),
+    "esp32-c6-wroom-1": dict(
+        block="XA v3A 0 enA io8A ilA esp32_c6_wroom_1",
+        flat="""XC11 v3B 0 MLCC c0=22u v0=2.5 m=1.6 k=1 esr=5m vop=3.3
+C12 v3B 0 100n
+R4 v3B enB 10000
+C13 enB 0 1u
+R5 v3B io9B 10000
+R90 v3B io8B 10000
+Cio9 io9B 0 2p
+Bmod v3B 0 I = V(ilB)*min(1, max(0, V(v3B) - 1))""",
+        stim="""* 3V3 up at 0.1 ms behind 0.1 ohm + 30 nH; EN held low through 1k (the Lite's R86) until 30 ms, then
+* released; 45 mA, a 350 mA burst at 40 ms in 1 us
+VsA sA 0 PWL(0 0 0.1m 0 0.2m 3.3)
+VsB sB 0 PWL(0 0 0.1m 0 0.2m 3.3)
+RsA sA s1A 0.1
+RsB sB s1B 0.1
+LsA s1A v3A 30n
+LsB s1B v3B 30n
+VeA rA 0 0
+VeB rB 0 0
+SwA enA rA ctl 0 SWR
+SwB enB rB ctl 0 SWR
+Vctl ctl 0 PWL(0 1 30m 1 30.01m 0)
+.model SWR SW(VT=0.5 VH=0.05 RON=1k ROFF=1e12)
+VlA ilA 0 PWL(0 45m 40m 45m 40.001m 395m 42m 395m 42.001m 45m)
+VlB ilB 0 PWL(0 45m 40m 45m 40.001m 395m 42m 395m 42.001m 45m)""",
+        tran="100n 45m", compare=["v(v3A) v(v3B)", "v(enA) v(enB)", "v(io8A) v(io8B)", "i(VsA) i(VsB)"],
+        planted=("C13 1u -> 100n (EN rise 10x faster)", "C13 en gnd 1u", "C13 en gnd 100n")),
 }
 CASES["ldo-ldl1117"]["planted"] = ("C4 22u -> 10u", "XC4 3v3 c4_esr MLCC c0=2.02e-05", "XC4 3v3 c4_esr MLCC c0=1.0e-05")
 

@@ -19,7 +19,7 @@ def write_project(cfg, name, path):
         "board": {"design_settings": {
             "defaults": {"board_outline_line_width": 0.1, "copper_line_width": 0.2, "copper_text_size_h": 1.5,
                          "silk_line_width": 0.15, "silk_text_size_h": 1.0, "silk_text_size_v": 1.0},
-            "rules": {"min_clearance": 0.2, "min_track_width": cfg.min_track_width, "min_via_diameter": 0.6,
+            "rules": {"min_clearance": cfg.min_clearance, "min_track_width": cfg.min_track_width, "min_via_diameter": 0.6,
                       "min_through_hole_diameter": MIN_DRILL, "min_copper_edge_clearance": 0.3,
                       "min_hole_to_hole": 0.25, "min_hole_clearance": 0.25, "min_silk_clearance": 0.0},
             "rule_severities": {"silk_overlap": "ignore", "silk_over_copper": "ignore",
@@ -32,11 +32,11 @@ def write_project(cfg, name, path):
         "meta": {"filename": os.path.basename(path), "version": 3},
         "net_settings": {
             "classes": [
-                {"name": "Default", "clearance": 0.2, "track_width": 0.25, "via_diameter": 0.6, "via_drill": 0.3,
+                {"name": "Default", "clearance": cfg.min_clearance, "track_width": 0.25, "via_diameter": 0.6, "via_drill": 0.3,
                  "diff_pair_width": 0.2, "diff_pair_gap": 0.25, "microvia_diameter": 0.3, "microvia_drill": 0.1,
                  "wire_width": 6, "bus_width": 12, "line_style": 0, "pcb_color": "rgba(0, 0, 0, 0.000)",
                  "schematic_color": "rgba(0, 0, 0, 0.000)", "priority": 2147483647},
-                {"name": "Power", "clearance": 0.2, "track_width": 0.4, "via_diameter": 0.8, "via_drill": 0.4,
+                {"name": "Power", "clearance": cfg.min_clearance, "track_width": 0.4, "via_diameter": 0.8, "via_drill": 0.4,
                  "diff_pair_width": 0.2, "diff_pair_gap": 0.25, "microvia_diameter": 0.3, "microvia_drill": 0.1,
                  "wire_width": 6, "bus_width": 12, "line_style": 0, "pcb_color": "rgba(0, 0, 0, 0.000)",
                  "schematic_color": "rgba(0, 0, 0, 0.000)", "priority": 0},

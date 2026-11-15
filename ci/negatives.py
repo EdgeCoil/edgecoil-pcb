@@ -58,6 +58,26 @@ with tempfile.TemporaryDirectory() as tmp:
     cases.append(("drc_block: two parts stacked",
                   ["python3", "blocks/tests/drc_block.py", os.path.join(BLOCKS, "ldo-ldl1117"),
                    os.path.join(d, "block.json")]))
+    # The wiegand-bridge Lite blocks: what drc_block lets a block declare must not let anything else through.
+    def drop_accepted(b):   # the buck's two accepted courtyard overlaps forgotten
+        b.pop("accepted_drc")
+
+    def stale_accepted(b):  # an accepted entry naming parts that do not overlap
+        b["accepted_drc"].append({"type": "courtyards_overlap", "items": ["Footprint C4", "Footprint U2"], "reason": "x"})
+
+    def unmark_escape(b):   # the port via that the board joins on another layer, no longer marked
+        for i in b["copper"]:
+            i.pop("escape", None)
+
+    def board_clearance(b):  # the block's own 0.15 mm clearance dropped: the toolkit's 0.2 mm applies
+        b.pop("min_clearance")
+    for label, name, change in (("drc_block: accepted overlaps dropped", "buck-ap63200", drop_accepted),
+                                ("drc_block: a stale accepted entry", "buck-ap63200", stale_accepted),
+                                ("drc_block: an escape via unmarked", "input-protect-12v", unmark_escape),
+                                ("drc_block: the block's clearance dropped", "rs485-thvd1420", board_clearance)):
+        d = mutated_block(os.path.join(tmp, label.split(": ")[1].replace(" ", "_")), name, change)
+        cases.append((label, ["python3", "blocks/tests/drc_block.py", os.path.join(BLOCKS, name),
+                              os.path.join(d, "block.json")]))
     # check_models reads the blocks next to it, so it runs from a copy of the whole blocks tree.
     copy = os.path.join(tmp, "models", "blocks")
     shutil.copytree(BLOCKS, copy)
@@ -69,7 +89,8 @@ with tempfile.TemporaryDirectory() as tmp:
 
     # Each fault must be caught for its own reason, not by a crash: the expected words in the output.
     expect = {cases[0][0]: "reaches no pad", cases[1][0]: "needs library", cases[2][0]: "courtyard",
-              cases[3][0]: " BAD "}
+              cases[3][0]: "courtyard", cases[4][0]: "stale", cases[5][0]: "via_dangling",
+              cases[6][0]: "clearance", cases[7][0]: " BAD "}
     for label, cmd in cases:
         r = run(cmd)
         why = r.stdout + r.stderr

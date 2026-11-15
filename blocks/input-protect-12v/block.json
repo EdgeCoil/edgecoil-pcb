@@ -1,0 +1,37 @@
+{
+"name": "input-protect-12v",
+"anchor": "D1",
+"source": "wiegand-bridge Lite rev 3 (EdgeCoil wiegand-bridge, hardware/lite, board as at 23feb1d: audit CLEAN round 7; routed-copper sim ebab2e5)",
+"ports": ["+VIN", "+VIN_RAW", "GND"],
+"internal": ["+VIN_F"],
+"local_libs": {"wb": "the wiegand-bridge board library (hardware/lib: wb.pretty, wb.kicad_sym; easyeda2kicad); carried in lib/"},
+"min_clearance": 0.15,
+"min_track_width": 0.3,
+"parts": [
+{"ref": "F1", "sym": "wb:JK-MSMD050-24V", "fp": "wb:F1812", "value": "0.5A 24V", "pins": {"1": "+VIN_RAW", "2": "+VIN_F"}, "at": [0.1, 10.7], "rot": 0.0, "mpn": "JK-mSMD050-24", "lcsc": "C516067", "side": "F"},
+{"ref": "D1", "sym": "wb:SS56_C18199169", "fp": "wb:SMA_L4.3-W2.6-LS5.0-RD", "value": "SS56", "pins": {"1": "+VIN", "2": "+VIN_F"}, "at": [0.0, 0.0], "rot": 90.0, "mpn": "SS56", "lcsc": "C18199169", "side": "F"},
+{"ref": "D2", "sym": "Device:D_TVS", "fp": "wb:SMA_L4.3-W2.6-LS5.0-BI", "value": "SMAJ18CA", "pins": {"1": "+VIN_F", "2": "GND"}, "at": [3.7, -1.2], "rot": 90.0, "mpn": "SMAJ18CA", "lcsc": "C19077539", "side": "F"},
+{"ref": "C1", "sym": "Device:C", "fp": "Capacitor_SMD:C_1206_3216Metric", "value": "10u", "pins": {"1": "+VIN", "2": "GND"}, "at": [0.1, -6.6], "rot": 0.0, "mpn": "", "lcsc": "C13585", "side": "F"}
+],
+"copper": [
+{"end": [-1251700, 2400000], "layer": "F.Cu", "locked": false, "net": "+VIN", "start": [-1313400, 2338300], "w": 500000},
+{"end": [-1251700, 2400000], "layer": "F.Cu", "locked": false, "net": "+VIN", "start": [10000, 2400000], "w": 500000},
+{"end": [-1313400, -5073200], "layer": "F.Cu", "locked": false, "net": "+VIN", "start": [-1375000, -5134800], "w": 500000},
+{"end": [-1313400, 2338300], "layer": "F.Cu", "locked": false, "net": "+VIN", "start": [-1313400, -5073200], "w": 500000},
+{"end": [-1375000, -5134800], "layer": "F.Cu", "locked": false, "net": "+VIN", "start": [-1375000, -6600000], "w": 500000},
+{"end": [1304700, 2433000], "layer": "F.Cu", "locked": false, "net": "+VIN", "start": [10000, 2400000], "w": 500000},
+{"d": 600000, "drill": 300000, "locked": false, "net": "+VIN", "via": [1407000, 2433000], "escape": true},
+{"end": [1251700, -2400000], "layer": "F.Cu", "locked": false, "net": "+VIN_F", "start": [-10000, -2400000], "w": 500000},
+{"end": [1251700, -2400000], "layer": "F.Cu", "locked": false, "net": "+VIN_F", "start": [2448300, -1203400], "w": 500000},
+{"end": [1950000, 8498800], "layer": "F.Cu", "locked": false, "net": "+VIN_F", "start": [1950000, 10700000], "w": 500000},
+{"end": [2448300, -1203400], "layer": "F.Cu", "locked": false, "net": "+VIN_F", "start": [2448300, 1200000], "w": 500000},
+{"end": [2448300, 1200000], "layer": "F.Cu", "locked": false, "net": "+VIN_F", "start": [2857000, 1200000], "w": 500000},
+{"end": [2857000, 1200000], "layer": "F.Cu", "locked": false, "net": "+VIN_F", "start": [2857000, 7591800], "w": 500000},
+{"end": [2857000, 1200000], "layer": "F.Cu", "locked": false, "net": "+VIN_F", "start": [3710000, 1200000], "w": 500000},
+{"end": [2857000, 7591800], "layer": "F.Cu", "locked": false, "net": "+VIN_F", "start": [1950000, 8498800], "w": 500000},
+{"end": [2924999, -6600000], "layer": "F.Cu", "locked": true, "net": "GND", "start": [1575000, -6600000], "w": 300000},
+{"end": [5162999, -3600000], "layer": "F.Cu", "locked": true, "net": "GND", "start": [3690000, -3600000], "w": 300000},
+{"d": 600000, "drill": 300000, "locked": true, "net": "GND", "via": [2924999, -6600000]},
+{"d": 600000, "drill": 300000, "locked": true, "net": "GND", "via": [5162999, -3600000]}
+]
+}

@@ -19,8 +19,6 @@
 {"end": [-1313400, -5073200], "layer": "F.Cu", "locked": false, "net": "+VIN", "start": [-1375000, -5134800], "w": 500000},
 {"end": [-1313400, 2338300], "layer": "F.Cu", "locked": false, "net": "+VIN", "start": [-1313400, -5073200], "w": 500000},
 {"end": [-1375000, -5134800], "layer": "F.Cu", "locked": false, "net": "+VIN", "start": [-1375000, -6600000], "w": 500000},
-{"end": [1304700, 2433000], "layer": "F.Cu", "locked": false, "net": "+VIN", "start": [10000, 2400000], "w": 500000},
-{"d": 600000, "drill": 300000, "locked": false, "net": "+VIN", "via": [1407000, 2433000], "escape": true},
 {"end": [1251700, -2400000], "layer": "F.Cu", "locked": false, "net": "+VIN_F", "start": [-10000, -2400000], "w": 500000},
 {"end": [1251700, -2400000], "layer": "F.Cu", "locked": false, "net": "+VIN_F", "start": [2448300, -1203400], "w": 500000},
 {"end": [1950000, 8498800], "layer": "F.Cu", "locked": false, "net": "+VIN_F", "start": [1950000, 10700000], "w": 500000},

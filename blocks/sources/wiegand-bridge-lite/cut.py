@@ -60,8 +60,14 @@ BLOCKS = [
       "_move": [("+3V3", (-12.75, 2.2), (-12.75, 3.125)), ("+3V3", (-12.75, 3.125), (-12.85, 3.425)),
                 ("+3V3", (-12.85, 3.425), (-11.5, 3.325))]}),
     ("buck-ap63200", "U2", "U2 R91 R92 C47 C2 C3 L1 C4 C5",
-     {"accepted_drc": [overlap("R91", "R92", 0.5), overlap("C47", "R92", 0.5)]}),
-    ("input-protect-12v", "D1", "F1 D1 D2 C1", {}),
+     {"accepted_drc": [overlap("R91", "R92", 0.5), overlap("C47", "R92", 0.5)],
+      # U2.4's ground run (route.py buck_ground: the input loop closed on F.Cu) runs via to via past U2.4's own via,
+      # so the cut left it whole with the board; both its ends are the block's (review B1)
+      "_move": [("GND", (0.95, -1.2), (3.2, -1.2)), ("GND", (2.1, -1.2), None)]}),
+    ("input-protect-12v", "D1", "F1 D1 D2 C1",
+     # the +VIN stub and via at D1.1 carry +VIN on In2 to the Lite's USB OR-ing diode (D3): the board's join, not
+     # the block's (review S4)
+     {"_drop": [("+VIN", (0.01, 2.4), (1.305, 2.433)), ("+VIN", (1.407, 2.433), None)]}),
     ("wiegand-reader-io", "U4",
      "U4 C16 U11 C41 D15 D16 "
      "R9 D5 C14 R11 R24 R25 Q3 R10 D6 C15 R12 R26 R27 Q4 "
@@ -133,22 +139,44 @@ def main(lite, root):
         rename = extra.get("_rename", {})
         c = blocks.cut(board_path, routing, set(refs), anchor, locked)
         a0 = board.FindFootprintByReference(anchor).GetPosition()
+        def board_pt(p):
+            return (round(a0.x + p[0] * 1e6), round(a0.y + p[1] * 1e6))
+
+        def same(i, net, p, q):   # a segment p-q, or a via at p (q None), within 2 um
+            near = lambda u, v: abs(u[0] - v[0]) <= 2000 and abs(u[1] - v[1]) <= 2000  # noqa: E731
+            if i["net"] != net:
+                return False
+            if q is None:
+                return "via" in i and near(i["via"], board_pt(p))
+            return "start" in i and ((near(i["start"], board_pt(p)) and near(i["end"], board_pt(q))) or
+                                     (near(i["start"], board_pt(q)) and near(i["end"], board_pt(p))))
         for net, p, q in extra.get("_move", ()):
-            ends = sorted([(round(a0.x + p[0] * 1e6), round(a0.y + p[1] * 1e6)), (round(a0.x + q[0] * 1e6), round(a0.y + q[1] * 1e6))])
             found = False
             for pool in (c.rest, c.rest_locked):
                 for i in list(pool):
-                    if "start" in i and i["net"] == net and sorted([tuple(i["start"]), tuple(i["end"])]) == [tuple(e) for e in ends]:
+                    if same(i, net, p, q):
                         pool.remove(i)
                         c.block.append(i)
                         found = True
             if not found:
-                raise SystemExit(f"{name}: _move {net} {p} {q}: no such segment left")
+                raise SystemExit(f"{name}: _move {net} {p} {q}: no such item left")
+        for net, p, q in extra.get("_drop", ()):
+            hit = [i for i in c.block if same(i, net, p, q)]
+            if not hit:
+                raise SystemExit(f"{name}: _drop {net} {p} {q}: not in the block")
+            for i in hit:
+                c.block.remove(i)
+                (c.rest_locked if i.get("locked") else c.rest).append(i)
+        # A track the block needs only part of stays with the board whole, and its part of the block's job is
+        # lost (buck-ap63200's U2.4 ground run, found by review after this was only printed): each must be moved
+        # into the block (_move) or left with a reason (_split_ok), or the cut fails.
+        open_split = [i for i in c.split if i not in c.block and not any(
+            same(i, net, p, q) for net, p, q in extra.get("_split_ok", ()))]
+        if open_split:
+            raise SystemExit(f"{name}: track(s) the block needs only part of, left to the board: "
+                             + "; ".join(f"{i['net']} {i['layer']} {i['start']} {i['end']}" for i in open_split)
+                             + ": _move them into the block or list them in _split_ok with a reason")
         routing, locked = c.rest, c.rest_locked   # the next block is cut from what is left, as the toolkit's own
-        if c.split:
-            print(f"{name}: {len(c.split)} track(s) the block needs only part of, left to the board:")
-            for i in c.split:
-                print(f"  {i['net']} {i['layer']} {i['start']} {i['end']}")
         a = board.FindFootprintByReference(anchor).GetPosition()
         rows = []
         for r in refs:

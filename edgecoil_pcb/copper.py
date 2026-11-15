@@ -6,7 +6,7 @@
                                    [--ground GND] [--inner-oz 0.5]
 
 From the wiegand-bridge Lite rev 3's sim1 extractor (itself from the room-sensor and cec-bridge ones), which
-it reproduces exactly (checked on the Lite: cu.inc, lumped.inc and extract.txt identical). For each net, a
+it reproduces (checked on the Lite: cu.inc, lumped.inc and extract.txt identical but for their header line). For each net, a
 network of every track segment (R and partial L), every via (one node per copper layer, the barrel split by
 layer spacing), every pad (joined to each track end whose round cap touches it, and to every pour island its
 shape touches), and each filled pour island as an ideal node. Copper at 20 C: outer 35 um (1 oz), inner
@@ -185,7 +185,6 @@ def extract(board_path, outdir, nets, paths=(), ground="GND", inner_oz=0.5):
     os.makedirs(outdir, exist_ok=True)
     T, HL, STACK, LAYERS = stackup(b, inner_oz)
     LNAME = {pcbnew.F_Cu: "F", pcbnew.In1_Cu: "I1", pcbnew.In2_Cu: "I2", pcbnew.B_Cu: "B"}
-    plane_layer = pcbnew.In1_Cu if len(LAYERS) == 4 else pcbnew.B_Cu
     DATA = {n: build(b, n, T, HL, STACK, LAYERS) for n in nets}
     rep = open(os.path.join(outdir, "extract.txt"), "w")
 
@@ -199,13 +198,7 @@ def extract(board_path, outdir, nets, paths=(), ground="GND", inner_oz=0.5):
         nodes, edges, padnode, segs, vias, zis = DATA[net]
         sn = safe(net)
         inv = {v: k for k, v in nodes.items()}
-        gnd0 = None
-        if net == ground:
-            gnd0 = max((z for z in zis if z[0] == plane_layer), key=lambda z: z[4])[3]
-
         def nn(i):
-            if i == gnd0:
-                return "0"
             k = inv[i]
             if k[0] == "pad":
                 return f"P{sn}_{safe(k[1])}_{safe(k[2])}" + ("" if len(padnode[(k[1], k[2])]) == 1 else f"_{padnode[(k[1], k[2])].index(i)}")
@@ -293,9 +286,14 @@ def extract(board_path, outdir, nets, paths=(), ground="GND", inner_oz=0.5):
     if paths:
         say("-- series paths (R: effective, every parallel path; L: partial, along the lowest-L path, mutuals ignored)")
     for net, a, c, note in paths:
+        if net not in DATA:
+            raise SystemExit(f"copper: path on {net}, which is not among the nets extracted")
         nodes, edges, padnode, *_ = DATA[net]
         a = [tuple(x.rsplit(".", 1)) for x in a]
         c = [tuple(x.rsplit(".", 1)) for x in c]
+        missing = [x for x in a + c if x not in padnode]
+        if missing:
+            raise SystemExit(f"copper: {net} has no pad {missing}")
         A = sum((padnode[x] for x in a), [])
         C = sum((padnode[x] for x in c), [])
         r = reff(len(nodes), edges, A, C)

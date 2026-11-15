@@ -125,9 +125,9 @@ repeatable:
    included. It fails, as it should, on a clearance cut to 0.05 mm and an overlapping courtyard. The
    build itself refuses copper KiCad would rename on save (a track touching only another net's pad
    silently becomes that net: found here by a planted track DRC never saw). **Until the Lite's blocks
-   (2026-11-16) this test ran on KiCad's default rules, not the toolkit's**: saving the filled board rewrote
-   its .kicad_pro. It now writes the project back after saving, and the seven earlier blocks stay clean
-   on the real rules. ci/negatives.py also plants a forgotten accepted entry, a stale one, an unmarked
+   (2026-11-16) a block's own clearance could not reach this test**: saving the filled board rewrites its
+   .kicad_pro, and the net classes came back at 0.2 mm. It now writes the project back after saving, as
+   the build does. The seven earlier blocks used the default rules and are unchanged. ci/negatives.py also plants a forgotten accepted entry, a stale one, an unmarked
    escape via and a dropped block clearance, and each must fail.
 4. **`python3 tests/check_models.py [block ...]`** runs each `model.inc` against the same parts written
    flat, as in the board simulation the device models were validated in: they agree to 1e-12 (the

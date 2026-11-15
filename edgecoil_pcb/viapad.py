@@ -38,8 +38,9 @@ def offenders(board, exempt=()):
     for v in board.GetTracks():
         if v.Type() != pcbnew.PCB_VIA_T:
             continue
-        ring = pcbnew.SHAPE_POLY_SET()
-        v.TransformShapeToPolygon(ring, pcbnew.F_Cu, 0, 5000, pcbnew.ERROR_OUTSIDE)
+        ring = pcbnew.SHAPE_POLY_SET()   # both outer rings (a padstack may size them differently)
+        for cu in (pcbnew.F_Cu, pcbnew.B_Cu):
+            v.TransformShapeToPolygon(ring, cu, 0, 5000, pcbnew.ERROR_OUTSIDE)
         for ref, p, poly in openings:
             if p.GetDrillSize().x > 0 and p.GetNetname() == v.GetNetname() and p.HitTest(v.GetPosition()):
                 continue

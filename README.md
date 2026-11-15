@@ -92,7 +92,7 @@ without one.
 ## Before ordering, and simulating (from the wiegand-bridge Lite, 2026-11-16)
 
 - `python3 -m edgecoil_pcb.jlc_parts jlc-bom.csv [--boards 5]` asks JLC's parts search, live, for each
-  part's class, stock (fails under N boards' worth) and **`componentProductType` 2, "Standard only"**:
+  part's class (reported), stock (fails under N boards' worth) and **`componentProductType` 2, "Standard only"**:
   Economic PCBA refuses such a part, and the whole order must go Standard. JLC does not document the
   field; it was inferred from four quoted modules (the S3-WROOM-1 and S3-MINI-1 were 2 and refused, the
   C3-WROOM-02 and C6-WROOM-1 0 and accepted). The S3-MINI-1 passed every stock and class check and still
@@ -107,7 +107,7 @@ without one.
   routed copper of the named nets as SPICE (`cu.inc`) and the no-copper control (`lumped.inc`), with
   effective R and shortest-path L between pad groups (`extract.txt`). Two or four layers (JLC04161H-7628);
   the ground net ideal, every other net reduced (the Lite: 1 s against 4 minutes, same answer). It
-  reproduces the Lite's own extraction exactly.
+  reproduces the Lite's own extraction (identical but for each file's header line).
 - `edgecoil_pcb.sim`: `run(path, deck)` returns each `.meas` result; `monte_carlo(corners, n, build,
   outdir)` runs every corner's draws on three workers, seeded so a copper run and its lumped twin draw
   the same parts.

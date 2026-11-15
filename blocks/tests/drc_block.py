@@ -16,7 +16,7 @@ board would.
 Also expected, and nothing else: a dangling escape (copper marked "escape": a track or via running from
 a block pad out to where a board joins it, matched by net and length or position), and each entry of
 the block's "accepted_drc" (a violation its source board's review accepted: {"type", "items": strings
-every one of which must appear in the violation's item descriptions, "reason"}). An accepted entry
+each of which must be one of the violation's item descriptions, or its start up to a space, "reason"}). An accepted entry
 that matches nothing fails the run, so the list cannot go stale.
 
 Exit 1 on any other violation. Needs KiCad 9 (pcbnew, kicad-cli) and KICAD_SYMBOL_DIR.
@@ -72,8 +72,9 @@ def main(block_dir, override=None, libs=None):
         board = pcbnew.LoadBoard(path)
         pcbnew.ZONE_FILLER(board).Fill(board.Zones())
         board.Save(path)
-        # Save() rewrites the .kicad_pro from KiCad's defaults (a board loaded alone has no project
-        # settings): write the toolkit's back, or DRC runs on KiCad's 0.2 mm, not the block's rules.
+        # Save() rewrites the .kicad_pro, and the net classes come back at 0.2 mm whatever the block's
+        # min_clearance (measured 2026-11-16: rs485-thvd1420 then fails five 0.15-0.19 mm clearances):
+        # write the toolkit's project back, as build() does after its own save.
         write_project(cfg, "drc", cfg.base("drc") + ".kicad_pro")
         rpt = os.path.join(d, "drc.json")
         subprocess.run(["kicad-cli", "pcb", "drc", "--format", "json", "--severity-all", "-o", rpt, path],
@@ -93,9 +94,11 @@ def main(block_dir, override=None, libs=None):
     used = set()
 
     def is_accepted(v):
-        text = " ".join(i["description"] for i in v.get("items", []))
+        # each string must be a whole item description, or its start up to a space ("Via [JP2_A]" for
+        # "Via [JP2_A] on F.Cu - B.Cu"): "Footprint C4" must not accept "Footprint C47"
+        descs = [i["description"] for i in v.get("items", [])]
         for k, a in enumerate(accepted):
-            if a["type"] == v["type"] and all(s in text for s in a["items"]):
+            if a["type"] == v["type"] and all(any(d == s or d.startswith(s + " ") for d in descs) for s in a["items"]):
                 used.add(k)
                 return True
         return False

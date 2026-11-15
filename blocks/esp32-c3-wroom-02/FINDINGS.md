@@ -4,7 +4,7 @@ Anchor U1 (the module's origin). **Copper extent: x −13.3 … 12.2 mm, y −6.
 
 ## Accepted, and carried by the block
 
-- **IO2 and IO8 must read high at reset**: R9 and R7, 10k to 3V3. IO9 is BOOT (SW2 to GND, with the
+- **IO2 and IO8 must read high at reset**: R9 and R7, 10k to 3V3. IO9 is BOOT (SW2 to GND, with the **Their 3V3 ends (R7.1, R9.1) have no block copper**: the source board's router joined them; a board must too (block.json `board_joins`, checked by selftest since 2026-11-16).
   chip's own 45k pull-up).
 - **EN**: R6 10k / C6 1u, so EN rises after 3V3; SW1 pulls it to GND (RESET).
 - **C5 10u at the module's 3V3 pin**, because the regulator's 22u may be far away (46 mm of track on

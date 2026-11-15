@@ -8,6 +8,8 @@
 "local_libs": {"wb": "the wiegand-bridge board library (hardware/lib: wb.pretty, wb.kicad_sym; easyeda2kicad); carried in lib/"},
 "min_clearance": 0.15,
 "min_track_width": 0.2,
+"board_joins": {"R68.1": "the termination's A end: on the Lite it runs from the terminal (J3.7); the board must join it to RS485_A on the bus side of R88"},
+"dru_rules": ["(rule \"jp2_hand_pad_pour\"\n  (condition \"A.Type == 'Pad' && A.memberOfFootprint('JP2') && B.Type == 'Zone'\")\n  (constraint clearance (min 0.4mm)))"],
 "accepted_drc": [{"type": "items_not_allowed", "items": ["Via [JP2_A]"], "reason": "the toolkit keeps vias 0.25 mm off a hand-soldered back part's pads; this one is 0.175 mm from JP2 pad 1, of its own net (JP2_A), tented, and 0.630 mm from pad 2 (RS485_B). Bridging pad 1 to it changes nothing; the Lite's own check (other-net copper and pour 0.4 mm off hand-soldered pads, audit.py section 7) passes it. Next revision: move it out of the margin"}],
 "parts": [
 {"ref": "U9", "sym": "wb:THVD1420DR", "fp": "wb:SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL", "value": "THVD1420", "pins": {"1": "RS485_RO", "2": "RS485_DE", "3": "RS485_DE", "4": "RS485_DI", "5": "GND", "6": "U9_A", "7": "U9_B", "8": "+3V3"}, "at": [0.0, 0.0], "rot": 180.0, "mpn": "THVD1420DR", "lcsc": "C3235215", "side": "F"},
@@ -18,7 +20,7 @@
 {"ref": "R75", "sym": "Device:R", "fp": "Resistor_SMD:R_0603_1608Metric", "value": "10k", "pins": {"1": "RS485_RO", "2": "+3V3"}, "at": [2.7, -9.9], "rot": 0.0, "mpn": "", "lcsc": "C25804", "side": "F"},
 {"ref": "R68", "sym": "Device:R", "fp": "Resistor_SMD:R_0603_1608Metric", "value": "120", "pins": {"1": "RS485_A", "2": "JP2_A"}, "at": [-0.9, 5.4], "rot": 0.0, "mpn": "", "lcsc": "C22787", "side": "F"},
 {"ref": "JP2", "sym": "Jumper:SolderJumper_2_Open", "fp": "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm", "value": "TERM", "pins": {"1": "JP2_A", "2": "RS485_B"}, "at": [-3.5, 8.1], "rot": 180.0, "mpn": "", "lcsc": "", "side": "B"},
-{"ref": "D19", "sym": "wb:PSM712-LF-T7", "fp": "wb:SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR", "value": "SM712", "pins": {"1": "RS485_A", "2": "RS485_B", "3": "GND"}, "at": [-12.85, -1.6], "rot": 0.0, "mpn": "SM712.TCT", "lcsc": "C32677", "side": "F"}
+{"ref": "D19", "sym": "wb:PSM712-LF-T7", "fp": "wb:SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR", "value": "SM712", "pins": {"1": "RS485_A", "2": "RS485_B", "3": "GND"}, "at": [-12.85, -1.6], "rot": 0.0, "mpn": "PSM712-LF-T7", "lcsc": "C32677", "side": "F"}
 ],
 "copper": [
 {"end": [-850000, 4500000], "layer": "In2.Cu", "locked": true, "net": "+3V3", "start": [-850000, -7900000], "w": 300000},

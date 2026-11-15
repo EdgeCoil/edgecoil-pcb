@@ -500,6 +500,32 @@ def selftest(block, cfg_libs=None, at=(60.0, 60.0)):
             if k == "cu" and not any(find(j) == find(i) for j, (kj, _) in enumerate(nodes) if kj == "pad"):
                 e = ends(o)[0]
                 problems.append(f"rot {rot}: {o.GetNetname()} copper at ({e.x / 1e6:.3f}, {e.y / 1e6:.3f}) reaches no pad")
+        if rot == 0:
+            # A pad on a port net that the block's copper never reaches, while the block does join other
+            # pads of that net, is a join the board must make: say so in block.json "board_joins"
+            # ({"REF.PAD": what the board must do}), or it is a cut that lost copper (the wiegand-bridge Lite's R4.1, fed through
+            # another block's capacitor). Ground is left out: the pours join it.
+            declared = set(block.data.get("board_joins", []))
+            seen = set()
+            for net in block.ports:
+                if net == "GND":
+                    continue
+                members = [i for i, (_, o) in enumerate(nodes) if o.GetNetname() == net]
+                wired = {find(i) for i in members if nodes[i][0] == "cu"}
+                if not wired:
+                    continue   # the block lays no copper on this net: every pad is the board's
+                for i in members:
+                    k, o = nodes[i]
+                    if k != "pad":
+                        continue
+                    name = f"{o.GetParentFootprint().GetReference()}.{o.GetNumber()}"
+                    if find(i) not in wired:
+                        seen.add(name)
+                        if name not in declared:
+                            problems.append(f"{net} pad {name} has no block copper while the block joins other "
+                                            f"{net} pads: a lost join, or list it in board_joins")
+            for name in sorted(declared - seen):
+                problems.append(f"board_joins names {name}, which the block's copper does reach (or no such port pad)")
     return problems
 
 

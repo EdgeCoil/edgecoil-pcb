@@ -13,10 +13,10 @@ joins block to block, so a new board's review covers the joins and whatever is n
 | [`efuse-tps25947`](efuse-tps25947/) | U4 | U4 TPS259474L eFuse, IN C21 1u + C22 100n, OUT C31 + C32 1u, EN/UVLO 75k/10k (R23, R24: on at 12 and 15 V only) + C23 100n, OVLO 150k/10k (R25, R26: 18.6-20 V), ILM 1k (R28) + TP3, dVdt 4.7n (C24), ITIMER 10n (C25), fail-safe enable Q1 2N7002 + Q2 AO3400A with R29, R34, R30, R35 | 88 items, 15 vias | GND, PEN, VBUS, VPO | DVDT, EFUSE_EN, ILM, ITIMER, OVLO, Q1_G, Q2_G |
 | [`buck-ap63203`](buck-ap63203/) | U5 | U5 AP63203WU 3.3 V buck, C41 100n + C40 4.7u 50 V X7R 1206 at VIN, L1 4.7u CKCSA4020, C42 100n bootstrap by pins 5/6, C43/C44 22u at L1 | 25 items, 5 vias | 3V3, GND, VBUS | BST, SW |
 | [`rtc-pcf85063a`](rtc-pcf85063a/) | U9 | U9 PCF85063A, Y1 32.768 kHz 7 pF, C50 100n, backup R52 100 Ω + D2 BAV170 (one element) into C51 (0.47 F 5.5 V coin EDLC footprint: optional, hand-fitted, hold-up a target), TP6 on VRTC | 18 items, 5 vias | 3V3, GND, SCL, SDA | 3V3_RTC, OSCI, OSCO, VRTC |
-| [`esp32-c6-wroom-1`](esp32-c6-wroom-1/) | U1 | U1 ESP32-C6-WROOM-1-N8 (four centre-pad GND vias, centre pads solid), C11 22u + C12 100n, EN RC (R4 10k, C13 1u), IO9/IO8 strap pull-ups (R5, R90 10k), BOOT (SW1) | 90 items, 20 vias | +3V3, GND, EN, IO2, IO8, USB_DN, USB_DP and the Lite's 11 named GPIOs | IO9 |
+| [`esp32-c6-wroom-1`](esp32-c6-wroom-1/) | U1 | U1 ESP32-C6-WROOM-1-N8 (four centre-pad GND vias, centre pads solid), C11 22u + C12 100n, EN RC (R4 10k, C13 1u), IO9/IO8 strap pull-ups (R5, R90 10k), BOOT (SW1) | 93 items, 20 vias | +3V3, GND, EN, IO8, USB_DN, USB_DP (IO0–IO7, IO10, IO11, IO15, IO18–IO23, RXD0, TXD0 optional) | IO9 |
 | [`buck-ap63200`](buck-ap63200/) | U2 | U2 AP63200WU adjustable 500 kHz buck, R91 47k / R92 15k (3.31 V) + C47 470p feed-forward, C2 10u 50 V 1206 at VIN, C3 100n bootstrap, L1 6.8u SWPA5040, C4/C5 22u | 40 items, 8 vias | +3V3, +VIN, GND | U2_BST, U2_FB, U2_SW |
 | [`input-protect-12v`](input-protect-12v/) | D1 | F1 0.5 A 24 V PTC, D2 SMAJ18CA bidirectional TVS ahead of D1 SS56 (series reverse polarity), C1 10u 50 V 1206 | 19 items, 3 vias | +VIN_RAW, +VIN, GND | +VIN_F |
-| [`wiegand-reader-io`](wiegand-reader-io/) | U4 | four bidirectional Wiegand/reader line cells (AO3400A drive, 1k, 5.1 V zener, 100p, 22k pull-up, gate 100 Ω + 4.7k), U4/U11 SN74LVC2G17 buffers + C16/C41, D15/D16 SM712 | 168 items, 23 vias | the four raw wires, four drive and four sense GPIOs, +3V3, +3V3_PU, GND | the four buffered nodes, four gates |
+| [`wiegand-reader-io`](wiegand-reader-io/) | U4 | four bidirectional Wiegand/reader line cells (AO3400A drive, 1k, 5.1 V zener, 100p, 22k pull-up, gate 100 Ω + 4.7k), U4/U11 SN74LVC2G17 buffers + C16/C41, D15/D16 SM712 | 166 items, 23 vias | the four raw wires, four drive and four sense GPIOs, +3V3, +3V3_PU, GND | the four buffered nodes, four gates |
 | [`rs485-thvd1420`](rs485-thvd1420/) | U9 | U9 THVD1420 (fail-safe, no bias), C37 100n, D19 SM712, R88/R89 10 Ω pulse-proof, R65 4.7k DE pull-down, R75 10k RO pull-up, R68 120 Ω + JP2 termination jumper (back) | 57 items, 12 vias | RS485_A/B/RO/DI/DE, +3V3, GND | JP2_A, U9_A, U9_B |
 
 **The last five come from the wiegand-bridge Lite rev 3** (four layers, 0.15 mm clearance: their block.json says
@@ -76,7 +76,10 @@ A block may also carry `"copper_layers": 4` (it has inner-layer copper: the boar
 `"min_track_width"` (its narrowest track: the board's own minimum must allow it), `"min_clearance"` (its source
 board's copper clearance: the board's own `Config.min_clearance` must allow it) and `"accepted_drc"` (DRC items its
 source board's review accepted, each with its reason: `drc_block` lets exactly those through, and fails on one that
-matches nothing). Copper items marked
+matches nothing) and `"board_joins"` ({"REF.PAD": what the board must do}: a pad on a port net that the block's copper
+does not reach while it joins other pads of that net. `selftest` fails on any such pad not listed, and on a listed one
+the copper does reach: added 2026-11-16 after the C6 block's review found an EN pull-up the cut had left unfed. It
+found three more in the earlier blocks, now listed). Copper items marked
 `"escape"` run from a pad out to where the board joins them (a fine-pitch part's pins, or a via the board picks
 up on another layer), so on the block alone they end on nothing.
 

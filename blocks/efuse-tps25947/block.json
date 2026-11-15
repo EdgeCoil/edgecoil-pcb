@@ -7,6 +7,7 @@
 "local_libs": {"lp": "a board library of LCSC/EasyEDA parts (easyeda2kicad); the parts by LCSC number in parts[]"},
 "min_track_width": 0.18,
 "dru_rules": ["(rule \"U4 fine pitch\"\n  (constraint clearance (min 0.14mm))\n  (condition \"A.Parent == 'U4' && B.Parent == 'U4'\"))"],
+"board_joins": {"C31.1": "C31.1's stub sits on the source board's 1.2 mm VPO run, which a segment-never-split cut left with the board (FINDINGS): the board lays VPO past C31"},
 "parts": [
 {"ref": "U4", "sym": "lp:TPS259474LRPWR", "fp": "lp:VQFN-10_L2.0-W2.0-P0.45-TL", "value": "TPS259474L", "pins": {"1": "EFUSE_EN", "2": "OVLO", "3": "", "4": "", "5": "VBUS", "6": "VPO", "7": "DVDT", "8": "GND", "9": "ILM", "10": "ITIMER"}, "at": [0.0, 0.0], "rot": 0, "mpn": "TPS259474LRPWR", "lcsc": "C2864845", "side": "F"},
 {"ref": "C21", "sym": "Device:C", "fp": "Capacitor_SMD:C_0805_2012Metric", "value": "1u", "pins": {"1": "VBUS", "2": "GND"}, "at": [0.7, -4.3], "rot": 0, "mpn": "", "lcsc": "C28323", "side": "F"},

@@ -4,6 +4,7 @@
 "ports": ["3V3", "GND", "IO0", "IO1", "IO10", "IO4", "IO5", "IO6", "RXD", "TXD", "USB_DN", "USB_DP"],
 "internal": ["EN", "IO2", "IO8", "IO9"],
 "optional_ports": ["IO3", "IO7"],
+"board_joins": {"R7.1": "the IO8 pull-up's 3V3: the source board's router joined it; a board must too", "R9.1": "the IO2 pull-up's 3V3: the source board's router joined it; a board must too"},
 "parts": [
 {"ref": "U1", "sym": "RF_Module:ESP32-C3-WROOM-02", "fp": "RF_Module:ESP32-C3-WROOM-02", "value": "ESP32-C3-WROOM-02-N4", "pins": {"1": "3V3", "2": "EN", "3": "IO4", "4": "IO5", "5": "IO6", "6": "IO7", "7": "IO8", "8": "IO9", "9": "GND", "10": "IO10", "11": "RXD", "12": "TXD", "13": "USB_DN", "14": "USB_DP", "15": "IO3", "16": "IO2", "17": "IO1", "18": "IO0", "19": "GND"}, "at": [0.0, 0.0], "rot": 0, "mpn": "ESP32-C3-WROOM-02-N4", "lcsc": "C2934560", "side": "F"},
 {"ref": "C5", "sym": "Device:C", "fp": "Capacitor_SMD:C_0603_1608Metric", "value": "10u", "pins": {"1": "3V3", "2": "GND"}, "at": [-11.8, -4.8], "rot": 90, "mpn": "", "lcsc": "C19702", "side": "F"},

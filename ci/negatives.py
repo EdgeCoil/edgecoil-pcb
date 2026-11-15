@@ -73,7 +73,7 @@ with tempfile.TemporaryDirectory() as tmp:
         b.pop("min_clearance")
     for label, name, change in (("drc_block: accepted overlaps dropped", "buck-ap63200", drop_accepted),
                                 ("drc_block: a stale accepted entry", "buck-ap63200", stale_accepted),
-                                ("drc_block: an escape via unmarked", "input-protect-12v", unmark_escape),
+                                ("drc_block: an escape via unmarked", "rs485-thvd1420", unmark_escape),
                                 ("drc_block: the block's clearance dropped", "rs485-thvd1420", board_clearance)):
         d = mutated_block(os.path.join(tmp, label.split(": ")[1].replace(" ", "_")), name, change)
         cases.append((label, ["python3", "blocks/tests/drc_block.py", os.path.join(BLOCKS, name),

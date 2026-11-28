@@ -89,6 +89,15 @@ KiCad's: by number, or by anode/cathode where the libraries number them differen
 nine of nine planted errors. `jlc.PROVENANCE` records each check; the build warns about any part
 without one.
 
+Just before uploading an order, check that JLC can supply every line:
+
+    python3 -m edgecoil_pcb.stock <board>-jlc-bom.csv --boards 5
+
+A line needs parts per board × boards, plus the larger of 5 % and 5 parts for JLC's setup loss.
+Lines are reported OK, SHORT (exit 1) or UNCHECKED (exit 2). A catalogue error is never a pass.
+It isn't part of the build: stock changes daily, and a build must work offline. One board was
+audited clean while its buck regulator had zero stock.
+
 ## Licences
 
 Code: MIT. Circuit blocks: CERN-OHL-S-2.0. The toolkit ships no third-party symbol or footprint

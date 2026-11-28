@@ -22,6 +22,7 @@ ROTATE = {"C841192": 270, "C15127": 180, "C85364": 180, "C32574": 270,  # RT9080
           "C82045": 180, "C20917": 180, "C37704": 180, "C109309": 180,  # BSS138, AO3400A, BAT54C, BAV170: pins 1-2 on +x in EasyEDA
           "C2932672": 270, "C492401": 270,  # 1x7 socket, 1x2 header: JLC draws them across, not down
           "C7836": 180, "C8545": 180,  # SN74LVC1G17 SOT-23-5, 2N7002 SOT-23
+          "C2158003": 180,  # AP63301 TSOT-23-6: EasyEDA numbers it from the other end (at 0, pin 1 lands on its 4)
           "C780769": 270,  # AP63203 TSOT-23-6: EasyEDA draws it upright (180 lands 1.21 mm off, 90 mirrored)
           "C158012": 180, "C131334": 180, "C131342": 180}  # JST XH/PH THT: EasyEDA numbers the row the other way
 # KiCad's pin headers and sockets have their origin on pin 1; JLC's are centred.
@@ -58,6 +59,9 @@ PROVENANCE = {
     "C507406": "jlc_verify 2026-11-02",  # Fenghua MFL12HR010FT, 10 mohm 2512 alloy shunt
     # date-label-printer rev B, jlc_verify 2026-11-02: Basic divider values, C20 and C40 (50 V)
     **{c: "jlc_verify 2026-11-02 (rev B)" for c in ("C4184", "C23242", "C22807", "C377773", "C29823")},
+    # date-label-printer rev B.1 (U5 AP63203 out of stock): AP63301 (needs 180), its FB divider's 24k and
+    # 68 pF C0G, L1 FTC404020 4.7 uH (Isat 5.5 A), C40 10 uF 50 V X7R 1206; jlc_verify 2026-11-28
+    **{c: "jlc_verify 2026-11-28 (rev B.1)" for c in ("C2158003", "C23352", "C28262", "C39676072", "C5449000")},
     # JST through-hole sockets (date-label-printer's assembled-connector option): centred and turned
     # 180 by ROTATE/OFFSET above.
     "C158012": "jlc_verify 2026-11-02",  # JST B2B-XH-A(LF)(SN)

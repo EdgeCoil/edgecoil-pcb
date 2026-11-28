@@ -76,6 +76,9 @@ PROVENANCE = {
         "C111942", "C160402", "C1653", "C173405", "C18203134", "C1972959", "C202311", "C209959",
         "C22843", "C22940", "C231329", "C23157", "C26083", "C26666", "C2673506", "C32346",
         "C5142805", "C5352634", "C6364666", "C728556", "C81598", "C852472", "C90540", "C98192",)},
+    # ink-remote U5 as the in-stock ESP32-H2-MINI-1U-H4S, on the MINI-1's footprint (same pad field,
+    # module datasheet Figs. 11/12): rot 0, centre 0.000; EasyEDA draws its rows 0.1 mm wider.
+    "C49450282": "jlc_verify 2026-11-29 (ink-remote)",
 }
 
 

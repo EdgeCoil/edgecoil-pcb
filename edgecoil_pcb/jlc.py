@@ -24,7 +24,10 @@ ROTATE = {"C841192": 270, "C15127": 180, "C85364": 180, "C32574": 270,  # RT9080
           "C7836": 180, "C8545": 180,  # SN74LVC1G17 SOT-23-5, 2N7002 SOT-23
           "C2158003": 180,  # AP63301 TSOT-23-6: EasyEDA numbers it from the other end (at 0, pin 1 lands on its 4)
           "C780769": 270,  # AP63203 TSOT-23-6: EasyEDA draws it upright (180 lands 1.21 mm off, 90 mirrored)
-          "C158012": 180, "C131334": 180, "C131342": 180}  # JST XH/PH THT: EasyEDA numbers the row the other way
+          "C158012": 180, "C131334": 180, "C131342": 180,  # JST XH/PH THT: EasyEDA numbers the row the other way
+          "C202311": 180,  # BQ21040 SOT-23-6: EasyEDA puts pins 1-3 on +x (ink-remote audit 1)
+          "C2673506": 270,  # TMUX1101 SC-70-5: EasyEDA draws it upright
+          "C32346": 180}  # Epson FC-135: EasyEDA numbers the pads the other way
 # KiCad's pin headers and sockets have their origin on pin 1; JLC's are centred.
 OFFSET = {"C165948": (0.0, 1.571),  # HRO TYPE-C-31-M-12: JLC's origin is towards the pads
           "C2932672": (0.0, -7.62), "C492401": (0.0, -1.27),

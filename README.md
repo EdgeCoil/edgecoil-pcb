@@ -63,6 +63,13 @@ It is laid after `board_hooks` and before block copper, and checked like block c
 renamed on save. `power.items(board, pc)` gives it in routing.json's form, which is how
 `blocks.cut` takes a board's locked copper along with its routing.
 
+**Widths.** A run can declare its continuous current as a fifth element, `("VBUS", "B.Cu", [...],
+1.2, 3.0)`. Laying the copper then checks it against IPC-2221 for `rise_c` (20 °C by default) at
+`copper_oz` (outer) or `inner_oz`, and stops the build if it's too narrow. A run under 2 mm is a neck
+into a pad, so it's reported rather than failed. Runs with no current aren't checked, and it is per
+run because one net carries different currents in different branches. DRC can't do this: it only
+knows the board's minimum width, and it passed a 3 A run thinned to 0.3 mm.
+
 ## Routing and assembly files
 
 A board's `route.py` is three lines: `from edgecoil_pcb.route import cli; from gen import CFG; cli(CFG, argv)`.

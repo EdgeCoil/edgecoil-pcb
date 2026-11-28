@@ -26,7 +26,7 @@ from dataclasses import dataclass, field
 
 @dataclass
 class PowerCopper:
-    runs: list = field(default_factory=list)        # (net, layer, [(x, y), ...], width)
+    runs: list = field(default_factory=list)        # (net, layer, [(x, y), ...], width[, amps])
     vias: list = field(default_factory=list)        # (net, (x, y), diameter, drill)
     sense: list = field(default_factory=list)       # (net, (x, y), (x, y)): Kelvin taps, no current
     sense_width: float = 0.25
@@ -35,6 +35,9 @@ class PowerCopper:
     gnd_via: tuple = (0.6, 0.3)                     # their diameter and drill
     escapes: list = field(default_factory=list)     # (ref, layer, width, [(net, (dx, dy), (dx, dy)), ...])
     via_drills: list = field(default_factory=list)  # (net, (x, y), drill): a via already laid, re-drilled
+    copper_oz: float = 1.0                          # outer copper weight (JLC's default)
+    inner_oz: float = 0.5                           # inner copper weight (JLC 4-layer default)
+    rise_c: float = 20.0                            # allowed temperature rise for check_widths
 
     def __bool__(self):
         return any((self.runs, self.vias, self.sense, self.gnd_vias, self.escapes, self.via_drills))
@@ -76,12 +79,47 @@ def items(board, pc):
             if not any(p.GetNetname() == net and p.HitTest(start) for p in fp.Pads()):
                 raise SystemExit(f"power copper: {ref} {net} escape does not start on its {ref} pad")
             out.append(t)
-    for net, layer, pts, w in pc.runs:
+    for net, layer, pts, w, *_ in pc.runs:
         out += [_track(net, layer, a, b, w) for a, b in zip(pts, pts[1:])]
     out += [_via(net, at, d, drill) for net, at, d, drill in pc.vias]
     out += [_track(net, pc.sense_layer, a, b, pc.sense_width) for net, a, b in pc.sense]
     out += [_via("GND", at, *pc.gnd_via) for at in pc.gnd_vias]
     return out
+
+
+#: A run shorter than this is a neck into a pad, and its heat goes into the pad's copper, so the
+#: IPC long-trace estimate doesn't describe it. Its width is reported, not failed.
+SHORT_MM = 2.0
+
+
+def min_width_mm(amps, rise_c, oz, inner=False):
+    """IPC-2221 minimum width for a continuous current: I = k * dT^0.44 * A^0.725 (A in mil^2;
+    k 0.048 outer, 0.024 inner). IPC-2221 is conservative next to IPC-2152 for outer layers."""
+    k = 0.024 if inner else 0.048
+    area_mil2 = (amps / (k * rise_c ** 0.44)) ** (1 / 0.725)
+    return area_mil2 / (1.378 * oz) * 0.0254
+
+
+def check_widths(pc):
+    """Every run that declares its current (a 5th element, amps), against the IPC-2221 width for
+    pc.rise_c at its layer's copper weight. Returns (fails, short_necks), each a list of strings.
+    A run with no current declared isn't checked. This is opt-in per run: one net carries very
+    different currents in different branches (a 3 A trunk, a 0.4 A regulator feed)."""
+    import math
+    fails, necks = [], []
+    for run in pc.runs:
+        if len(run) < 5 or run[4] is None:
+            continue
+        net, layer, pts, w, amps = run[:5]
+        inner = layer.startswith("In")
+        need = min_width_mm(amps, pc.rise_c, pc.inner_oz if inner else pc.copper_oz, inner)
+        length = sum(math.dist(a, b) for a, b in zip(pts, pts[1:]))
+        if w + 1e-9 >= need:
+            continue
+        msg = (f"{net} {layer} run from {pts[0]}: {w} mm carries {amps} A, IPC-2221 wants {need:.2f} mm "
+               f"for a {pc.rise_c:g} C rise ({length:.1f} mm long)")
+        (necks if length < SHORT_MM else fails).append(msg)
+    return fails, necks
 
 
 def lay(board, pc):
@@ -97,6 +135,11 @@ def lay(board, pc):
         if len(found) != 1:
             raise SystemExit(f"power copper: {len(found)} {net} vias at {at} to re-drill (want 1)")
         found[0].SetDrill(_nm(drill))
+    fails, necks = check_widths(pc)
+    for m in necks:
+        print(f"power copper: short neck, not failed: {m}")
+    if fails:
+        raise SystemExit("power copper too narrow for its declared current:\n  " + "\n  ".join(fails))
     laid = items(board, pc)
     lay_items(board, laid)
     return laid

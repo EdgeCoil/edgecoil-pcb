@@ -70,6 +70,12 @@ PROVENANCE = {
     "C158012": "jlc_verify 2026-11-02",  # JST B2B-XH-A(LF)(SN)
     "C131334": "jlc_verify 2026-11-02",  # JST B4B-PH-K-S(LF)(SN)
     "C131342": "jlc_verify 2026-11-02",  # JST B6B-PH-K-S(LF)(SN)
+    # ink-remote (audit round 2). C5352634 (APTD1608LSYCK) has no EasyEDA footprint: checked against
+    # C5879216's, the same LED as /J3-PF, which matches the Kingbright drawing; confirm in JLC's preview.
+    **{c: "jlc_verify 2026-11-29 (ink-remote)" for c in (
+        "C111942", "C160402", "C1653", "C173405", "C18203134", "C1972959", "C202311", "C209959",
+        "C22843", "C22940", "C231329", "C23157", "C26083", "C26666", "C2673506", "C32346",
+        "C5142805", "C5352634", "C6364666", "C728556", "C81598", "C852472", "C90540", "C98192",)},
 }
 
 

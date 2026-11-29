@@ -203,8 +203,10 @@ def main(argv=None):
         if n:
             pcbnew.ZONE_FILLER(b).Fill(b.Zones())
             b.Save(dst)
-        print(n)
-        return 0
+        print(n, flush=True)
+        # pcbnew can segfault freeing a board whose vias were removed (seen in CI's KiCad image): the
+        # result is out and saved, so skip the destructors
+        os._exit(0)
     src = os.path.abspath(a.pcb)
     d0 = os.path.dirname(src)
     lines = []

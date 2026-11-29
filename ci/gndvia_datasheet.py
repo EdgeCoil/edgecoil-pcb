@@ -108,3 +108,5 @@ with tempfile.TemporaryDirectory() as d:
 print(f"pourmesh U5.4: {l0:.2f} nH -> {l1:.2f} nH with the vias removed")
 print(f"gndvia_datasheet: OK ({len(t)} table entries well formed; lint finds the duplicate; gndvia passes the buck block, "
       f"fails {nfail} of its 3 pads with {gone} hot-loop vias removed)")
+sys.stdout.flush()
+os._exit(0)   # pcbnew can segfault freeing a board whose vias were removed (CI's KiCad image)

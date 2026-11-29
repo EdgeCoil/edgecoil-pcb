@@ -61,6 +61,8 @@ jobs:
         run: python3 ci/negatives.py
       - name: Power copper width check passes wide runs and fails a planted thin one
         run: python3 ci/power_widths.py
+      - name: Datasheet table is well formed; gndvia fails the buck block with its hot-loop vias removed
+        run: python3 ci/gndvia_datasheet.py
 
   downstream:
     runs-on: ubuntu-24.04

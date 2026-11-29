@@ -1,0 +1,276 @@
+{
+ "_about": "Datasheet facts, each as printed on a cited page of a pinned PDF. edgecoil_pcb.datasheet verifies every row against its page; never type a value here without the page.",
+ "parts": {
+  "AP63301WU-7": {
+   "doc": {
+    "file": "AP63301.pdf",
+    "sha256": "340ed01139a0147f2e67b786afa4ecd0c7dfde7979f1efcc0383ede7a0848e10",
+    "id": "Diodes DS42002 Rev. 3-2",
+    "url": "https://www.diodes.com/assets/Datasheets/AP63300-AP63301.pdf"
+   },
+   "role": "buck",
+   "pins": {
+    "page": 4,
+    "FB": "1",
+    "EN": "2",
+    "VIN": "3",
+    "GND": "4",
+    "SW": "5",
+    "BST": "6"
+   },
+   "constants": {
+    "VFB": {
+     "page": 6,
+     "row": "Feedback Voltage",
+     "printed": [
+      "792",
+      "800",
+      "808"
+     ],
+     "unit": "V",
+     "cond": "CCM",
+     "printed_unit": "mV"
+    }
+   }
+  },
+  "AP63203WU-7": {
+   "doc": {
+    "file": "AP63200-AP63201-AP63203-AP63205.pdf",
+    "sha256": "ef99daa3789d835bc025dfcb4c605c5c2e6d3e7223e86d40b33e6b497ea5a722",
+    "id": "Diodes DS41326 Rev. 3-2",
+    "url": "https://www.diodes.com/assets/Datasheets/AP63200-AP63201-AP63203-AP63205.pdf"
+   },
+   "aliases": [
+    "AP63203"
+   ],
+   "role": "buck",
+   "pins": {
+    "page": 2,
+    "FB": "1",
+    "EN": "2",
+    "VIN": "3",
+    "GND": "4",
+    "SW": "5",
+    "BST": "6"
+   }
+  },
+  "TPS62933FDRLR": {
+   "doc": {
+    "file": "tps62933.pdf",
+    "sha256": "ae5022ec46b03cff41c586334c9d2fe9f3072d0648708f2fc3fa0daa23e75e7f",
+    "id": "TI SLUSEA4 (Chinese edition)",
+    "url": "https://www.ti.com.cn/cn/lit/ds/symlink/tps62933.pdf"
+   },
+   "aliases": [
+    "TPS62933F"
+   ],
+   "role": "buck",
+   "pins": {
+    "page": 3,
+    "RT": "1",
+    "EN": "2",
+    "VIN": "3",
+    "GND": "4",
+    "SW": "5",
+    "BST": "6",
+    "FB": "8"
+   }
+  },
+  "LMR16020PDDAR": {
+   "doc": {
+    "file": "lmr16020.pdf",
+    "sha256": "6d893731e57590b98ea210562d0a47b653ed1e9af378130178fb415ebdb45395",
+    "id": "TI LMR16020",
+    "url": "https://www.ti.com/lit/ds/symlink/lmr16020.pdf"
+   },
+   "aliases": [
+    "LMR16020"
+   ],
+   "role": "buck",
+   "pins": {
+    "page": 3,
+    "BOOT": "1",
+    "VIN": "2",
+    "EN": "3",
+    "FB": "5",
+    "GND": "7",
+    "SW": "8"
+   }
+  },
+  "TPS63001DRCR": {
+   "doc": {
+    "file": "tps63001.pdf",
+    "sha256": "9cac9b7c360f493fcd5a765c25718ce6df4fc26134e7d7ca39ced0dcfc760b95",
+    "id": "TI SLVS520C",
+    "url": "https://www.ti.com/lit/ds/symlink/tps63001.pdf"
+   },
+   "aliases": [
+    "TPS63001"
+   ],
+   "role": "buck-boost",
+   "pins": {
+    "page": 3,
+    "VOUT": "1",
+    "L2": "2",
+    "PGND": "3",
+    "L1": "4",
+    "VIN": "5",
+    "EN": "6",
+    "VINA": "8",
+    "GND": "9",
+    "FB": "10"
+   }
+  },
+  "LM5177DCPR": {
+   "doc": {
+    "file": "lm5177.pdf",
+    "sha256": "046505c9d73312adc5dc6348448e1be5745d5e7b5b754b78c8613b27b194718c",
+    "id": "TI LM5177",
+    "url": "https://www.ti.com/lit/ds/symlink/lm5177.pdf"
+   },
+   "aliases": [
+    "LM5177"
+   ],
+   "role": "controller",
+   "pins": {
+    "page": 3,
+    "VOUT": "20",
+    "FB": "19",
+    "AGND": "17"
+   }
+  },
+  "TPS259474LRPWR": {
+   "doc": {
+    "file": "tps25947.pdf",
+    "sha256": "8f96de389903091650d4f462dcfad3210071c3ae7093623a7978f34baf8a65b4",
+    "id": "TI SLVSFC9C",
+    "url": "https://www.ti.com/lit/ds/symlink/tps25947.pdf"
+   },
+   "role": "efuse",
+   "constants": {
+    "VUVLO_R": {
+     "page": 9,
+     "row": "UVLO Rising threshold",
+     "printed": [
+      "1.183",
+      "1.20",
+      "1.223"
+     ],
+     "unit": "V",
+     "printed_unit": "V"
+    },
+    "VUVLO_F": {
+     "page": 9,
+     "row": "UVLO Falling threshold",
+     "printed": [
+      "1.076",
+      "1.09",
+      "1.116"
+     ],
+     "unit": "V",
+     "printed_unit": "V"
+    },
+    "VOV_R": {
+     "page": 9,
+     "row": "OVLO Rising threshold",
+     "printed": [
+      "1.183",
+      "1.20",
+      "1.223"
+     ],
+     "unit": "V",
+     "printed_unit": "V"
+    },
+    "VOV_F": {
+     "page": 9,
+     "row": "OVLO Falling threshold",
+     "printed": [
+      "1.076",
+      "1.09",
+      "1.116"
+     ],
+     "unit": "V",
+     "printed_unit": "V"
+    },
+    "IENLKG": {
+     "page": 9,
+     "row": "EN/UVLO leakage current",
+     "printed": [
+      "-0.1",
+      null,
+      "0.1"
+     ],
+     "unit": "A",
+     "printed_unit": "uA"
+    },
+    "IOVLKG": {
+     "page": 9,
+     "row": "OVLO pin leakage current",
+     "printed": [
+      "-0.1",
+      null,
+      "0.1"
+     ],
+     "unit": "A",
+     "printed_unit": "uA"
+    }
+   }
+  },
+  "HUSB238_002DD": {
+   "doc": {
+    "file": "husb238.pdf",
+    "sha256": "7fbef8cb3b31e5372d69c5a0724644a1c322d0612140b39108cd3e8594854c65",
+    "id": "Hynetek HUSB238 rev 2.5 (Chinese edition)",
+    "url": "https://www.hynetek.com/"
+   },
+   "role": "pd-sink",
+   "constants": {
+    "IVSET": {
+     "page": 6,
+     "row": "IVSET",
+     "printed": [
+      "95",
+      "100",
+      "105"
+     ],
+     "unit": "A",
+     "printed_unit": "uA"
+    },
+    "IISET": {
+     "page": 6,
+     "row": "IISET",
+     "printed": [
+      "95",
+      "100",
+      "105"
+     ],
+     "unit": "A",
+     "printed_unit": "uA"
+    }
+   }
+  },
+  "ESP32-C3-WROOM-02-N4": {
+   "doc": {
+    "file": "esp32-c3.pdf",
+    "sha256": "0515a1b867e69abab2e43f5d2137a3e2cdb0b94471728b59a4cf661191a6f34b",
+    "id": "Espressif ESP32-C3 Series Datasheet v1.5 (the chip; the module takes the same supply)",
+    "url": "https://www.espressif.com/sites/default/files/documentation/esp32-c3_datasheet_en.pdf"
+   },
+   "role": "mcu",
+   "constants": {
+    "VDD": {
+     "page": 43,
+     "row": "VDD3P3_CPU",
+     "printed": [
+      "3.0",
+      "3.3",
+      "3.6"
+     ],
+     "unit": "V",
+     "cond": "recommended input voltage",
+     "printed_unit": "V"
+    }
+   }
+  }
+ }
+}

@@ -105,6 +105,29 @@ Lines are reported OK, SHORT (exit 1) or UNCHECKED (exit 2). A catalogue error i
 It isn't part of the build: stock changes daily, and a build must work offline. One board was
 audited clean while its buck regulator had zero stock.
 
+## Datasheet constants and hot-loop ground vias
+
+Two checks for faults that pass ERC, DRC, parity and the sims, and that two independent audits missed
+(fault planting, 2026-11-29):
+
+    python3 -m edgecoil_pcb.datasheet check board.kicad_pcb [--spice sim/models/datasheet.inc] [--lint FILE ...]
+    python3 -m edgecoil_pcb.gndvia board.kicad_pcb [--accept REF.PAD=reason ...]
+
+`datasheets.json` holds each part's datasheet constants (feedback voltage, UVLO thresholds, pin
+leakage) as printed on a cited page of a pinned PDF, plus its role and pin numbers. `datasheet
+verify` finds every row on its page, so a wrong constant written consistently into the spec, the
+threshold arithmetic and the sim models still fails here. A board's `thresholds.py` reads constants
+with `datasheet.get(mpn, name)`; its SPICE models include the generated `.param` file; `--lint`
+fails any distinctive table value still written as a literal. The PDFs are not in the repo: they
+live in `$EDGECOIL_DATASHEETS` (default `~/.local/share/edgecoil-datasheets`), pinned by sha256,
+and `datasheet stage DIR` copies them for an audit.
+
+`gndvia` finds every IC that drives an inductor, takes its role (buck, boost, buck-boost) and pins
+from the table, and requires a GND via within 1.0 mm of each of its ground pads and of each hot-loop
+capacitor's ground pad (buck: VIN to GND; boost: VOUT to GND). An inductor-driving IC with no table
+entry fails; a `controller` (external FETs) is reported as not checked. It does not cover an
+eFuse's or an LDO's ground: only switching hot loops.
+
 ## Licences
 
 Code: MIT. Circuit blocks: CERN-OHL-S-2.0. The toolkit ships no third-party symbol or footprint

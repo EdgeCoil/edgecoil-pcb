@@ -168,6 +168,17 @@ layout misses as places to watch. It fails (exit 1) when a rail's window falls o
 range, which catches a wrong divider or a wrong VFB belief from the copper alone. The board commits
 BRINGUP.md and its build checks it is current.
 
+## Pours and vias as copper
+
+    python3 -m edgecoil_pcb.pourmesh board.kicad_pcb [--pads U5.4 C40.2 ...] [--margin 10]
+
+The board sims' extraction treats each pour island as one ideal node, so a via's position cannot
+change any number it reports. `pourmesh` meshes the GND pours around the pads (sheet R and L per cell,
+via barrels with R and 0.5 nH/mm) and solves, with ngspice's AC analysis, each pad's impedance to the
+main GND plane: R at DC and the effective L at 10 MHz. With no `--pads` it takes every switcher's
+hot-loop ground pads. Figures are upper bounds that compare only at the same window. Use them in the
+routed-copper sims as a series R + L in each switcher's ground return.
+
 ## Licences
 
 Code: MIT. Circuit blocks: CERN-OHL-S-2.0. The toolkit ships no third-party symbol or footprint

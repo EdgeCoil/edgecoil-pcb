@@ -92,9 +92,19 @@ with tempfile.TemporaryDirectory() as d:
                        capture_output=True, text=True)
     hot = [ln for ln in m.stdout.splitlines() if ln.startswith("drop_hot_vias")]
     assert hot and "caught by" in hot[0], m.stdout[-1500:]
+    # pourmesh: removing the hot-loop vias raises the ground-path inductance it measures
+    def pm(pcb_):
+        r = subprocess.run([sys.executable, "-m", "edgecoil_pcb.pourmesh", pcb_, "--pads", "U5.4", "--margin", "6"],
+                           cwd=ROOT, capture_output=True, text=True)
+        ln = [x for x in r.stdout.splitlines() if x.strip().startswith("U5.4")]
+        assert ln, r.stdout[-600:] + r.stderr[-600:]
+        return float(ln[0].split("L")[1].split()[0])
+    l0, l1 = pm(pcb), pm(planted)
+    assert l1 > 1.3 * l0, (l0, l1)
     # bringup: the block board's checklist names its rail and switch node
     br = subprocess.run([sys.executable, "-m", "edgecoil_pcb.bringup", pcb], cwd=ROOT, capture_output=True, text=True)
     assert br.returncode == 0 and "## 4. Switching regulators" in br.stdout and "AP63203WU-7" in br.stdout, br.stdout[-800:]
 
+print(f"pourmesh U5.4: {l0:.2f} nH -> {l1:.2f} nH with the vias removed")
 print(f"gndvia_datasheet: OK ({len(t)} table entries well formed; lint finds the duplicate; gndvia passes the buck block, "
       f"fails {nfail} of its 3 pads with {gone} hot-loop vias removed)")

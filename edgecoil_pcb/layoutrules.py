@@ -128,6 +128,13 @@ def check(pcb, table=None, accept=None):
                         continue
                     other = [x for x in f.Pads() if x.GetNetname() in nb]
                     if not other:
+                        # a capacitor with a series ESR resistor (an LDO's stability network): follow the
+                        # cap's other pad through one resistor to the second pin's net
+                        mid = [x.GetNetname() for x in f.Pads() if x.GetNetname() not in na]
+                        if mid and len(netpads.get(mid[0], [])) == 2:
+                            rr = [g for g, y in netpads[mid[0]] if g is not f and g.GetReference().startswith("R")]
+                            other = [y for g in rr for y in g.Pads() if y.GetNetname() in nb]
+                    if not other:
                         continue
                     d = max(min(gap(q, x) for x in pa), min(gap(o, y) for o in other for y in pb))
                     best = min(best, d)

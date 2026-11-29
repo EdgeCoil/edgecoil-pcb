@@ -122,6 +122,23 @@ def build(pcb, table=None):
                 out = out or o2
             rails.append((out or "?", f"{ref} {key} output", window, how, probe(out) if out else "?"))
             sw.append((ref, key, swn, vin))
+        elif role in ("ldo", "charger"):
+            cname = "VOUT" if role == "ldo" else "VFLOAT"
+            out = next((net(f) for f in (("VOUT", "OUT") if role == "ldo" else ("BAT", "OUT")) if net(f)), None)
+            window, how = None, ""
+            c = e.get("constants", {})
+            if cname in c and c[cname].get("unit") == "V":
+                w = ds.get(key, cname, table)
+                if w.min is not None and w.max is not None:
+                    window, how = (w.min, w.max), f"{cname} {w.min:g}-{w.max:g} V ({key}, datasheets.json)"
+            elif role == "ldo" and "VOUT_ACC" in c and e.get("nominal_v"):
+                w = ds.get(key, "VOUT_ACC", table)
+                nom = e["nominal_v"]
+                window = (nom * (1 + (w.min or -abs(w.max)) / 100), nom * (1 + (w.max or abs(w.min)) / 100))
+                how = f"{nom:g} V nominal, accuracy {w.min:g}..{w.max:g} % ({key}, datasheets.json)"
+            what = f"{ref} {key} {'output' if role == 'ldo' else 'battery regulation (with a battery fitted, at end of charge)'}"
+            rails.append((out or "?", what, window, how or "no guaranteed output row in datasheets.json: record it",
+                          probe(out) if out else "?"))
         elif role == "efuse":
             rails.append((net("OUT") or "?", f"{ref} {key} output (follows its input once enabled)", None,
                           "should equal the input minus I x RON", probe(net("OUT")) if net("OUT") else "?"))

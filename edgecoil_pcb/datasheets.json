@@ -499,6 +499,697 @@
      "printed_unit": "V"
     }
    }
+  },
+  "LDL1117S33R": {
+   "doc": {
+    "file": "ldl1117.pdf",
+    "sha256": "387b4375ad125c2473388b57c0e2aae166034c8c687af337f10f15c72bcb2fa3",
+    "id": "ST DocID030319 Rev 3",
+    "url": "https://www.st.com/resource/en/datasheet/ldl1117.pdf"
+   },
+   "role": "ldo",
+   "fixed_output": true,
+   "nominal_v": 3.3,
+   "pins": {
+    "page": 6,
+    "GND": "1",
+    "VOUT": "2",
+    "VIN": "3"
+   },
+   "constants": {
+    "VOUT_ACC": {
+     "page": 9,
+     "row": "TJ = 25 °C",
+     "printed": [
+      "-2",
+      null,
+      "+2"
+     ],
+     "printed_unit": "%",
+     "unit": "%",
+     "cond": "IOUT = 10 mA, TJ = 25 C only; the sheet's -40..125 C row (-3/+3 %) has no row text on its line, so it is not entered"
+    }
+   },
+   "layout": [
+    {
+     "rule": "cap_at_pins",
+     "pins": [
+      "VIN",
+      "GND"
+     ],
+     "max_mm": 2.0,
+     "page": 10,
+     "quote": "The input/output capacitors should be placed as close as possible to the relative pins.",
+     "basis": "the sheet says 'as close as possible'; 2.0 mm pad edge to pad edge is EdgeCoil's limit (one 0603 body of gap), set before any board was measured"
+    },
+    {
+     "rule": "cap_at_pins",
+     "pins": [
+      "VOUT",
+      "GND"
+     ],
+     "max_mm": 2.0,
+     "page": 10,
+     "quote": "The input/output capacitors should be placed as close as possible to the relative pins.",
+     "basis": "the sheet says 'as close as possible'; 2.0 mm pad edge to pad edge is EdgeCoil's limit (one 0603 body of gap), set before any board was measured"
+    }
+   ]
+  },
+  "TPS25200DRVT": {
+   "doc": {
+    "file": "tps25200.pdf",
+    "sha256": "a73f82cc605addc515814fa83c1e629c2d7478a2d8cfd738c52d6d4810e6dd03",
+    "id": "TI SLVSCJ0F",
+    "url": "https://www.ti.com/lit/ds/symlink/tps25200.pdf"
+   },
+   "role": "efuse",
+   "pins": {
+    "page": 3,
+    "OUT": "1",
+    "ILIM": "2",
+    "EN": "4",
+    "GND": "5",
+    "IN": "6"
+   },
+   "constants": {
+    "VOVLO": {
+     "page": 5,
+     "row": "IN rising OVLO threshold voltage",
+     "printed": [
+      "6.8",
+      "7.6",
+      "8.45"
+     ],
+     "printed_unit": "V",
+     "unit": "V"
+    },
+    "VOVC": {
+     "page": 5,
+     "row": "OUT clamp voltage threshold",
+     "printed": [
+      "5.25",
+      "5.4",
+      "5.55"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "CL = 1 uF, RL = 100 ohm, VIN = 6.5 V"
+    },
+    "VUVLO_R": {
+     "page": 5,
+     "row": "IN rising UVLO threshold voltage",
+     "printed": [
+      null,
+      "2.35",
+      "2.45"
+     ],
+     "printed_unit": "V",
+     "unit": "V"
+    }
+   },
+   "layout": [
+    {
+     "rule": "cap_at_pins",
+     "pins": [
+      "IN",
+      "GND"
+     ],
+     "max_mm": 2.0,
+     "page": 21,
+     "quote": "a 0.1-µF or greater ceramic bypass capacitor between IN and GND is recommended as close to the device as possible",
+     "basis": "the sheet says 'as close as possible'; 2.0 mm pad edge to pad edge is EdgeCoil's limit (one 0603 body of gap), set before any board was measured"
+    },
+    {
+     "rule": "parts_near_pin",
+     "pin": "ILIM",
+     "kinds": "R",
+     "max_mm": 3.0,
+     "page": 21,
+     "quote": "The traces routing the RILIM resistor to the device must be as short as possible",
+     "basis": "the sheet says 'close'; 3.0 mm pad edge to pad edge is EdgeCoil's limit for support parts, set before any board was measured"
+    },
+    {
+     "rule": "gnd_via_at_pin",
+     "pin": "GND",
+     "max_mm": 1.0,
+     "page": 21,
+     "quote": "The PowerPAD must be directly connected to PCB ground plane using wide and short copper trace.",
+     "basis": "the sheet asks for vias at the pin; 1.0 mm pad edge to via edge (one via and its clearance) is EdgeCoil's limit, the same as gndvia"
+    }
+   ]
+  },
+  "BQ21040DBVR": {
+   "doc": {
+    "file": "bq21040.pdf",
+    "sha256": "66c454e4978439d20bfa64038ffd8e0b85bb0d9c0cc421c6b7a972cbdbb82f3f",
+    "id": "TI SLUSCE2D",
+    "url": "https://www.ti.com/lit/ds/symlink/bq21040.pdf"
+   },
+   "aliases": [
+    "BQ21040"
+   ],
+   "role": "charger",
+   "pins": {
+    "page": 3,
+    "TS": "1",
+    "OUT": "2",
+    "ISET": "4",
+    "GND": "5",
+    "VIN": "6"
+   },
+   "constants": {
+    "VFLOAT": {
+     "page": 5,
+     "row": "Battery regulation voltage",
+     "printed": [
+      "4.16",
+      "4.2",
+      "4.23"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "VOUT(REG), VREG = 4.2 V, IL = 25 mA, VIN = 5.5 V"
+    }
+   },
+   "layout": [
+    {
+     "rule": "cap_at_pins",
+     "pins": [
+      "VIN",
+      "GND"
+     ],
+     "max_mm": 2.0,
+     "page": 22,
+     "quote": "should be placed as close as possible to the bq21040",
+     "basis": "the sheet says 'as close as possible'; 2.0 mm pad edge to pad edge is EdgeCoil's limit (one 0603 body of gap), set before any board was measured"
+    },
+    {
+     "rule": "cap_at_pins",
+     "pins": [
+      "OUT",
+      "GND"
+     ],
+     "max_mm": 2.0,
+     "page": 22,
+     "quote": "should be placed as close as possible to the bq21040",
+     "basis": "the sheet says 'as close as possible'; 2.0 mm pad edge to pad edge is EdgeCoil's limit (one 0603 body of gap), set before any board was measured"
+    }
+   ]
+  },
+  "TPS7A0233DBVR": {
+   "doc": {
+    "file": "tps7a02.pdf",
+    "sha256": "ed213c153f1db84762558fcac2ff9752e322151a1d44672cf554988b860cebc8",
+    "id": "TI SBVS277C",
+    "url": "https://www.ti.com/lit/ds/symlink/tps7a02.pdf"
+   },
+   "aliases": [
+    "TPS7A0233"
+   ],
+   "role": "ldo",
+   "fixed_output": true,
+   "nominal_v": 3.3,
+   "pins": {
+    "page": 3,
+    "IN": "1",
+    "GND": "2",
+    "EN": "3",
+    "OUT": "5"
+   },
+   "constants": {
+    "VOUT_ACC": {
+     "page": 6,
+     "row": "Accuracy over",
+     "printed": [
+      "-1.5",
+      null,
+      "1.5"
+     ],
+     "printed_unit": "%",
+     "unit": "%",
+     "cond": "accuracy over temperature, TJ -40 to 125 C, VOUT >= 1.5 V"
+    }
+   },
+   "layout": [
+    {
+     "rule": "cap_at_pins",
+     "pins": [
+      "IN",
+      "GND"
+     ],
+     "max_mm": 2.0,
+     "page": 27,
+     "quote": "Place input and output capacitors as close to the device as possible.",
+     "basis": "the sheet says 'as close as possible'; 2.0 mm pad edge to pad edge is EdgeCoil's limit (one 0603 body of gap), set before any board was measured"
+    },
+    {
+     "rule": "cap_at_pins",
+     "pins": [
+      "OUT",
+      "GND"
+     ],
+     "max_mm": 2.0,
+     "page": 27,
+     "quote": "Place input and output capacitors as close to the device as possible.",
+     "basis": "the sheet says 'as close as possible'; 2.0 mm pad edge to pad edge is EdgeCoil's limit (one 0603 body of gap), set before any board was measured"
+    }
+   ]
+  },
+  "TP4054-42-SOT25R": {
+   "doc": {
+    "file": "tp4054.pdf",
+    "sha256": "89bb8e97428a70bc38908bdc1d761ab90c92fdbef8072b96556a6f77ebc1692a",
+    "id": "Nanjing Topower TP4054 (Chinese, no revision printed; LCSC C32574)",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/0b076ddf91114449998aff7a9f06b7d9.pdf"
+   },
+   "aliases": [
+    "TP4054"
+   ],
+   "role": "charger",
+   "note": "no pins, constants or layout: the pin descriptions print 'BAT（引脚 3）' (no separate tokens), the float-voltage row prints full-width decimals with its unit on another line, and the layout text is thermal only"
+  },
+  "RT9080-33GJ5": {
+   "doc": {
+    "file": "rt9080.pdf",
+    "sha256": "52d09967ef32672003df93d1382bc249715365406f59d110d9ebad6d618017d4",
+    "id": "Richtek DS9080-09 December 2024",
+    "url": "https://www.richtek.com/content/dam/richtek/data/en/resources/product-specifications/rt90/rt9080/product-data-sheets/pdf/DS9080-09.pdf"
+   },
+   "aliases": [
+    "RT9080-3.3"
+   ],
+   "role": "ldo",
+   "fixed_output": true,
+   "nominal_v": 3.3,
+   "pins": {
+    "page": 4,
+    "VIN": "1",
+    "GND": "2",
+    "VOUT": "5"
+   },
+   "constants": {
+    "VOUT_ACC": {
+     "page": 6,
+     "row": "Output Voltage Accuracy",
+     "printed": [
+      "-2",
+      null,
+      "2"
+     ],
+     "printed_unit": "%",
+     "unit": "%",
+     "cond": "ILOAD = 1 mA, TA = 25 C"
+    }
+   },
+   "layout": [
+    {
+     "rule": "cap_at_pins",
+     "pins": [
+      "VIN",
+      "GND"
+     ],
+     "max_mm": 2.0,
+     "page": 15,
+     "quote": "Input capacitor must be placed as close as possible to the IC to minimize the power loop area.",
+     "basis": "the sheet says 'as close as possible'; 2.0 mm pad edge to pad edge is EdgeCoil's limit (one 0603 body of gap), set before any board was measured"
+    },
+    {
+     "rule": "cap_at_pins",
+     "pins": [
+      "VOUT",
+      "GND"
+     ],
+     "max_mm": 2.0,
+     "page": 4,
+     "quote": "capacitor as close to the device as possible and minimize the impedance between the VOUT pin and load.",
+     "basis": "the sheet says 'as close as possible'; 2.0 mm pad edge to pad edge is EdgeCoil's limit (one 0603 body of gap), set before any board was measured"
+    }
+   ]
+  },
+  "CN3058E": {
+   "doc": {
+    "file": "cn3058e.pdf",
+    "sha256": "d5bc7be74eed0721540017061a3e89e71890de3960f7387806b949390a5ca610",
+    "id": "Consonance CN3058E REV 1.2 (Chinese; LCSC C112011)",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/c2fba8a9dda740799823fd0325227819.pdf"
+   },
+   "aliases": [
+    "CN3058E"
+   ],
+   "role": "charger",
+   "pins": {
+    "page": 4,
+    "ISET": "2",
+    "GND": "3",
+    "VIN": "4",
+    "BAT": "5",
+    "FB": "8"
+   },
+   "constants": {
+    "VFLOAT": {
+     "page": 5,
+     "row": "恒压充电电压",
+     "printed": [
+      "3.55",
+      "3.6",
+      "3.65"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "VREG, FB tied to BAT, VIN = 5 V, TA -40 to 85 C"
+    }
+   },
+   "layout": [
+    {
+     "rule": "parts_near_pin",
+     "pin": "ISET",
+     "kinds": "R",
+     "max_mm": 3.0,
+     "page": 10,
+     "quote": "第 2 管脚 ISET 的充电电流编程电阻要尽可能靠近 CN3058E",
+     "basis": "the sheet says 'close'; 3.0 mm pad edge to pad edge is EdgeCoil's limit for support parts, set before any board was measured"
+    },
+    {
+     "rule": "cap_at_pins",
+     "pins": [
+      "VIN",
+      "GND"
+     ],
+     "max_mm": 2.0,
+     "page": 10,
+     "quote": "第 4 管脚 VIN 的旁路电容，第 5 管脚 BAT 的输出电容要尽可能靠近 CN3058E。",
+     "basis": "the sheet says 'as close as possible'; 2.0 mm pad edge to pad edge is EdgeCoil's limit (one 0603 body of gap), set before any board was measured"
+    },
+    {
+     "rule": "cap_at_pins",
+     "pins": [
+      "BAT",
+      "GND"
+     ],
+     "max_mm": 2.0,
+     "page": 10,
+     "quote": "第 4 管脚 VIN 的旁路电容，第 5 管脚 BAT 的输出电容要尽可能靠近 CN3058E。",
+     "basis": "the sheet says 'as close as possible'; 2.0 mm pad edge to pad edge is EdgeCoil's limit (one 0603 body of gap), set before any board was measured"
+    },
+    {
+     "rule": "gnd_via_at_pin",
+     "pin": "GND",
+     "max_mm": 1.0,
+     "page": 10,
+     "quote": "多放些通孔也能提高热处理能力",
+     "basis": "the sheet asks for vias at the pin; 1.0 mm pad edge to via edge (one via and its clearance) is EdgeCoil's limit, the same as gndvia"
+    }
+   ]
+  },
+  "MT3608": {
+   "doc": {
+    "file": "mt3608.pdf",
+    "sha256": "b2b6d816a2a71dd4c83964becc0bd4cc39de029545126445ebf67f578d6cb2c6",
+    "id": "Aerosemi MT3608 Rev1.1 (LCSC C84817)",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/87b648f6991783104e708a12c210cc63.pdf"
+   },
+   "aliases": [
+    "MT3608"
+   ],
+   "role": "boost",
+   "pins": {
+    "page": 2,
+    "SW": "1",
+    "GND": "2",
+    "FB": "3",
+    "EN": "4",
+    "VIN": "5"
+   },
+   "constants": {
+    "VFB": {
+     "page": 3,
+     "row": "FB Voltage",
+     "printed": [
+      "0.588",
+      "0.6",
+      "0.612"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "VIN = VEN = 5 V, TA = 25 C"
+    }
+   },
+   "layout": [
+    {
+     "rule": "cap_at_pins",
+     "pins": [
+      "VIN",
+      "GND"
+     ],
+     "max_mm": 2.0,
+     "page": 6,
+     "quote": "Input and Output capacitors should be placed",
+     "basis": "the sheet says 'as close as possible'; 2.0 mm pad edge to pad edge is EdgeCoil's limit (one 0603 body of gap), set before any board was measured"
+    },
+    {
+     "rule": "gnd_via_at_pin",
+     "pin": "GND",
+     "max_mm": 1.0,
+     "page": 6,
+     "quote": "The GND should be connected to a strong",
+     "basis": "the sheet asks for vias at the pin; 1.0 mm pad edge to via edge (one via and its clearance) is EdgeCoil's limit, the same as gndvia"
+    },
+    {
+     "rule": "parts_near_pin",
+     "pin": "SW",
+     "kinds": "L",
+     "max_mm": 3.0,
+     "page": 6,
+     "quote": "SW node of DC-DC converter is with high",
+     "basis": "the sheet says 'close'; 3.0 mm pad edge to pad edge is EdgeCoil's limit for support parts, set before any board was measured"
+    },
+    {
+     "rule": "parts_near_pin",
+     "pin": "FB",
+     "kinds": "RC",
+     "max_mm": 3.0,
+     "page": 6,
+     "quote": "Place the feedback components as close as",
+     "basis": "the sheet says 'close'; 3.0 mm pad edge to pad edge is EdgeCoil's limit for support parts, set before any board was measured"
+    }
+   ]
+  },
+  "TPS16630PWPR": {
+   "doc": {
+    "file": "tps1663.pdf",
+    "sha256": "8f91a0db2daf2da35abd335420ff9f8b4ac9a99c93dac93e215e0a75e9a866fe",
+    "id": "TI SLVSET9G",
+    "url": "https://www.ti.com/lit/ds/symlink/tps1663.pdf"
+   },
+   "aliases": [
+    "TPS16630"
+   ],
+   "role": "efuse",
+   "pins": {
+    "page": 5,
+    "IN": [
+     "1",
+     "2",
+     "3"
+    ],
+    "UVLO": "7",
+    "OVP": "8",
+    "GND": "9",
+    "dVdT": "10",
+    "ILIM": "11",
+    "OUT": [
+     "18",
+     "19",
+     "20"
+    ]
+   },
+   "constants": {
+    "VUVLO_R": {
+     "page": 8,
+     "row": "UVLO threshold voltage, rising",
+     "printed": [
+      "1.176",
+      "1.2",
+      "1.224"
+     ],
+     "printed_unit": "V",
+     "unit": "V"
+    },
+    "VUVLO_F": {
+     "page": 8,
+     "row": "UVLO threshold voltage, falling",
+     "printed": [
+      "1.09",
+      "1.122",
+      "1.15"
+     ],
+     "printed_unit": "V",
+     "unit": "V"
+    },
+    "VOV_R": {
+     "page": 8,
+     "row": "over-voltage threshold voltage, rising",
+     "printed": [
+      "1.176",
+      "1.2",
+      "1.224"
+     ],
+     "printed_unit": "V",
+     "unit": "V"
+    },
+    "VOV_F": {
+     "page": 8,
+     "row": "over-voltage threshold voltage, falling",
+     "printed": [
+      "1.09",
+      "1.122",
+      "1.15"
+     ],
+     "printed_unit": "V",
+     "unit": "V"
+    },
+    "IUVLOLKG": {
+     "page": 8,
+     "row": "UVLO Input leakage current",
+     "printed": [
+      "-150",
+      "8",
+      "150"
+     ],
+     "printed_unit": "nA",
+     "unit": "A"
+    },
+    "IOVLKG": {
+     "page": 8,
+     "row": "OVP Input leakage current",
+     "printed": [
+      "-150",
+      "0",
+      "150"
+     ],
+     "printed_unit": "nA",
+     "unit": "A"
+    }
+   },
+   "layout": [
+    {
+     "rule": "cap_at_pins",
+     "pins": [
+      "IN",
+      "GND"
+     ],
+     "max_mm": 2.0,
+     "page": 31,
+     "quote": "TI recommends a 0.1 µF or higher value ceramic decoupling capacitor between IN terminal and GND.",
+     "basis": "the sheet says 'as close as possible'; 2.0 mm pad edge to pad edge is EdgeCoil's limit (one 0603 body of gap), set before any board was measured"
+    },
+    {
+     "rule": "parts_near_pin",
+     "pin": "ILIM",
+     "kinds": "R",
+     "max_mm": 3.0,
+     "page": 31,
+     "quote": "Locate all the TPS1663x family support components R(ILIM), R(PLIM), C(dVdT), R(IMON), UVLO, OVP resistors close to their connection pin.",
+     "basis": "the sheet says 'close'; 3.0 mm pad edge to pad edge is EdgeCoil's limit for support parts, set before any board was measured"
+    },
+    {
+     "rule": "parts_near_pin",
+     "pin": "dVdT",
+     "kinds": "C",
+     "max_mm": 3.0,
+     "page": 31,
+     "quote": "Locate all the TPS1663x family support components R(ILIM), R(PLIM), C(dVdT), R(IMON), UVLO, OVP resistors close to their connection pin.",
+     "basis": "the sheet says 'close'; 3.0 mm pad edge to pad edge is EdgeCoil's limit for support parts, set before any board was measured"
+    },
+    {
+     "rule": "parts_near_pin",
+     "pin": "UVLO",
+     "kinds": "R",
+     "max_mm": 3.0,
+     "page": 31,
+     "quote": "Locate all the TPS1663x family support components R(ILIM), R(PLIM), C(dVdT), R(IMON), UVLO, OVP resistors close to their connection pin.",
+     "basis": "the sheet says 'close'; 3.0 mm pad edge to pad edge is EdgeCoil's limit for support parts, set before any board was measured"
+    },
+    {
+     "rule": "parts_near_pin",
+     "pin": "OVP",
+     "kinds": "R",
+     "max_mm": 3.0,
+     "page": 31,
+     "quote": "Locate all the TPS1663x family support components R(ILIM), R(PLIM), C(dVdT), R(IMON), UVLO, OVP resistors close to their connection pin.",
+     "basis": "the sheet says 'close'; 3.0 mm pad edge to pad edge is EdgeCoil's limit for support parts, set before any board was measured"
+    }
+   ]
+  },
+  "AP63200WU-7": {
+   "doc": {
+    "file": "AP63200-AP63201-AP63203-AP63205.pdf",
+    "sha256": "ef99daa3789d835bc025dfcb4c605c5c2e6d3e7223e86d40b33e6b497ea5a722",
+    "id": "Diodes DS41326 Rev. 3-2",
+    "url": "https://www.diodes.com/assets/Datasheets/AP63200-AP63201-AP63203-AP63205.pdf"
+   },
+   "aliases": [
+    "AP63200"
+   ],
+   "role": "buck",
+   "pins": {
+    "page": 2,
+    "FB": "1",
+    "EN": "2",
+    "VIN": "3",
+    "GND": "4",
+    "SW": "5",
+    "BST": "6"
+   },
+   "layout": [
+    {
+     "rule": "cap_at_pins",
+     "pins": [
+      "VIN",
+      "GND"
+     ],
+     "max_mm": 2.0,
+     "page": 15,
+     "quote": "Place the VIN capacitors as close to the device as possible.",
+     "basis": "the sheet says 'as close as possible'; 2.0 mm pad edge to pad edge is EdgeCoil's limit (one 0603 body of gap), set before any board was measured"
+    },
+    {
+     "rule": "cap_gnd_via",
+     "pins": [
+      "VIN",
+      "GND"
+     ],
+     "near_mm": 3.0,
+     "max_mm": 1.0,
+     "page": 15,
+     "quote": "Provide sufficient vias for the input and output capacitors’ GND side",
+     "basis": "the sheet asks for vias at the caps' GND side; 1.0 mm pad edge to via edge is EdgeCoil's limit (as gndvia), for every cap across VIN/GND within 3.0 mm of the pins"
+    },
+    {
+     "rule": "parts_near_pin",
+     "pin": "FB",
+     "kinds": "RC",
+     "max_mm": 3.0,
+     "page": 15,
+     "quote": "Place the feedback components as close to FB as possible.",
+     "basis": "the sheet says 'close'; 3.0 mm pad edge to pad edge is EdgeCoil's limit for support parts, set before any board was measured",
+     "adjustable_only": true
+    }
+   ],
+   "constants": {
+    "VFB": {
+     "page": 5,
+     "row": "CCM, AP63200/AP63201",
+     "printed": [
+      "792",
+      "800",
+      "808"
+     ],
+     "printed_unit": "mV",
+     "unit": "V",
+     "cond": "CCM"
+    }
+   }
   }
  },
  "_layout": "Layout rules: each quotes its sheet (checked on the cited page) and carries EdgeCoil's distance limit, because sheets say 'as close as possible'. Distances are pad edge to pad edge (or via edge). A board accepts a measured miss only up to its measured value (layout-accept.json)."

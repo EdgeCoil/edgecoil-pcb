@@ -19,7 +19,7 @@ sys.path.insert(0, ROOT)
 from edgecoil_pcb import datasheet as ds, gndvia  # noqa: E402
 
 t = ds.load()
-ROLES = {"buck", "boost", "buck-boost", "controller", "efuse", "pd-sink", "mcu", "ldo", "other"}
+ROLES = {"buck", "boost", "buck-boost", "controller", "efuse", "pd-sink", "mcu", "ldo", "charger", "other"}
 for k, e in t.items():
     assert set(e["doc"]) >= {"file", "sha256", "id", "url"} and len(e["doc"]["sha256"]) == 64, k
     assert e.get("role") in ROLES, (k, e.get("role"))

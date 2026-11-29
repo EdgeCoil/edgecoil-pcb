@@ -105,6 +105,16 @@ Lines are reported OK, SHORT (exit 1) or UNCHECKED (exit 2). A catalogue error i
 It isn't part of the build: stock changes daily, and a build must work offline. One board was
 audited clean while its buck regulator had zero stock.
 
+## Order state
+
+    python3 -m edgecoil_pcb.orderstate <repo>
+
+Every board's ORDERING.md carries one `**Status:**` line: `not ready`, `ready: <rev> (<commit>)`,
+`files sent <date>: <rev> (<commit>)` or `ordered <date>: <rev> (<commit>), <n> assembled`. Every state
+but the first names a committed `release/<rev>/` folder whose SHA256SUMS must match its files. The
+board's build runs it last. It exists because a board was ordered from files built outside its repo
+while ORDERING.md still said it was not ready.
+
 ## Datasheet constants and hot-loop ground vias
 
 Two checks for faults that pass ERC, DRC, parity and the sims, and that two independent audits missed

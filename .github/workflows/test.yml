@@ -63,6 +63,8 @@ jobs:
         run: python3 ci/power_widths.py
       - name: Datasheet table is well formed; gndvia fails the buck block with its hot-loop vias removed
         run: python3 ci/gndvia_datasheet.py
+      - name: Order state in ORDERING.md matches the committed release files
+        run: python3 ci/orderstate.py
 
   downstream:
     runs-on: ubuntu-24.04

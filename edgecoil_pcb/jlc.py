@@ -79,6 +79,7 @@ PROVENANCE = {
     # ink-remote U5 as the in-stock ESP32-H2-MINI-1U-H4S, on the MINI-1's footprint (same pad field,
     # module datasheet Figs. 11/12): rot 0, centre 0.000; EasyEDA draws its rows 0.1 mm wider.
     "C49450282": "jlc_verify 2026-11-29 (ink-remote)",
+    "C22966": "jlc_verify 2026-11-29 (ink-remote)",  # UNI-ROYAL 0603WAF2700T5E, 270 ohm 0603
 }
 
 

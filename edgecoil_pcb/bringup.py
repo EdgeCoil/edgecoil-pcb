@@ -1,0 +1,221 @@
+# SPDX-FileCopyrightText: 2026 edgecoil
+# SPDX-License-Identifier: MIT
+"""A bring-up checklist generated from the board: what to measure on the first assembled board, where,
+and what each reading must be.
+
+Some faults no check on the design files can see: an inductive return path, a part fitted wrong,
+a datasheet figure everyone believed. The first powered board is the last chance to find them before
+more boards are built, so the checklist is generated from the same sources as the checks: the netlist
+and copper (probe points, as pad positions), and `datasheets.json` (each regulator's role and pins,
+guaranteed constants such as VFB, the MCU's supply window). An adjustable regulator's expected output
+is computed from the divider actually on the board and the table's VFB min/max, so a wrong divider or
+a wrong belief about VFB shows up as a reading outside the window, on the bench.
+
+    python3 -m edgecoil_pcb.bringup BOARD.kicad_pcb [--out BRINGUP.md]
+
+The board commits BRINGUP.md; its build regenerates it and fails if the committed copy differs, so the
+checklist always matches the board being ordered.
+"""
+import argparse
+import math
+import os
+import re
+import sys
+
+from . import datasheet as ds
+
+TOL = 0.01  # resistor tolerance assumed for divider windows (the boards use 1 %)
+
+
+def _mm(v):
+    import pcbnew
+    return pcbnew.ToMM(v)
+
+
+def _ohms(v):
+    m = re.match(r"^\s*([\d.]+)\s*([kKmMR]?)", v or "")
+    if not m:
+        return None
+    return float(m.group(1)) * {"k": 1e3, "K": 1e3, "M": 1e6, "m": 1e-3}.get(m.group(2), 1.0)
+
+
+def _at(p):
+    return f"{p.GetParentFootprint().GetReference()}.{p.GetNumber()} ({_mm(p.GetPosition().x):.1f}, {_mm(p.GetPosition().y):.1f})"
+
+
+def _divider(key, e, fb, netpads, table):
+    """(window, how, output net) from the resistor divider on an FB net and the part's VFB."""
+    vfb = ds.get(key, "VFB", table)
+    top = bot = out = None
+    for f, p in netpads.get(fb, []):
+        if not f.GetReference().startswith("R"):
+            continue
+        other = next((q.GetNetname() for q in f.Pads() if q.GetNetname() != fb), None)
+        if other == "GND":
+            bot = f
+        elif other:
+            top, out = f, other
+    if not (top and bot and _ohms(top.GetValue()) and _ohms(bot.GetValue())):
+        return None, f"no two-resistor divider found on {fb}: check the output by hand", out
+    rt, rb = _ohms(top.GetValue()), _ohms(bot.GetValue())
+    lo = vfb.min * (1 + rt * (1 - TOL) / (rb * (1 + TOL)))
+    hi = vfb.max * (1 + rt * (1 + TOL) / (rb * (1 - TOL)))
+    how = (f"{top.GetReference()} {top.GetValue()} / {bot.GetReference()} {bot.GetValue()} on {fb}, "
+           f"VFB {vfb.min:g}-{vfb.max:g} V ({key}, datasheets.json), 1 % resistors")
+    return (lo, hi), how, out
+
+
+def build(pcb, table=None):
+    import pcbnew
+    from .gndvia import resolve
+    from .layoutrules import load_accept
+    table = table or ds.load()
+    b = pcbnew.LoadBoard(pcb)
+    fps = sorted(b.GetFootprints(), key=lambda f: f.GetReference())
+    netpads = {}
+    for fp in fps:
+        for p in fp.Pads():
+            netpads.setdefault(p.GetNetname(), []).append((fp, p))
+
+    def probe(net):
+        """A good probe point on a net: a capacitor pad on it (largest pad first), else any pad."""
+        caps = [(f, p) for f, p in netpads.get(net, []) if f.GetReference().startswith("C")]
+        cand = caps or netpads.get(net, [])
+        if not cand:
+            return "(no pad)"
+        f, p = max(cand, key=lambda fp_: _mm(fp_[1].GetSize().x) * _mm(fp_[1].GetSize().y))
+        return _at(p)
+
+    rails, sw, uncovered, mcu = [], [], [], []
+    for fp in fps:
+        ref = fp.GetReference()
+        if not ref.startswith("U"):
+            continue
+        key = resolve(fp, table)
+        if not key:
+            uncovered.append(f"{ref} {fp.GetValue()}")
+            continue
+        e = table[key]
+        role = e.get("role", "")
+        pins = ds.pins(key, table)
+        bypad = {p.GetNumber(): p for p in fp.Pads()}
+        net = lambda fn: next((bypad[n].GetNetname() for n in pins.get(fn, []) if n in bypad), None)
+        if role == "controller" and "VFB" in e.get("constants", {}):
+            fb = net("FB")
+            window, how, out = _divider(key, e, fb, netpads, table)
+            rails.append((out or "?", f"{ref} {key} output", window, how, probe(out) if out else "?"))
+            continue
+        if role in ("buck", "boost", "buck-boost"):
+            swn = net("SW") or net("L1")
+            vin = net("VIN")
+            out = None
+            if swn:
+                for f, p in netpads.get(swn, []):
+                    if f.GetReference().startswith("L"):
+                        out = next((q.GetNetname() for q in f.Pads() if q.GetNetname() != swn), None)
+            window, how = None, ""
+            fb = net("FB")
+            if e.get("fixed_output"):
+                how = "fixed-output part: see its datasheet's output accuracy"
+            elif fb and "VFB" in e.get("constants", {}):
+                window, how, o2 = _divider(key, e, fb, netpads, table)
+                out = out or o2
+            rails.append((out or "?", f"{ref} {key} output", window, how, probe(out) if out else "?"))
+            sw.append((ref, key, swn, vin))
+        elif role == "efuse":
+            rails.append((net("OUT") or "?", f"{ref} {key} output (follows its input once enabled)", None,
+                          "should equal the input minus I x RON", probe(net("OUT")) if net("OUT") else "?"))
+        elif role == "mcu":
+            v = e.get("constants", {}).get("VDD") and ds.get(key, "VDD", table)
+            supply = next((n for n in {p.GetNetname() for p in fp.Pads()} if n and n != "GND"
+                           and len(netpads.get(n, [])) > 3 and re.search(r"3V3|VDD|3\.3", n)), None)
+            mcu.append((ref, key, supply, v))
+
+    errors = []
+    for ref, key, supply, v in mcu:
+        for net, what, window, how, at in rails:
+            if v and window and net == supply and (window[0] < v.min or window[1] > v.max):
+                errors.append(f"{net} ({what}) is {window[0]:.3f}-{window[1]:.3f} V on guaranteed figures, outside "
+                              f"{ref} {key}'s {v.min:.1f}-{v.max:.1f} V ({how})")
+    L = [f"# Bring-up checklist: {os.path.basename(pcb)[:-10]}",
+         "",
+         "Generated by `python3 -m edgecoil_pcb.bringup` from the board and `datasheets.json`; do not edit by hand.",
+         "Positions are board coordinates in mm (as in KiCad). Record every reading; a reading outside its",
+         "window stops the bring-up there.",
+         "",
+         "## 1. Unpowered: no shorts",
+         "",
+         "Meter on resistance, black lead on GND. A rail reading under about 10 ohm is a short: find it before",
+         "powering. Note each value (capacitors charge, so read after it settles).",
+         ""]
+    seen = []
+    for r in rails:
+        if r[0] not in seen and r[0] != "?":
+            seen.append(r[0])
+    for ref, key, swn, vin in sw:
+        for n in (vin,):
+            if n and n not in seen:
+                seen.append(n)
+    for ref, key, supply, v in mcu:
+        if supply and supply not in seen:
+            seen.append(supply)
+    for n in seen:
+        L.append(f"- [ ] {n} to GND at {probe(n)}: ____ ohm")
+    L += ["", "## 2. First power, current limited", "",
+          "Bench supply at the board's lowest input (5 V for a USB-C board, no PD contract yet), current limit",
+          "100 mA. Record the current. A board that hits the limit or warms anywhere: power off, find why.",
+          "", "- [ ] input current at 5 V: ____ mA", ""]
+    L += ["## 3. Rails", ""]
+    for net, what, window, how, at in rails:
+        w = f"expect **{window[0]:.3f}-{window[1]:.3f} V**" if window else "record the reading"
+        L.append(f"- [ ] {net} ({what}) at {at}: {w}. ____ V")
+        if how:
+            L.append(f"  - {'window from ' if window else ''}{how}")
+    for ref, key, supply, v in mcu:
+        if supply and v:
+            L.append(f"- [ ] {supply} at {ref} ({key}): must be inside the MCU's {v.min:.1f}-{v.max:.1f} V (datasheets.json). ____ V")
+    if sw:
+        L += ["", "## 4. Switching regulators (oscilloscope, short ground spring, not the long lead)", ""]
+        for ref, key, swn, vin in sw:
+            sp = next((p for f, p in netpads.get(swn, []) if f.GetReference().startswith("L")), None)
+            L.append(f"- [ ] {ref} {key}: switch node {swn} at {_at(sp) if sp else '?'}: clean edges, ringing "
+                     f"settles within a few cycles, steady frequency at light and full load. Peak ____ V, ring ____ V")
+            if vin:
+                L.append(f"- [ ] {ref}: input ripple on {vin} at {probe(vin)}, at full load: ____ mV p-p")
+    acc = load_accept(pcb)
+    if acc:
+        L += ["", "## 5. Accepted layout misses: watch these", ""]
+        for (at, rule), a in sorted(acc.items()):
+            L.append(f"- {at} ({rule}, accepted up to {a['max_mm']} mm): {a['reason']}")
+    if uncovered:
+        L += ["", "## Not covered (no datasheets.json entry): check these parts by hand", "",
+              ", ".join(uncovered)]
+    if errors:
+        L[1:1] = ["", "**DESIGN ERRORS (fix before ordering):**", ""] + [f"- {x}" for x in errors]
+    return "\n".join(L) + "\n", errors
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="edgecoil_pcb.bringup", description=__doc__.split("\n\n")[0])
+    ap.add_argument("pcb")
+    ap.add_argument("--out")
+    ap.add_argument("--check", help="fail if this committed file differs from what the board generates")
+    a = ap.parse_args(argv)
+    text, errors = build(a.pcb)
+    for x in errors:
+        print("FAIL:", x, file=sys.stderr)
+    if a.check:
+        if not os.path.exists(a.check) or open(a.check).read() != text:
+            print(f"{a.check} is stale: regenerate with python3 -m edgecoil_pcb.bringup {a.pcb} --out {a.check}")
+            return 1
+        print(f"bringup: {a.check} matches the board")
+        return 1 if errors else 0
+    if a.out:
+        open(a.out, "w").write(text)
+    else:
+        sys.stdout.write(text)
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -157,6 +157,17 @@ the board, refills the pours, and reports which check catches each: DRC, `gndvia
 survivor names the next check to write. It runs one DRC per mutant, so run it once per audit round,
 not in every build.
 
+## Bring-up checklist
+
+    python3 -m edgecoil_pcb.bringup board.kicad_pcb [--out BRINGUP.md | --check BRINGUP.md]
+
+Generated from the board and `datasheets.json`: no-short readings per rail, current-limited first power,
+each rail's expected window (an adjustable regulator's from the divider on the board and the table's
+guaranteed VFB), switch-node and input-ripple scope points as pad positions, and the board's accepted
+layout misses as places to watch. It fails (exit 1) when a rail's window falls outside the MCU's supply
+range, which catches a wrong divider or a wrong VFB belief from the copper alone. The board commits
+BRINGUP.md and its build checks it is current.
+
 ## Licences
 
 Code: MIT. Circuit blocks: CERN-OHL-S-2.0. The toolkit ships no third-party symbol or footprint

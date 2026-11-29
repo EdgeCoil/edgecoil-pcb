@@ -181,7 +181,21 @@
      "basis": "the sheet says 'close'; 3.0 mm pad edge to pad edge is EdgeCoil's limit for support parts, set before any board was measured",
      "adjustable_only": true
     }
-   ]
+   ],
+   "constants": {
+    "VFB": {
+     "page": 6,
+     "row": "-40°C 至 150°C",
+     "printed": [
+      "784",
+      "800",
+      "816"
+     ],
+     "printed_unit": "mV",
+     "unit": "V",
+     "cond": "TJ -40 to 150 C (the full guaranteed range)"
+    }
+   }
   },
   "LMR16020PDDAR": {
    "doc": {
@@ -300,6 +314,19 @@
     "VOUT": "20",
     "FB": "19",
     "AGND": "17"
+   },
+   "constants": {
+    "VFB": {
+     "page": 10,
+     "row": "FB reference Voltage",
+     "printed": [
+      "0.99",
+      "1",
+      "1.01"
+     ],
+     "printed_unit": "V",
+     "unit": "V"
+    }
    }
   },
   "TPS259474LRPWR": {

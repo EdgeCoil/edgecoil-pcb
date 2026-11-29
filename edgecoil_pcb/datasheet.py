@@ -130,6 +130,15 @@ def verify(mpns=None, table=None, where=None):
             if not any(row in ln.lower() and _subseq(ln.split(), want) for ln in page(c["page"])):
                 probs.append(f"{mpn} {name}: no line on p{c['page']} of {e['doc']['file']} has '{c['row']}' "
                              f"with {' '.join(want)} in that order")
+        for i, r in enumerate(e.get("layout", [])):
+            text = " ".join(" ".join(page(r["page"])).split()).lower()
+            if " ".join(r["quote"].translate(_DASH).split()).lower() not in text:
+                probs.append(f"{mpn} layout rule {i + 1} ({r['rule']}): its quote is not on p{r['page']} of {e['doc']['file']}")
+            for fn in (r.get("pins") or [r.get("pin")]):
+                if fn and fn not in pins(mpn, table):
+                    probs.append(f"{mpn} layout rule {i + 1} ({r['rule']}): pin {fn} is not in the part's pin table")
+            if not r.get("basis"):
+                probs.append(f"{mpn} layout rule {i + 1} ({r['rule']}): no basis for its limit")
         pt = e.get("pins")
         if pt:
             lines = page(pt["page"])

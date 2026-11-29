@@ -138,6 +138,25 @@ capacitor's ground pad (buck: VIN to GND; boost: VOUT to GND). An inductor-drivi
 entry fails; a `controller` (external FETs) is reported as not checked. It does not cover an
 eFuse's or an LDO's ground: only switching hot loops.
 
+## Datasheet layout rules and automated fault planting
+
+    python3 -m edgecoil_pcb.layoutrules board.kicad_pcb [-v]
+    python3 -m edgecoil_pcb.mutate board.kicad_pcb [--sites N] [--out MUTATION.txt]
+
+A part's `layout` rules in `datasheets.json` turn its sheet's layout section into checks: a capacitor
+across two pins (`cap_at_pins`), vias at the caps' GND side (`cap_gnd_via`) or at a pin
+(`gnd_via_at_pin`), support parts near a pin (`parts_near_pin`), vias in an exposed pad
+(`thermal_vias`). Each quotes its sheet, which `datasheet verify` finds on the cited page, and carries
+EdgeCoil's distance limit, because sheets only say "as close as possible". One rule comes from practice:
+a current-sense resistor's Kelvin taps land on the inner half of each pad. A board accepts a measured
+miss in `layout-accept.json`, only up to the value measured.
+
+`mutate` plants layout faults that keep every net connected (hot-loop vias removed, a ground-pin via
+removed, Kelvin taps moved outward, a power net thinned to 0.2 mm, exposed-pad vias removed) in copies of
+the board, refills the pours, and reports which check catches each: DRC, `gndvia` or `layoutrules`. A
+survivor names the next check to write. It runs one DRC per mutant, so run it once per audit round,
+not in every build.
+
 ## Licences
 
 Code: MIT. Circuit blocks: CERN-OHL-S-2.0. The toolkit ships no third-party symbol or footprint

@@ -31,7 +31,47 @@
      "cond": "CCM",
      "printed_unit": "mV"
     }
-   }
+   },
+   "layout": [
+    {
+     "rule": "cap_at_pins",
+     "pins": [
+      "VIN",
+      "GND"
+     ],
+     "max_mm": 2.0,
+     "page": 19,
+     "quote": "Place the input capacitors as closely across VIN and GND as possible.",
+     "basis": "the sheet says 'as close as possible'; 2.0 mm pad edge to pad edge is EdgeCoil's limit (one 0603 body of gap), set before any board was measured"
+    },
+    {
+     "rule": "gnd_via_at_pin",
+     "pin": "GND",
+     "max_mm": 1.0,
+     "page": 19,
+     "quote": "Add as many vias as possible around both the GND pin",
+     "basis": "the sheet asks for vias at the pin; 1.0 mm pad edge to via edge (one via and its clearance) is EdgeCoil's limit, the same as gndvia"
+    },
+    {
+     "rule": "parts_near_pin",
+     "pin": "SW",
+     "kinds": "L",
+     "max_mm": 3.0,
+     "page": 19,
+     "quote": "Place the inductor as close to SW as possible.",
+     "basis": "the sheet says 'close'; 3.0 mm pad edge to pad edge is EdgeCoil's limit for support parts, set before any board was measured"
+    },
+    {
+     "rule": "parts_near_pin",
+     "pin": "FB",
+     "kinds": "RC",
+     "max_mm": 3.0,
+     "page": 19,
+     "quote": "Place the feedback components as close to FB as possible.",
+     "basis": "the sheet says 'close'; 3.0 mm pad edge to pad edge is EdgeCoil's limit for support parts, set before any board was measured",
+     "adjustable_only": true
+    }
+   ]
   },
   "AP63203WU-7": {
    "doc": {
@@ -52,7 +92,43 @@
     "GND": "4",
     "SW": "5",
     "BST": "6"
-   }
+   },
+   "layout": [
+    {
+     "rule": "cap_at_pins",
+     "pins": [
+      "VIN",
+      "GND"
+     ],
+     "max_mm": 2.0,
+     "page": 15,
+     "quote": "Place the VIN capacitors as close to the device as possible.",
+     "basis": "the sheet says 'as close as possible'; 2.0 mm pad edge to pad edge is EdgeCoil's limit (one 0603 body of gap), set before any board was measured"
+    },
+    {
+     "rule": "cap_gnd_via",
+     "pins": [
+      "VIN",
+      "GND"
+     ],
+     "near_mm": 3.0,
+     "max_mm": 1.0,
+     "page": 15,
+     "quote": "Provide sufficient vias for the input and output capacitors’ GND side",
+     "basis": "the sheet asks for vias at the caps' GND side; 1.0 mm pad edge to via edge is EdgeCoil's limit (as gndvia), for every cap across VIN/GND within 3.0 mm of the pins"
+    },
+    {
+     "rule": "parts_near_pin",
+     "pin": "FB",
+     "kinds": "RC",
+     "max_mm": 3.0,
+     "page": 15,
+     "quote": "Place the feedback components as close to FB as possible.",
+     "basis": "the sheet says 'close'; 3.0 mm pad edge to pad edge is EdgeCoil's limit for support parts, set before any board was measured",
+     "adjustable_only": true
+    }
+   ],
+   "fixed_output": true
   },
   "TPS62933FDRLR": {
    "doc": {
@@ -74,7 +150,38 @@
     "SW": "5",
     "BST": "6",
     "FB": "8"
-   }
+   },
+   "layout": [
+    {
+     "rule": "cap_at_pins",
+     "pins": [
+      "VIN",
+      "GND"
+     ],
+     "max_mm": 2.0,
+     "page": 39,
+     "quote": "将一个或多个 0.1μF 去耦电容器尽可能靠近 VIN 和 GND 引脚放置",
+     "basis": "the sheet says 'as close as possible'; 2.0 mm pad edge to pad edge is EdgeCoil's limit (one 0603 body of gap), set before any board was measured"
+    },
+    {
+     "rule": "gnd_via_at_pin",
+     "pin": "GND",
+     "max_mm": 1.0,
+     "page": 39,
+     "quote": "VIN 和 GND 布线必须尽可能宽，并在其上提供足够的过孔",
+     "basis": "the sheet asks for vias at the pin; 1.0 mm pad edge to via edge (one via and its clearance) is EdgeCoil's limit, the same as gndvia"
+    },
+    {
+     "rule": "parts_near_pin",
+     "pin": "FB",
+     "kinds": "RC",
+     "max_mm": 3.0,
+     "page": 39,
+     "quote": "将反馈分压器尽可能靠近 FB 引脚放置",
+     "basis": "the sheet says 'close'; 3.0 mm pad edge to pad edge is EdgeCoil's limit for support parts, set before any board was measured",
+     "adjustable_only": true
+    }
+   ]
   },
   "LMR16020PDDAR": {
    "doc": {
@@ -95,7 +202,39 @@
     "FB": "5",
     "GND": "7",
     "SW": "8"
-   }
+   },
+   "layout": [
+    {
+     "rule": "cap_at_pins",
+     "pins": [
+      "VIN",
+      "GND"
+     ],
+     "max_mm": 2.0,
+     "page": 24,
+     "quote": "The input bypass capacitor CIN must be placed as close as possible to the VIN pin and ground.",
+     "basis": "the sheet says 'as close as possible'; 2.0 mm pad edge to pad edge is EdgeCoil's limit (one 0603 body of gap), set before any board was measured"
+    },
+    {
+     "rule": "parts_near_pin",
+     "pin": "SW",
+     "kinds": "L",
+     "max_mm": 3.0,
+     "page": 24,
+     "quote": "The inductor L should be placed close to the SW pin",
+     "basis": "the sheet says 'close'; 3.0 mm pad edge to pad edge is EdgeCoil's limit for support parts, set before any board was measured"
+    },
+    {
+     "rule": "parts_near_pin",
+     "pin": "FB",
+     "kinds": "RC",
+     "max_mm": 3.0,
+     "page": 24,
+     "quote": "should be kept close to the FB pin.",
+     "basis": "the sheet says 'close'; 3.0 mm pad edge to pad edge is EdgeCoil's limit for support parts, set before any board was measured",
+     "adjustable_only": true
+    }
+   ]
   },
   "TPS63001DRCR": {
    "doc": {
@@ -119,7 +258,31 @@
     "VINA": "8",
     "GND": "9",
     "FB": "10"
-   }
+   },
+   "layout": [
+    {
+     "rule": "cap_at_pins",
+     "pins": [
+      "VIN",
+      "PGND"
+     ],
+     "max_mm": 2.0,
+     "page": 16,
+     "quote": "The input capacitor, output capacitor, and the inductor should be placed as close as possible to the IC.",
+     "basis": "the sheet says 'as close as possible'; 2.0 mm pad edge to pad edge is EdgeCoil's limit (one 0603 body of gap), set before any board was measured"
+    },
+    {
+     "rule": "cap_at_pins",
+     "pins": [
+      "VOUT",
+      "PGND"
+     ],
+     "max_mm": 2.0,
+     "page": 16,
+     "quote": "The input capacitor, output capacitor, and the inductor should be placed as close as possible to the IC.",
+     "basis": "the sheet says 'as close as possible'; 2.0 mm pad edge to pad edge is EdgeCoil's limit (one 0603 body of gap), set before any board was measured"
+    }
+   ]
   },
   "LM5177DCPR": {
    "doc": {
@@ -214,7 +377,45 @@
      "unit": "A",
      "printed_unit": "uA"
     }
-   }
+   },
+   "pins": {
+    "page": 5,
+    "EN/UVLO": "1",
+    "IN": "5",
+    "OUT": "6",
+    "DVDT": "7",
+    "GND": "8"
+   },
+   "layout": [
+    {
+     "rule": "cap_at_pins",
+     "pins": [
+      "IN",
+      "GND"
+     ],
+     "max_mm": 2.0,
+     "page": 62,
+     "quote": "The optimal placement of the decoupling capacitor is closest to the IN and GND terminals of the device.",
+     "basis": "the sheet says 'as close as possible'; 2.0 mm pad edge to pad edge is EdgeCoil's limit (one 0603 body of gap), set before any board was measured"
+    },
+    {
+     "rule": "gnd_via_at_pin",
+     "pin": "GND",
+     "max_mm": 1.0,
+     "page": 63,
+     "quote": "The GND terminal must be tied to the PCB ground plane at the terminal of the IC with the shortest possible trace.",
+     "basis": "the sheet asks for vias at the pin; 1.0 mm pad edge to via edge (one via and its clearance) is EdgeCoil's limit, the same as gndvia"
+    },
+    {
+     "rule": "parts_near_pin",
+     "pin": "DVDT",
+     "kinds": "C",
+     "max_mm": 3.0,
+     "page": 63,
+     "quote": "Locate the following support components close to the connection pins:",
+     "basis": "the sheet says 'close'; 3.0 mm pad edge to pad edge is EdgeCoil's limit for support parts, set before any board was measured"
+    }
+   ]
   },
   "HUSB238_002DD": {
    "doc": {
@@ -272,5 +473,6 @@
     }
    }
   }
- }
+ },
+ "_layout": "Layout rules: each quotes its sheet (checked on the cited page) and carries EdgeCoil's distance limit, because sheets say 'as close as possible'. Distances are pad edge to pad edge (or via edge). A board accepts a measured miss only up to its measured value (layout-accept.json)."
 }

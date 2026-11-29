@@ -44,6 +44,14 @@ with tempfile.TemporaryDirectory() as d:
 
     if os.path.isdir(ds.store()):
         assert ds.verify(table=t) == [], ds.verify(table=t)
+        import copy
+        bad = copy.deepcopy(t)
+        bad["AP63301WU-7"]["layout"][0]["quote"] = "Place the input capacitors anywhere convenient."
+        assert any("quote is not on" in x for x in ds.verify(["AP63301WU-7"], bad)), "a changed layout quote must fail"
+    for k, e in t.items():
+        for r in e.get("layout", []):
+            assert r["rule"] in ("cap_at_pins", "cap_gnd_via", "gnd_via_at_pin", "parts_near_pin", "thermal_vias"), (k, r["rule"])
+            assert r.get("basis") and r.get("quote") and isinstance(r.get("page"), int), (k, r)
 
     # gndvia on the buck block's own board, then with the vias at its hot-loop ground pads removed
     env = dict(os.environ, DRC_DUMP=os.path.join(d, "buck"), PYTHONPATH=ROOT)
@@ -73,6 +81,17 @@ with tempfile.TemporaryDirectory() as d:
     nfail = len(fails)
     rc, _ = run(*[f"--accept={f.split()[1]}=test" for f in fails])
     assert rc == 0
+    # layoutrules: the block board passes; the planted copy fails its GND-pin rule
+    lr = lambda pcb_: subprocess.run([sys.executable, "-m", "edgecoil_pcb.layoutrules", pcb_], cwd=ROOT,
+                                     capture_output=True, text=True)
+    r0, r1 = lr(pcb), lr(planted)
+    assert r0.returncode == 0, r0.stdout
+    assert r1.returncode == 1 and "cap_gnd_via" in r1.stdout, r1.stdout
+    # mutate: planting the hot-loop via fault in the block board is caught
+    m = subprocess.run([sys.executable, "-m", "edgecoil_pcb.mutate", pcb, "--sites", "1"], cwd=ROOT,
+                       capture_output=True, text=True)
+    hot = [ln for ln in m.stdout.splitlines() if ln.startswith("drop_hot_vias")]
+    assert hot and "caught by" in hot[0], m.stdout[-1500:]
 
 print(f"gndvia_datasheet: OK ({len(t)} table entries well formed; lint finds the duplicate; gndvia passes the buck block, "
       f"fails {nfail} of its 3 pads with {gone} hot-loop vias removed)")

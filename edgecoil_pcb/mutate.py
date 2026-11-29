@@ -76,11 +76,10 @@ def _gnd_vias_near(b, pads, r_mm):
 def _remove_vias(b, vias):
     """Remove vias and every track whose end sat on one (repeat while stubs dangle)."""
     pts = {(v.GetPosition().x, v.GetPosition().y) for v in vias}
-    for v in vias:
-        b.Remove(v)
-    for t in [t for t in b.GetTracks() if t.GetClass() == "PCB_TRACK" and t.GetNetname() == "GND"]:
-        if (t.GetStart().x, t.GetStart().y) in pts or (t.GetEnd().x, t.GetEnd().y) in pts:
-            b.Remove(t)
+    stubs = [t for t in b.GetTracks() if t.GetClass() == "PCB_TRACK" and t.GetNetname() == "GND"
+             and ((t.GetStart().x, t.GetStart().y) in pts or (t.GetEnd().x, t.GetEnd().y) in pts)]
+    for item in list(vias) + stubs:
+        b.Delete(item)   # Delete, not Remove: a removed-but-owned item crashed a later zone fill in CI
 
 
 def sites(b, table):
@@ -196,11 +195,14 @@ def main(argv=None):
     import pcbnew
     table = ds.load()
     if a.one:
+        import faulthandler
+        faulthandler.enable()   # a native crash in pcbnew prints the Python line it happened on
         op, label, src, dst = a.one
         b = pcbnew.LoadBoard(src)
         fn = [f for o, l, f in sites(b, table) if (o, l) == (op, label)][0]
         n = fn(b)
         if n:
+            b.BuildConnectivity()
             pcbnew.ZONE_FILLER(b).Fill(b.Zones())
             b.Save(dst)
         print(n, flush=True)
@@ -240,7 +242,8 @@ def main(argv=None):
             try:
                 n = int(r.stdout.strip().splitlines()[-1])
             except (ValueError, IndexError):
-                results.append((op, label, f"planting failed: {r.stderr.strip().splitlines()[-1:]}", []))
+                err = [ln for ln in r.stderr.splitlines() if "Debug:" not in ln and "swig" not in ln]
+                results.append((op, label, f"planting failed (rc {r.returncode}): {' | '.join(err[-6:])[:600]}", []))
                 continue
             if not n:
                 results.append((op, label, "not applicable (nothing to change)", []))

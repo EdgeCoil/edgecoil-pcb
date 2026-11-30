@@ -1832,6 +1832,57 @@
      "cond": "CCM"
     }
    }
+  },
+  "LP5308QVF": {
+   "doc": {
+    "file": "lp5308.pdf",
+    "sha256": "9b63f1739270892b54ee9047b7640b605b31d998b10da10610a4ab118300f2e5",
+    "id": "LOWPOWER LP5308 Rev0.7 Jan-2022",
+    "url": "https://www.lcsc.com/product-detail/C19193719.html"
+   },
+   "aliases": [
+    "LP5308",
+    "LP5308B6F"
+   ],
+   "role": "efuse",
+   "constants": {
+    "VOVP_R": {
+     "page": 4,
+     "row": "VOVP_R VIN voltage rising",
+     "printed": [
+      "5.70",
+      "5.85",
+      "6.00"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "TA -40..85 C"
+    },
+    "VOVP_F": {
+     "page": 4,
+     "row": "VOVP_F VIN voltage falling",
+     "printed": [
+      "5.60",
+      "5.75",
+      "5.90"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "TA -40..85 C"
+    },
+    "RDSON": {
+     "page": 4,
+     "row": "On-resistance",
+     "printed": [
+      null,
+      "135",
+      "165"
+     ],
+     "printed_unit": "mΩ",
+     "unit": "Ω",
+     "cond": "VIN = 5 V, 200 mA, TA = 25 C"
+    }
+   }
   }
  },
  "_layout": "Layout rules: each quotes its sheet (checked on the cited page) and carries EdgeCoil's distance limit, because sheets say 'as close as possible'. Distances are pad edge to pad edge (or via edge). A board accepts a measured miss only up to its measured value (layout-accept.json)."

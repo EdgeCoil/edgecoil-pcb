@@ -44,6 +44,7 @@ Window = namedtuple("Window", "min typ max unit")
 # A constant:  {"page": 6, "row": "Feedback Voltage", "printed": ["792", "800", "808"], "printed_unit": "mV",
 #               "unit": "V"}: min/typ/max exactly as printed (null where the sheet leaves one blank), the unit
 # as printed on that row; values come out in `unit`. `row` is text on the same line as the numbers.
+# "unit_in_header": true when the table prints the unit only in its column header (TE's coil tables).
 _DASH = str.maketrans({"–": "-", "−": "-", "—": "-", "µ": "u", "μ": "u"})
 
 
@@ -56,8 +57,16 @@ def load(path=TABLE):
         return json.load(fh)["parts"]
 
 
+# A printed bound may be "±0.1" (a symmetric limit: the magnitude is stored) or rail-relative, "(V+)-2" /
+# "(V-)+2" (the headroom to that rail is stored); `cond` says which. The verifier matches the token as printed.
+_RAIL = re.compile(r"^\([^)]*\)[+-]")
+
+
 def _num(s):
-    return None if s is None else float(s.translate(_DASH))
+    if s is None:
+        return None
+    s = s.translate(_DASH)
+    return float(_RAIL.sub("", s).lstrip("±"))
 
 
 _PREFIX = {"": 1.0, "m": 1e-3, "u": 1e-6, "n": 1e-9, "p": 1e-12, "k": 1e3, "M": 1e6}
@@ -85,8 +94,10 @@ def pins(mpn, table=None):
     return {k: (v if isinstance(v, list) else [v]) for k, v in p.items() if k != "page"}
 
 
-def _page_text(pdf, page):
-    out = subprocess.run(["pdftotext", "-layout", "-f", str(page), "-l", str(page), pdf, "-"],
+def _page_text(pdf, page, mode="layout"):
+    """The page's lines, whitespace-normalised. `mode` is the doc's "text" (default "layout"; "raw" for a sheet
+    whose tables only come out in content order, such as TE's relay sheets)."""
+    out = subprocess.run(["pdftotext", f"-{mode}", "-f", str(page), "-l", str(page), pdf, "-"],
                          capture_output=True, text=True, check=True).stdout
     return [" ".join(line.translate(_DASH).split()) for line in out.splitlines()]
 
@@ -122,10 +133,12 @@ def verify(mpns=None, table=None, where=None):
 
         def page(n):
             if n not in cache:
-                cache[n] = _page_text(pdf, n)
+                cache[n] = _page_text(pdf, n, e["doc"].get("text", "layout"))
             return cache[n]
         for name, c in e.get("constants", {}).items():
-            want = [p.translate(_DASH) for p in c["printed"] if p is not None] + [c["printed_unit"]]
+            want = [p.translate(_DASH) for p in c["printed"] if p is not None]
+            if not c.get("unit_in_header"):  # a table that prints its units once, in the column header
+                want.append(c["printed_unit"])
             row = c["row"].lower()
             if not any(row in ln.lower() and _subseq(ln.split(), want) for ln in page(c["page"])):
                 probs.append(f"{mpn} {name}: no line on p{c['page']} of {e['doc']['file']} has '{c['row']}' "

@@ -1190,6 +1190,648 @@
      "cond": "CCM"
     }
    }
+  },
+  "TPS65131RGER": {
+   "doc": {
+    "file": "tps65131.pdf",
+    "sha256": "e8360b9509047317416cfd9163a09d8cdf5c8accbd4e702ad6a43292ef48e0ed",
+    "id": "TI SLVS493E",
+    "url": "https://www.ti.com/lit/ds/symlink/tps65131.pdf"
+   },
+   "aliases": [
+    "TPS65131"
+   ],
+   "role": "boost-inverter",
+   "pins": {
+    "page": 3,
+    "INP": [
+     "1",
+     "24"
+    ],
+    "PGND": [
+     "2",
+     "3"
+    ],
+    "VIN": "4",
+    "INN": [
+     "5",
+     "6"
+    ],
+    "BSW": "7",
+    "ENP": "8",
+    "PSP": "9",
+    "ENN": "10",
+    "PSN": "11",
+    "OUTN": [
+     "13",
+     "14"
+    ],
+    "VNEG": "15",
+    "FBN": "16",
+    "VREF": "17",
+    "CN": "18",
+    "AGND": "19",
+    "CP": "21",
+    "FBP": "22",
+    "VPOS": "23"
+   },
+   "constants": {
+    "VIN_ABSMAX": {
+     "page": 4,
+     "row": "VIN, INN Input voltage at pins",
+     "printed": [
+      "-0.3",
+      null,
+      "6"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "absolute maximum"
+    },
+    "VIN": {
+     "page": 5,
+     "row": "Input voltage range",
+     "printed": [
+      "2.7",
+      null,
+      "5.5"
+     ],
+     "printed_unit": "V",
+     "unit": "V"
+    },
+    "VPOS_MAX": {
+     "page": 5,
+     "row": "VPOS Adjustable output voltage range",
+     "printed": [
+      null,
+      null,
+      "15"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "recommended maximum positive output"
+    },
+    "VNEG_MIN": {
+     "page": 5,
+     "row": "VNEG Adjustable output voltage range",
+     "printed": [
+      "-15",
+      null,
+      "-2"
+     ],
+     "printed_unit": "V",
+     "unit": "V"
+    },
+    "VREF": {
+     "page": 5,
+     "row": "Reference voltage",
+     "printed": [
+      "1.2",
+      "1.213",
+      "1.225"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "IREF = 10 uA"
+    },
+    "VFBP": {
+     "page": 5,
+     "row": "Positive feedback regulation voltage",
+     "printed": [
+      "1.189",
+      "1.213",
+      "1.237"
+     ],
+     "printed_unit": "V",
+     "unit": "V"
+    },
+    "VFBN": {
+     "page": 5,
+     "row": "Negative feedback regulation voltage",
+     "printed": [
+      "-0.024",
+      "0",
+      "0.024"
+     ],
+     "printed_unit": "V",
+     "unit": "V"
+    },
+    "ILIMP": {
+     "page": 5,
+     "row": "TPS65131 Boost switch current limit",
+     "printed": [
+      "1800",
+      "1950",
+      "2200"
+     ],
+     "printed_unit": "mA",
+     "unit": "A",
+     "cond": "VIN = 3.6 V, VPOS = 8 V"
+    },
+    "ILIMN": {
+     "page": 5,
+     "row": "TPS65131 Inverter switch current limit",
+     "printed": [
+      "1800",
+      "1950",
+      "2200"
+     ],
+     "printed_unit": "mA",
+     "unit": "A",
+     "cond": "VIN = 3.6 V"
+    },
+    "FS": {
+     "page": 6,
+     "row": "Oscillator frequency",
+     "printed": [
+      "1250",
+      "1380",
+      "1500"
+     ],
+     "printed_unit": "kHz",
+     "unit": "Hz"
+    }
+   }
+  },
+  "TPS7A4901DGNR": {
+   "doc": {
+    "file": "tps7a49.pdf",
+    "sha256": "6b996b708f9aca599502dea2c06f3b2dfdcbf8cd56aeff5120a2f968ef8895ca",
+    "id": "TI SBVS121E",
+    "url": "https://www.ti.com/lit/ds/symlink/tps7a49.pdf"
+   },
+   "aliases": [
+    "TPS7A490"
+   ],
+   "role": "ldo",
+   "pins": {
+    "page": 4,
+    "OUT": "1",
+    "FB": "2",
+    "GND": "4",
+    "EN": "5",
+    "IN": "8"
+   },
+   "constants": {
+    "VIN": {
+     "page": 6,
+     "row": "Input voltage range",
+     "printed": [
+      "3",
+      null,
+      "35"
+     ],
+     "printed_unit": "V",
+     "unit": "V"
+    },
+    "VREF": {
+     "page": 6,
+     "row": "Internal reference",
+     "printed": [
+      "1.176",
+      "1.188",
+      "1.212"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "TJ = 25 C"
+    },
+    "VOUT_ACC": {
+     "page": 6,
+     "row": "Overall accuracy",
+     "printed": [
+      "-2.5",
+      null,
+      "2.5"
+     ],
+     "printed_unit": "%VOUT",
+     "unit": "%VOUT",
+     "cond": "VOUT(nom) + 1 V <= |VIN|, 1 mA <= IOUT <= 150 mA; over temperature"
+    },
+    "VDO": {
+     "page": 6,
+     "row": "IOUT = 150 mA",
+     "printed": [
+      null,
+      "333",
+      "600"
+     ],
+     "printed_unit": "mV",
+     "unit": "V",
+     "cond": "VIN = 95% VOUT(nom), IOUT = 150 mA"
+    }
+   }
+  },
+  "TPS7A3001DGNR": {
+   "doc": {
+    "file": "tps7a30.pdf",
+    "sha256": "b60d6fd8d7220e9f8a4dcfeaa7438a5e5e419ef589e1ea85e9d04781f2203ae5",
+    "id": "TI SBVS125D",
+    "url": "https://www.ti.com/lit/ds/symlink/tps7a30.pdf"
+   },
+   "aliases": [
+    "TPS7A300"
+   ],
+   "role": "ldo",
+   "pins": {
+    "page": 4,
+    "OUT": "1",
+    "FB": "2",
+    "GND": "4",
+    "EN": "5",
+    "IN": "8"
+   },
+   "constants": {
+    "VREF": {
+     "page": 7,
+     "row": "Internal reference",
+     "printed": [
+      "-1.202",
+      "-1.179",
+      "-1.166"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "TJ = 25 C"
+    },
+    "VOUT_ACC": {
+     "page": 7,
+     "row": "Overall accuracy",
+     "printed": [
+      "-2.5",
+      null,
+      "2.5"
+     ],
+     "printed_unit": "%VOUT",
+     "unit": "%VOUT",
+     "cond": "VOUT(nom) + 1 V <= |VIN|, 1 mA <= IOUT <= 200 mA; over temperature"
+    },
+    "VDO": {
+     "page": 7,
+     "row": "IOUT = 200 mA",
+     "printed": [
+      null,
+      "325",
+      "600"
+     ],
+     "printed_unit": "mV",
+     "unit": "V",
+     "cond": "VIN = 95% VOUT(nom), IOUT = 200 mA"
+    }
+   }
+  },
+  "PGA2310UA": {
+   "doc": {
+    "file": "pga2310.pdf",
+    "sha256": "87f660dc5010c9535d6ac619774a089e212c6485f19db34ca509ab152a3f16b6",
+    "id": "TI SBOS207C",
+    "url": "https://www.ti.com/lit/ds/symlink/pga2310.pdf"
+   },
+   "aliases": [
+    "PGA2310"
+   ],
+   "role": "other",
+   "constants": {
+    "VA": {
+     "page": 4,
+     "row": "Positive analog power supply",
+     "printed": [
+      "4.5",
+      "15",
+      "15.5"
+     ],
+     "printed_unit": "V",
+     "unit": "V"
+    },
+    "VD": {
+     "page": 4,
+     "row": "Digital power supply",
+     "printed": [
+      "4.5",
+      "5",
+      "5.5"
+     ],
+     "printed_unit": "V",
+     "unit": "V"
+    },
+    "V_RAIL_HEADROOM": {
+     "page": 5,
+     "row": "Voltage Range, Input and Output",
+     "printed": [
+      null,
+      null,
+      "1.5"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "input and output swing to within this of each analog rail; printed '(VA-) + 1.5 (VA-) - 1.5' (the max column's VA- is the sheet's typo for VA+, p8 text confirms 'within 1.5 V of the analog power supplies')"
+    },
+    "VN_OUT": {
+     "page": 5,
+     "row": "Output Noise",
+     "printed": [
+      null,
+      "9.5",
+      "13.5"
+     ],
+     "printed_unit": "uVRMS",
+     "unit": "VRMS",
+     "cond": "VIN = AGND, gain 0 dB, 10 Hz-20 kHz, unweighted"
+    },
+    "VIH": {
+     "page": 5,
+     "row": "High-Level Input Voltage",
+     "printed": [
+      "2",
+      null,
+      null
+     ],
+     "printed_unit": "V",
+     "unit": "V"
+    }
+   }
+  },
+  "INA137UA": {
+   "doc": {
+    "file": "ina137.pdf",
+    "sha256": "48bf37b34c3449beb03992f2e4df145f13fc675d7329520980d9d03203a0fdaa",
+    "id": "TI SBOS072",
+    "url": "https://www.ti.com/lit/ds/symlink/ina137.pdf"
+   },
+   "aliases": [
+    "INA137"
+   ],
+   "role": "other",
+   "constants": {
+    "GAIN_ERR": {
+     "page": 2,
+     "row": "Error VO = -10V to 10V",
+     "printed": [
+      null,
+      "±0.01",
+      "±0.1"
+     ],
+     "printed_unit": "%",
+     "unit": "%",
+     "cond": "printed +/-: the gain is 0.5 V/V within +/-0.1 % (max)"
+    },
+    "VO_RAIL_HEADROOM_POS": {
+     "page": 2,
+     "row": "Voltage Output, Positive",
+     "printed": [
+      null,
+      null,
+      "(V+)-2"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "headroom to V+, guaranteed (MIN column), RL = 2 kOhm: the output reaches at least (V+) - max"
+    },
+    "VO_RAIL_HEADROOM_NEG": {
+     "page": 2,
+     "row": "Negative",
+     "printed": [
+      null,
+      null,
+      "(V-)+2"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "headroom to V-, guaranteed (MIN column), RL = 2 kOhm: the output reaches at least (V-) + max"
+    },
+    "CMRR": {
+     "page": 2,
+     "row": "Common-Mode Rejection VCM",
+     "printed": [
+      "74",
+      "90",
+      null
+     ],
+     "printed_unit": "dB",
+     "unit": "dB"
+    }
+   }
+  },
+  "OPA1612AIDR": {
+   "doc": {
+    "file": "opa1612.pdf",
+    "sha256": "a7b107d9642294fa29e688c6b5f9ea606c52c298c848a125291cc3e661e67c59",
+    "id": "TI SBOS450C",
+    "url": "https://www.ti.com/lit/ds/symlink/opa1612.pdf"
+   },
+   "aliases": [
+    "OPA1612"
+   ],
+   "role": "other",
+   "constants": {
+    "VS": {
+     "page": 4,
+     "row": "Supply voltage (V+ - V-)",
+     "printed": [
+      "4.5",
+      null,
+      "36"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "total supply, recommended"
+    },
+    "VO_RAIL_HEADROOM": {
+     "page": 6,
+     "row": "RL = 2 kΩ, AOL ≥ 110 dB",
+     "printed": [
+      null,
+      null,
+      "0.6"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "headroom to each rail, guaranteed: the output swings (V-) + 0.6 ... (V+) - 0.6 V, RL = 2 kOhm"
+    }
+   }
+  },
+  "PCM5102APWR": {
+   "doc": {
+    "file": "pcm5102a.pdf",
+    "sha256": "a522083606b8e994875883215046fbdb92fd362996ca97719d259fbe9df07a85",
+    "id": "TI SLAS859C",
+    "url": "https://www.ti.com/lit/ds/symlink/pcm5102a.pdf"
+   },
+   "aliases": [
+    "PCM5102A"
+   ],
+   "role": "other",
+   "constants": {
+    "VFS": {
+     "page": 9,
+     "row": "Output voltage",
+     "printed": [
+      null,
+      "2.1",
+      null
+     ],
+     "printed_unit": "VRMS",
+     "unit": "VRMS",
+     "cond": "full scale, single-ended; typical only, so the level bound uses GAIN_ERR"
+    },
+    "GAIN_ERR": {
+     "page": 9,
+     "row": "Gain error",
+     "printed": [
+      "-6",
+      null,
+      "6"
+     ],
+     "printed_unit": "%",
+     "unit": "%",
+     "cond": "% of FSR; printed typ +/-2"
+    },
+    "AVDD": {
+     "page": 9,
+     "row": "AVDD Analog supply voltage",
+     "printed": [
+      "3",
+      "3.3",
+      "3.6"
+     ],
+     "printed_unit": "VDC",
+     "unit": "VDC"
+    }
+   }
+  },
+  "IM02GR": {
+   "doc": {
+    "file": "im02gr.pdf",
+    "sha256": "dedb8e089d721aa0eeed8137302a7928b88003b812170455b7210b364a43246c",
+    "id": "TE Axicom IM relay, Rev. 0116 (01-2016)",
+    "url": "https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocNm=IM_series_relay_data_sheet_E&DocType=DS&DocLang=English",
+    "text": "raw"
+   },
+   "role": "other",
+   "constants": {
+    "UNOM": {
+     "page": 1,
+     "row": "02 4.5",
+     "printed": [
+      null,
+      "4.5",
+      null
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "coil code 02 (IM02GR, p5 ordering table): rated coil voltage",
+     "unit_in_header": true
+    },
+    "UOP": {
+     "page": 1,
+     "row": "02 4.5 3.38",
+     "printed": [
+      null,
+      null,
+      "3.38"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "coil code 02: operate voltage, max",
+     "unit_in_header": true
+    },
+    "UREL": {
+     "page": 1,
+     "row": "02 4.5 3.38 0.45",
+     "printed": [
+      "0.45",
+      null,
+      null
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "coil code 02: release voltage, min",
+     "unit_in_header": true
+    },
+    "RCOIL": {
+     "page": 1,
+     "row": "02 4.5 3.38 0.45 145",
+     "printed": [
+      null,
+      "145",
+      null
+     ],
+     "printed_unit": "Ohm",
+     "unit": "Ohm",
+     "cond": "coil code 02: coil resistance, +/-10 % (the sheet's coil-table note)",
+     "unit_in_header": true
+    }
+   }
+  },
+  "AP63201WU-7": {
+   "doc": {
+    "file": "AP63200-AP63201-AP63203-AP63205.pdf",
+    "sha256": "ef99daa3789d835bc025dfcb4c605c5c2e6d3e7223e86d40b33e6b497ea5a722",
+    "id": "Diodes DS41326 Rev. 3-2",
+    "url": "https://www.diodes.com/assets/Datasheets/AP63200-AP63201-AP63203-AP63205.pdf"
+   },
+   "aliases": [
+    "AP63201"
+   ],
+   "role": "buck",
+   "pins": {
+    "page": 2,
+    "FB": "1",
+    "EN": "2",
+    "VIN": "3",
+    "GND": "4",
+    "SW": "5",
+    "BST": "6"
+   },
+   "layout": [
+    {
+     "rule": "cap_at_pins",
+     "pins": [
+      "VIN",
+      "GND"
+     ],
+     "max_mm": 2.0,
+     "page": 15,
+     "quote": "Place the VIN capacitors as close to the device as possible.",
+     "basis": "the sheet says 'as close as possible'; 2.0 mm pad edge to pad edge is EdgeCoil's limit (one 0603 body of gap), set before any board was measured"
+    },
+    {
+     "rule": "cap_gnd_via",
+     "pins": [
+      "VIN",
+      "GND"
+     ],
+     "near_mm": 3.0,
+     "max_mm": 1.0,
+     "page": 15,
+     "quote": "Provide sufficient vias for the input and output capacitors’ GND side",
+     "basis": "the sheet asks for vias at the caps' GND side; 1.0 mm pad edge to via edge is EdgeCoil's limit (as gndvia), for every cap across VIN/GND within 3.0 mm of the pins"
+    },
+    {
+     "rule": "parts_near_pin",
+     "pin": "FB",
+     "kinds": "RC",
+     "max_mm": 3.0,
+     "page": 15,
+     "quote": "Place the feedback components as close to FB as possible.",
+     "basis": "the sheet says 'close'; 3.0 mm pad edge to pad edge is EdgeCoil's limit for support parts, set before any board was measured",
+     "adjustable_only": true
+    }
+   ],
+   "constants": {
+    "VFB": {
+     "page": 5,
+     "row": "CCM, AP63200/AP63201",
+     "printed": [
+      "792",
+      "800",
+      "808"
+     ],
+     "printed_unit": "mV",
+     "unit": "V",
+     "cond": "CCM"
+    }
+   }
   }
  },
  "_layout": "Layout rules: each quotes its sheet (checked on the cited page) and carries EdgeCoil's distance limit, because sheets say 'as close as possible'. Distances are pad edge to pad edge (or via edge). A board accepts a measured miss only up to its measured value (layout-accept.json)."

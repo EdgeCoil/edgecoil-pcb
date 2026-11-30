@@ -4,7 +4,9 @@
 
 The fast current loop of a buck (input capacitor -> VIN -> high-side switch -> GND -> back to the
 capacitor), a boost's output loop, and both of a buck-boost's, must be short, so each datasheet's layout
-section puts a ground via at the capacitor's ground pad and at the IC's ground pin. Take those vias away
+section puts a ground via at the capacitor's ground pad and at the IC's ground pin. A dual boost + inverting converter (role
+`boost-inverter`, the TPS65131 class) has three: the inverter's input (INN), the boost's output (VPOS) and
+the inverter's output through its catch diode (VNEG). Take those vias away
 and the board still passes DRC, ERC and parity: the pads stay connected through the pour, only by a
 longer and more inductive path. Two audits in a row missed exactly that, so this check measures it.
 
@@ -29,6 +31,9 @@ from . import datasheet as ds
 MAX_GAP = 1.0   # mm, pad edge to via edge: one via (0.6 mm) and its clearance, i.e. a via AT the pad
 LOOP = 8.0      # mm, IC centre to capacitor centre: the caps that can be in the hot loop
 SW_NET_MAX = 6  # pads: a switch node is a small net (IC pins, inductor, bootstrap cap, catch diode)
+# each switching role's hot-loop pins (the nets whose capacitors to GND carry the switched current)
+HOT = {"buck": ["VIN"], "boost": ["VOUT"], "buck-boost": ["VIN", "VOUT"], "boost-inverter": ["INN", "VPOS", "VNEG"]}
+SWITCHERS = tuple(HOT)
 
 
 def _mm(v):
@@ -104,13 +109,13 @@ def check(pcb, accept=None, max_gap=MAX_GAP, table=None, gnd="GND"):
         if role == "controller":
             notes.append(f"{ref} {key}: controller with external FETs, hot loop not checked here")
             continue
-        if role not in ("buck", "boost", "buck-boost"):
+        if role not in HOT:
             fails.append(f"{ref} {key}: drives an inductor but its table role is '{role}'")
             continue
         pins = ds.pins(key, table)
         bypad = {p.GetNumber(): p for p in fp.Pads()}
         hot = set()
-        fns = {"buck": ["VIN"], "boost": ["VOUT"], "buck-boost": ["VIN", "VOUT"]}[role]
+        fns = HOT[role]
         for fn in fns:
             for n in pins.get(fn, []):
                 if n in bypad:

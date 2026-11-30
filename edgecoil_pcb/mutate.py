@@ -30,7 +30,7 @@ import subprocess
 import sys
 import tempfile
 
-from . import datasheet as ds
+from . import datasheet as ds, gndvia
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -98,9 +98,9 @@ def sites(b, table):
             continue
         e = table[key]
         gpads = [p for p in fp.Pads() if p.GetNetname() == "GND" and p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD]
-        if e.get("role") in ("buck", "boost", "buck-boost"):
+        if e.get("role") in gndvia.HOT:
             pins = ds.pins(key, table)
-            hot = {p.GetNetname() for p in fp.Pads() if p.GetNumber() in pins.get("VIN", []) + pins.get("VOUT", [])}
+            hot = {p.GetNetname() for p in fp.Pads() if p.GetNumber() in sum((pins.get(f, []) for f in gndvia.HOT[e["role"]]), [])}
             caps = [q for n in hot for f, q in netpads.get(n, []) if f.GetReference().startswith("C")]
             capg = [r for f in {q.GetParentFootprint().GetReference(): q.GetParentFootprint() for q in caps}.values()
                     for r in f.Pads() if r.GetNetname() == "GND"

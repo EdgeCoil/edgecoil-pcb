@@ -26,6 +26,8 @@ for k, e in t.items():
     if e["role"] in ("buck", "boost", "buck-boost"):
         assert "SW" in e["pins"] or "L1" in e["pins"], (k, "a switcher's pins name its switch node")
         assert {"buck": "VIN", "boost": "VOUT", "buck-boost": "VIN"}[e["role"]] in e["pins"] or e["role"] == "boost", k
+    if e["role"] in gndvia.HOT:
+        assert all(f in e["pins"] for f in gndvia.HOT[e["role"]]) or e["role"] == "boost", (k, "hot-loop pins in the pin table")
     for n, c in e.get("constants", {}).items():
         assert isinstance(c["page"], int) and c["row"] and len(c["printed"]) == 3, (k, n)
         w = ds.get(k, n, t)

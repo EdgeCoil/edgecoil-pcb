@@ -80,6 +80,17 @@ PROVENANCE = {
     # module datasheet Figs. 11/12): rot 0, centre 0.000; EasyEDA draws its rows 0.1 mm wider.
     "C49450282": "jlc_verify 2026-11-29 (ink-remote)",
     "C22966": "jlc_verify 2026-11-29 (ink-remote)",  # UNI-ROYAL 0603WAF2700T5E, 270 ohm 0603
+    # line-tap, jlc_verify 2026-12-01: every LCSC part on the board (nine needed the ROTATE_FP / OFFSET_FP
+    # entries below, each the only rotation that passes); the board's own footprints are LCSC's and pass at 0.
+    **{c: "jlc_verify 2026-12-01 (line-tap)" for c in (
+        "C1653", "C1674", "C7484", "C13585", "C14663", "C14858", "C15849", "C15850", "C16430", "C19726",
+        "C20917", "C21120", "C21190", "C22775", "C22809", "C22859", "C22892", "C22930", "C22952", "C22967",
+        "C22980", "C23140", "C23178", "C23179", "C23186", "C23221", "C23265", "C23345", "C23630", "C25803",
+        "C25804", "C25954", "C29823", "C31850", "C33835", "C39148", "C45783", "C53987", "C55266", "C55513",
+        "C57112", "C57367", "C64885", "C72477", "C81598", "C84931", "C85364", "C87663", "C91185", "C94590",
+        "C95204", "C107043", "C107671", "C132788", "C143790", "C144394", "C160405", "C160981", "C165948", "C354583",
+        "C431540", "C705802", "C705803", "C861153", "C861274", "C865281", "C1509621", "C1870356", "C2071044", "C2153162",
+        "C2651274", "C2652878", "C2862901", "C2890118", "C2905622", "C2913202", "C2922787", "C19193719", "C20182907", "C51928212",)},
 }
 
 
@@ -87,8 +98,18 @@ PROVENANCE = {
 # degrees, ahead of ROTATE. The LDL1117 is placed at 0 on EasyEDA's own SOT-223-4 (the cec-bridge's)
 # and at 180 on KiCad's SOT-223-3_TabPin2 (the ldo-ldl1117 block's), which is EasyEDA's turned
 # 180 degrees (not mirrored: a mirror would swap pins 1 and 3).
-ROTATE_FP = {("C435835", "SOT-223-3_TabPin2"): 180}
-OFFSET_FP = {}
+ROTATE_FP = {("C435835", "SOT-223-3_TabPin2"): 180,
+             # line-tap on KiCad's lands (jlc_verify 2026-12-01; each the only rotation that passes):
+             ("C107671", "TSSOP-20_4.4x6.5mm_P0.65mm"): 270,          # PCM5102APWR: EasyEDA draws it across
+             ("C2651274", "SOIC-16W_7.5x10.3mm_P1.27mm"): 270,        # PGA2310UA
+             ("C94590", "SOIC-8_3.9x4.9mm_P1.27mm"): 270,             # OPA1612AIDR
+             ("C57367", "SOIC-8_3.9x4.9mm_P1.27mm"): 270,             # LM4562MAX
+             ("C2071044", "TSOT-23-6"): 180,                          # AP63201WU (the AP63203 is 270: another drawing)
+             ("C19726", "SOT-23"): 180,                               # BAT54SLT1G
+             ("C2890118", "SOT-23"): 180,                             # NUP2105LT1G
+             ("C7484", "SOT-23-5"): 180}                              # SN74AHCT1G125DBVR
+# B3B-XH-A: KiCad's origin is pin 1, JLC's the middle of the row.
+OFFSET_FP = {("C144394", "JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical"): (2.5, 0.0)}
 
 
 def jlc_place(lcsc, x, y, rot, fp=None):

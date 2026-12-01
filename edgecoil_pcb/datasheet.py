@@ -45,6 +45,8 @@ Window = namedtuple("Window", "min typ max unit")
 #               "unit": "V"}: min/typ/max exactly as printed (null where the sheet leaves one blank), the unit
 # as printed on that row; values come out in `unit`. `row` is text on the same line as the numbers.
 # "unit_in_header": true when the table prints the unit only in its column header (TE's coil tables).
+# "glued": true when the sheet prints each number with its unit attached and trailing punctuation, as TE's
+# "typ. 3ms, max. 5ms": the verifier then matches "3ms" (the token, less a trailing , or ;).
 _DASH = str.maketrans({"–": "-", "−": "-", "—": "-", "µ": "u", "μ": "u"})
 
 
@@ -137,10 +139,16 @@ def verify(mpns=None, table=None, where=None):
             return cache[n]
         for name, c in e.get("constants", {}).items():
             want = [p.translate(_DASH) for p in c["printed"] if p is not None]
-            if not c.get("unit_in_header"):  # a table that prints its units once, in the column header
+            glued = c.get("glued")
+            if glued:  # "3ms," on the page: number and unit in one token
+                want = [w + c["printed_unit"] for w in want]
+            elif not c.get("unit_in_header"):  # a table that prints its units once, in the column header
                 want.append(c["printed_unit"])
             row = c["row"].lower()
-            if not any(row in ln.lower() and _subseq(ln.split(), want) for ln in page(c["page"])):
+
+            def toks(ln):
+                return [t.rstrip(",;") for t in ln.split()] if glued else ln.split()
+            if not any(row in ln.lower() and _subseq(toks(ln), want) for ln in page(c["page"])):
                 probs.append(f"{mpn} {name}: no line on p{c['page']} of {e['doc']['file']} has '{c['row']}' "
                              f"with {' '.join(want)} in that order")
         for i, r in enumerate(e.get("layout", [])):

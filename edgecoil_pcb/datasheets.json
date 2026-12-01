@@ -1621,6 +1621,18 @@
      ],
      "printed_unit": "dB",
      "unit": "dB"
+    },
+    "VS": {
+     "page": 2,
+     "row": "Voltage Range",
+     "printed": [
+      "±4",
+      null,
+      "±18"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "specified supply range, each rail (magnitude stored)"
     }
    }
   },
@@ -1958,6 +1970,43 @@
      "printed_unit": "V",
      "unit": "V",
      "cond": "lowest VDD at which RESET is valid (low); undefined below"
+    }
+   }
+  },
+  "TMUX7219DGKR": {
+   "doc": {
+    "file": "tmux7219.pdf",
+    "sha256": "43f2478fcdeb208c2848c9af4e068821d14ffcbbae1a043d5f7691b27f4ff51b",
+    "id": "TI ZHCSMO5F (Chinese edition of SCDS422)",
+    "url": "https://www.ti.com/lit/ds/symlink/tmux7219.pdf"
+   },
+   "aliases": [
+    "TMUX7219"
+   ],
+   "role": "other",
+   "constants": {
+    "VDD": {
+     "page": 5,
+     "row": "Positive power supply voltage",
+     "printed": [
+      "4.5",
+      null,
+      "44"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "recommended; VSS may be any value with VDD - VSS >= 4.5 V"
+    },
+    "VDD_VSS": {
+     "page": 5,
+     "row": "Power supply voltage differential",
+     "printed": [
+      "4.5",
+      null,
+      "44"
+     ],
+     "printed_unit": "V",
+     "unit": "V"
     }
    }
   }

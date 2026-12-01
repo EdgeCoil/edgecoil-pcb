@@ -2160,6 +2160,18 @@
      "printed_unit": "A",
      "unit": "A",
      "cond": "TA = 25 C, VIN = 12 V; Note 8"
+    },
+    "VIN_ABSMAX": {
+     "page": 4,
+     "row": "(DC)",
+     "printed": [
+      "-0.3",
+      null,
+      "+35.0"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "absolute maximum, DC (40 V for 400 ms); the row's name 'VIN Supply Voltage' is on the next line"
     }
    }
   },

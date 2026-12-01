@@ -112,8 +112,10 @@ def sites(b, table):
             out.append(("drop_gnd_pin_via", f"{ref} {key} GND pin", lambda bb, t=t: _drop_at(bb, t)))
         ep = [p for p in fp.Pads() if p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD
               and _mm(p.GetSize().x) * _mm(p.GetSize().y) > 2.0 and len(list(fp.Pads())) > 4]
-        for p in ep:
-            out.append(("drop_epad_vias", f"{ref}.{p.GetNumber()}", lambda bb, r=ref, n=p.GetNumber(): _drop_epad(bb, r, n)))
+        # One site per pad number: an exposed pad drawn as two pads (a copper pad and a paste pad, both "25" on the
+        # TPS65131) was two sites, which spent the --sites cap twice (line-tap DFM round 2: U5.9 dropped out).
+        for num in dict.fromkeys(p.GetNumber() for p in ep):
+            out.append(("drop_epad_vias", f"{ref}.{num}", lambda bb, r=ref, n=num: _drop_epad(bb, r, n)))
     from .layoutrules import _ohms, SHUNT_MAX_OHM, SENSE_MAX_W
     for fp in b.GetFootprints():
         if fp.GetReference().startswith("R") and (_ohms(fp.GetValue()) or 1) <= SHUNT_MAX_OHM and len(list(fp.Pads())) == 2:

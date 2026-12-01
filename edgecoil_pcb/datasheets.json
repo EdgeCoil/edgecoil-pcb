@@ -1363,7 +1363,76 @@
      "unit": "V",
      "cond": "VIN; both converters stop below it"
     }
-   }
+   },
+   "layout": [
+    {
+     "rule": "cap_at_pins",
+     "pins": [
+      "INN",
+      "PGND"
+     ],
+     "max_mm": 2.0,
+     "page": 26,
+     "quote": "placed as close as possible to the IC to keep parasitic inductances low",
+     "basis": "the input capacitors; 2.0 mm pad edge to pad edge is EdgeCoil's limit for a cap at its pins (one 0603 body of gap), as for every other part; set before this board was measured"
+    },
+    {
+     "rule": "cap_at_pins",
+     "pins": [
+      "VIN",
+      "PGND"
+     ],
+     "max_mm": 2.0,
+     "page": 26,
+     "quote": "placed as close as possible to the IC to keep parasitic inductances low",
+     "basis": "the control supply's bypass (TI's C3); 2.0 mm pad edge to pad edge is EdgeCoil's limit for a cap at its pins (one 0603 body of gap), as for every other part; set before this board was measured"
+    },
+    {
+     "rule": "parts_near_pin",
+     "pin": "INP",
+     "kinds": "LD",
+     "max_mm": 3.0,
+     "page": 26,
+     "quote": "placed as close as possible to the IC to keep parasitic inductances low",
+     "basis": "the boost inductor and diode on the switch node; 3.0 mm pad edge to pad edge is EdgeCoil's limit for support parts, as for every other part; set before this board was measured"
+    },
+    {
+     "rule": "parts_near_pin",
+     "pin": "OUTN",
+     "kinds": "LD",
+     "max_mm": 3.0,
+     "page": 26,
+     "quote": "placed as close as possible to the IC to keep parasitic inductances low",
+     "basis": "the inverter's inductor and diode on its switch node; 3.0 mm pad edge to pad edge is EdgeCoil's limit for support parts, as for every other part; set before this board was measured"
+    },
+    {
+     "rule": "parts_near_pin",
+     "pin": "FBP",
+     "kinds": "RC",
+     "max_mm": 3.0,
+     "page": 26,
+     "quote": "Place the feedback dividers as close as possible to the control pin",
+     "basis": "3.0 mm pad edge to pad edge is EdgeCoil's limit for support parts, as for every other part; set before this board was measured"
+    },
+    {
+     "rule": "parts_near_pin",
+     "pin": "FBN",
+     "kinds": "RC",
+     "max_mm": 3.0,
+     "page": 26,
+     "quote": "Place the feedback dividers as close as possible to the control pin",
+     "basis": "the inverter's divider meets FBN and VREF; 3.0 mm pad edge to pad edge is EdgeCoil's limit for support parts, as for every other part; set before this board was measured"
+    },
+    {
+     "rule": "parts_near_pin",
+     "pin": "VREF",
+     "kinds": "RC",
+     "max_mm": 3.0,
+     "page": 26,
+     "quote": "pin (inverting converter) of the IC",
+     "basis": "3.0 mm pad edge to pad edge is EdgeCoil's limit for support parts, as for every other part; set before this board was measured"
+    }
+   ]
   },
   "TPS7A4901DGNR": {
    "doc": {
@@ -1382,7 +1451,8 @@
     "FB": "2",
     "GND": "4",
     "EN": "5",
-    "IN": "8"
+    "IN": "8",
+    "NR/SS": "6"
    },
    "constants": {
     "VIN": {
@@ -1432,7 +1502,49 @@
      "unit": "V",
      "cond": "VIN = 95% VOUT(nom), IOUT = 150 mA"
     }
-   }
+   },
+   "layout": [
+    {
+     "rule": "cap_at_pins",
+     "pins": [
+      "IN",
+      "GND"
+     ],
+     "max_mm": 2.0,
+     "page": 19,
+     "quote": "Every capacitor (CIN, COUT, CNR/SS, and CFF) must be placed as close as",
+     "basis": "2.0 mm pad edge to pad edge is EdgeCoil's limit for a cap at its pins (one 0603 body of gap), as for every other part; set before this board was measured"
+    },
+    {
+     "rule": "cap_at_pins",
+     "pins": [
+      "OUT",
+      "GND"
+     ],
+     "max_mm": 2.0,
+     "page": 19,
+     "quote": "Every capacitor (CIN, COUT, CNR/SS, and CFF) must be placed as close as",
+     "basis": "2.0 mm pad edge to pad edge is EdgeCoil's limit for a cap at its pins (one 0603 body of gap), as for every other part; set before this board was measured"
+    },
+    {
+     "rule": "parts_near_pin",
+     "pin": "NR/SS",
+     "kinds": "C",
+     "max_mm": 3.0,
+     "page": 19,
+     "quote": "Every capacitor (CIN, COUT, CNR/SS, and CFF) must be placed as close as",
+     "basis": "3.0 mm pad edge to pad edge is EdgeCoil's limit for support parts, as for every other part; set before this board was measured"
+    },
+    {
+     "rule": "parts_near_pin",
+     "pin": "FB",
+     "kinds": "RC",
+     "max_mm": 3.0,
+     "page": 19,
+     "quote": "Every capacitor (CIN, COUT, CNR/SS, and CFF) must be placed as close as",
+     "basis": "CFF and the divider on FB; 3.0 mm pad edge to pad edge is EdgeCoil's limit for support parts, as for every other part; set before this board was measured"
+    }
+   ]
   },
   "TPS7A3001DGNR": {
    "doc": {
@@ -1451,7 +1563,8 @@
     "FB": "2",
     "GND": "4",
     "EN": "5",
-    "IN": "8"
+    "IN": "8",
+    "NR/SS": "6"
    },
    "constants": {
     "VREF": {
@@ -1490,7 +1603,49 @@
      "unit": "V",
      "cond": "VIN = 95% VOUT(nom), IOUT = 200 mA"
     }
-   }
+   },
+   "layout": [
+    {
+     "rule": "cap_at_pins",
+     "pins": [
+      "IN",
+      "GND"
+     ],
+     "max_mm": 2.0,
+     "page": 24,
+     "quote": "Every capacitor (CIN, COUT, CNR/SS, and CFF) must be placed as close as",
+     "basis": "2.0 mm pad edge to pad edge is EdgeCoil's limit for a cap at its pins (one 0603 body of gap), as for every other part; set before this board was measured"
+    },
+    {
+     "rule": "cap_at_pins",
+     "pins": [
+      "OUT",
+      "GND"
+     ],
+     "max_mm": 2.0,
+     "page": 24,
+     "quote": "Every capacitor (CIN, COUT, CNR/SS, and CFF) must be placed as close as",
+     "basis": "2.0 mm pad edge to pad edge is EdgeCoil's limit for a cap at its pins (one 0603 body of gap), as for every other part; set before this board was measured"
+    },
+    {
+     "rule": "parts_near_pin",
+     "pin": "NR/SS",
+     "kinds": "C",
+     "max_mm": 3.0,
+     "page": 24,
+     "quote": "Every capacitor (CIN, COUT, CNR/SS, and CFF) must be placed as close as",
+     "basis": "3.0 mm pad edge to pad edge is EdgeCoil's limit for support parts, as for every other part; set before this board was measured"
+    },
+    {
+     "rule": "parts_near_pin",
+     "pin": "FB",
+     "kinds": "RC",
+     "max_mm": 3.0,
+     "page": 24,
+     "quote": "Every capacitor (CIN, COUT, CNR/SS, and CFF) must be placed as close as",
+     "basis": "CFF and the divider on FB; 3.0 mm pad edge to pad edge is EdgeCoil's limit for support parts, as for every other part; set before this board was measured"
+    }
+   ]
   },
   "PGA2310UA": {
    "doc": {

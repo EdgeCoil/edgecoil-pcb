@@ -11,7 +11,7 @@ import uuid
 from dataclasses import dataclass, field
 from typing import Callable, Optional
 
-PAPER = {"A3": (420.0, 297.0), "A2": (594.0, 420.0)}
+PAPER = {"A3": (420.0, 297.0), "A2": (594.0, 420.0), "A1": (841.0, 594.0), "A0": (1189.0, 841.0)}
 
 
 @dataclass

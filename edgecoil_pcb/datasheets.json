@@ -2151,6 +2151,43 @@
      "printed_unit": "mΩ",
      "unit": "Ω",
      "cond": "VIN = 5 V, 200 mA, TA = 25 C"
+    },
+    "TOVP": {
+     "page": 4,
+     "row": "tOVP",
+     "printed": [
+      null,
+      "30",
+      "50"
+     ],
+     "printed_unit": "ns",
+     "unit": "s",
+     "cond": "VIN rising from 5 V at 30 V/us, ROUT = 100 ohm, COUT = 0, from VIN > VOVP_R (OVP response time)"
+    },
+    "VUVLO_R": {
+     "page": 4,
+     "row": "VUVLO_R VIN voltage rising",
+     "printed": [
+      "2.7",
+      "2.8",
+      "2.9"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "TA -40..85 C"
+    },
+    "VIN_ABSMAX": {
+     "page": 3,
+     "row": "VIN to GND",
+     "printed": [
+      "-0.3",
+      null,
+      "36"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "glued": true,
+     "cond": "absolute maximum"
     }
    }
   },

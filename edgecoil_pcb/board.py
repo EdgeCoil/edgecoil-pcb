@@ -232,8 +232,11 @@ def write_board(cfg, name, parts, h, keepouts, silk, extras, path, root):
             fp.GetFieldByName("LCSC").SetVisible(False)
             # Slotted legs (the USB-C shell) on a reflowed part: paste them, overprinted 0.12 mm (which
             # leaves a 0.15 mm stencil web to the next pad), so
-            # they solder in reflow.
-            for pad in fp.Pads():
+            # they solder in reflow. Only on a part that has SMD pads, i.e. one that is reflowed: an
+            # all-through-hole part (an encoder's slotted lugs, line-tap DFM round 1) is soldered after
+            # reflow, so paste would fill its slots, and it would drop out of crowded_pins.
+            reflowed = any(q.GetAttribute() == pcbnew.PAD_ATTRIB_SMD for q in fp.Pads())
+            for pad in fp.Pads() if reflowed else []:
                 if pad.HasHole() and pad.GetDrillShape() == pcbnew.PAD_DRILL_SHAPE_OBLONG:
                     layers = pad.GetLayerSet(); layers.AddLayer(pcbnew.F_Paste); pad.SetLayerSet(layers)
                     pad.SetLocalSolderPasteMargin(pcbnew.FromMM(0.12))

@@ -271,7 +271,7 @@ def route_once(base, pristine):
     cut = cut_plane(board)
     if os.environ.get("ROUTE_DEBUG") and cut:
         print(f"  In1 plane cut by {cut}", file=sys.stderr)
-    lost = lost > LOST_POUR or bool(crowded) or bool(cut)
+    lost = lost > lost_pour_limit(base + ".kicad_pcb") or bool(crowded) or bool(cut)
     board.Save(base + ".kicad_pcb")
     # Freerouting can still leave a sliver that KiCad calls dangling; let KiCad's DRC name them. Each
     # round can expose the next piece of a dead-end branch (a via, then the track that led to it).
@@ -287,6 +287,22 @@ def route_once(base, pristine):
 
 
 LOST_POUR = 5.0  # mm2 of back-plane ground the fill may drop before an attempt counts as a problem
+
+
+def lost_pour_limit(pcb):
+    """LOST_POUR, or a board's measured exception: `pour-accept.json` beside the board,
+    {"max_mm2": 21.0, "reason": "..."}, which passes the board only up to that figure, so a later
+    change that loses more fails again (the pattern of layoutrules' layout-accept.json). The limit
+    was set on two-layer boards, where the back pour is the return plane; a four-layer board whose
+    In1 plane loses nothing may lose inner-layer slivers that carry no return current. The reason is
+    required and goes in the board's review."""
+    p = os.path.join(os.path.dirname(os.path.abspath(pcb)), "pour-accept.json")
+    if not os.path.exists(p):
+        return LOST_POUR
+    a = json.load(open(p))
+    if not a.get("reason"):
+        raise SystemExit(f"{p}: no reason")
+    return max(LOST_POUR, float(a["max_mm2"]))
 
 
 PIN_GAP = 0.4  # mm from a hand-soldered pin to another net's copper
@@ -526,8 +542,9 @@ def replay(cfg, name):
     if cap_joints(board):
         refuse(f"track ends joined only by overlapping copper: {cap_joints(board)}")
     lost, crowded = lost_pour(board), crowded_pins(board)
-    if lost > LOST_POUR or crowded:
-        raise SystemExit(f"{name}: routing.json loses {lost:.1f} mm2 of back pour; pins crowded: {crowded or 'none'}")
+    if lost > lost_pour_limit(path) or crowded:
+        raise SystemExit(f"{name}: routing.json loses {lost:.1f} mm2 of back pour (limit {lost_pour_limit(path):.1f}); "
+                         f"pins crowded: {crowded or 'none'}")
     if cut_plane(board):
         raise SystemExit(f"{name}: routing.json puts {cut_plane(board)} on In1, the ground plane")
     board.Save(path)
@@ -643,7 +660,7 @@ def cli(cfg, args):
         elif mode == "--restitch":
             from .restitch import restitch
             _, lost, crowded, cut = restitch(cfg.base(n) + ".kicad_pcb", routing_file(cfg, n))
-            if lost > LOST_POUR or crowded or cut:
+            if lost > lost_pour_limit(cfg.base(n) + ".kicad_pcb") or crowded or cut:
                 raise SystemExit(f"{n}: restitched board fails the pour checks")
             print(f"{n}: restitched; route.py --freeze {n} keeps the new vias in routing.json")
         elif mode is None and os.path.exists(routing_file(cfg, n)):

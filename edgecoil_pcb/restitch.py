@@ -4,7 +4,7 @@
 generated board, then run the stitcher (route.stitch) and the pour checks (route.lost_pour,
 crowded_pins, cut_plane), as an autoroute attempt does. A track moved or added by hand can fence off
 a pocket of ground pour that no via reaches; the fill would then drop it, and replay refuses a board
-that loses more than route.LOST_POUR. The stitcher puts vias where both layers' pour now surrounds
+that loses more than route.lost_pour_limit (LOST_POUR, or its pour-accept.json). The stitcher puts vias where both layers' pour now surrounds
 one, keeping the ones already there (a stitching via is part of routing.json).
 
     python3 -m edgecoil_pcb.restitch <board.kicad_pcb> [routing.json] [--freeze]
@@ -60,7 +60,7 @@ def restitch(path, routing, log=print):
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     added = R.stitch(board)
     lost, crowded, cut = R.lost_pour(board), R.crowded_pins(board), R.cut_plane(board)
-    log(f"stitched {added} via(s); pour lost {lost:.1f} mm2 (limit {R.LOST_POUR}); "
+    log(f"stitched {added} via(s); pour lost {lost:.1f} mm2 (limit {R.lost_pour_limit(path)}); "
         f"crowded pins {crowded or 'none'}; In1 cut by {cut or 'nothing'}")
     board.Save(path)
     from .blocks import renetted
@@ -99,7 +99,7 @@ def main(argv):
     added, lost, crowded, cut = restitch(path, routing)
     if "--freeze" in argv:
         print(f"froze {freeze(path, routing)} items in {routing}")
-    return 1 if lost > R.LOST_POUR or crowded or cut else 0
+    return 1 if lost > R.lost_pour_limit(path) or crowded or cut else 0
 
 
 if __name__ == "__main__":

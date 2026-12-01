@@ -59,6 +59,8 @@ jobs:
         run: python3 blocks/tests/check_models.py
       - name: Negative controls - each test must fail on a planted fault
         run: python3 ci/negatives.py
+      - name: lost-pour accept
+        run: python3 ci/pour_accept.py
       - name: Power copper width check passes wide runs and fails a planted thin one
         run: python3 ci/power_widths.py
       - name: Datasheet table is well formed; gndvia fails the buck block with its hot-loop vias removed

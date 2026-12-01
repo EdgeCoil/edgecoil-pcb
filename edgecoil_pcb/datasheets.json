@@ -1574,6 +1574,18 @@
      "printed_unit": "mV",
      "unit": "V",
      "cond": "VIN = 95% VOUT(nom), IOUT = 150 mA"
+    },
+    "IFB": {
+     "page": 6,
+     "row": "Feedback current",
+     "printed": [
+      null,
+      "3",
+      "100"
+     ],
+     "printed_unit": "nA",
+     "unit": "A",
+     "cond": "IFB > 0 flows out of the device"
     }
    },
    "layout": [
@@ -1683,6 +1695,18 @@
      "printed_unit": "mV",
      "unit": "V",
      "cond": "VIN = 95% VOUT(nom), IOUT = 200 mA"
+    },
+    "IFB": {
+     "page": 7,
+     "row": "Feedback current",
+     "printed": [
+      null,
+      "14",
+      "100"
+     ],
+     "printed_unit": "nA",
+     "unit": "A",
+     "cond": "IFB > 0 flows into the device"
     }
    },
    "layout": [
@@ -2124,6 +2148,18 @@
      "printed_unit": "mV",
      "unit": "V",
      "cond": "CCM"
+    },
+    "IPEAK_LIMIT": {
+     "page": 5,
+     "row": "HS Peak Current Limit",
+     "printed": [
+      "2.5",
+      "2.8",
+      "3.1"
+     ],
+     "printed_unit": "A",
+     "unit": "A",
+     "cond": "TA = 25 C, VIN = 12 V; Note 8"
     }
    }
   },

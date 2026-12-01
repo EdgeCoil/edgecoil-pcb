@@ -171,14 +171,19 @@ def verify(mpns=None, table=None, where=None):
 
 
 def board_parts(pcb):
-    """{MPN: [refs]} for the board's footprints that carry an MPN field."""
+    """{MPN: [refs]} for the board's footprints that carry an MPN field, keyed by the table entry the MPN resolves to
+    (gndvia.resolve: aliases and reel suffixes) where there is one, so "INA137UA/2K5" is checked as INA137UA
+    (line-tap DFM round 2: two parts were skipped because their MPNs carried TI's reel suffix)."""
     import pcbnew
+
+    from .gndvia import resolve
+    table = load()
     b = pcbnew.LoadBoard(pcb)
     out = {}
     for fp in b.GetFootprints():
         m = fp.GetFieldText("MPN") if fp.HasFieldByName("MPN") else ""
         if m:
-            out.setdefault(m, []).append(fp.GetReference())
+            out.setdefault(resolve(fp, table) or m, []).append(fp.GetReference())
     return out
 
 

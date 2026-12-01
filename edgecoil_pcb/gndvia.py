@@ -46,6 +46,9 @@ def resolve(fp, table):
     mpn = fp.GetFieldText("MPN") if fp.HasFieldByName("MPN") else ""
     if mpn in table:
         return mpn
+    # A reel or tape suffix after "/" (TI's "INA137UA/2K5", "PGA2310UA/1K") names the same part.
+    if "/" in mpn and mpn.split("/")[0] in table:
+        return mpn.split("/")[0]
     for k, e in table.items():
         if mpn and mpn in e.get("aliases", []) or fp.GetValue() in e.get("aliases", []):
             return k

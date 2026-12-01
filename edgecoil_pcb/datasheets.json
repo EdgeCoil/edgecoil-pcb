@@ -2009,6 +2009,79 @@
      "unit": "V"
     }
    }
+  },
+  "TPS3701DDCR": {
+   "doc": {
+    "file": "tps3701.pdf",
+    "sha256": "27c94a6c3a243bf539e98942d26f0bd9ed979c5775c12cf86b7c1a8c3d7d9560",
+    "id": "TI SBVS240C",
+    "url": "https://www.ti.com/lit/ds/symlink/tps3701.pdf"
+   },
+   "aliases": [
+    "TPS3701"
+   ],
+   "role": "other",
+   "constants": {
+    "VIT_INA_F": {
+     "page": 5,
+     "row": "INA pin negative input threshold voltage",
+     "printed": [
+      "397",
+      "400",
+      "403"
+     ],
+     "printed_unit": "mV",
+     "unit": "V",
+     "cond": "OUTA goes low below it; VDD 1.8-36 V, TJ -40..125 C"
+    },
+    "VDD": {
+     "page": 5,
+     "row": "Supply voltage range",
+     "printed": [
+      "1.8",
+      null,
+      "36"
+     ],
+     "printed_unit": "V",
+     "unit": "V"
+    },
+    "UVLO": {
+     "page": 5,
+     "row": "Undervoltage lockout",
+     "printed": [
+      "1.3",
+      "1.5",
+      "1.7"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "VDD falling; below it OUTA is driven low (note 2)"
+    },
+    "VPOR": {
+     "page": 5,
+     "row": "Power-on reset voltage",
+     "printed": [
+      null,
+      null,
+      "0.8"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "lowest VDD at which the outputs are determined"
+    },
+    "TPD_HL": {
+     "page": 6,
+     "row": "High-to-low propagation delay",
+     "printed": [
+      null,
+      "9.9",
+      null
+     ],
+     "printed_unit": "us",
+     "unit": "s",
+     "cond": "typical only; VDD = 24 V, 10 mV overdrive"
+    }
+   }
   }
  },
  "_layout": "Layout rules: each quotes its sheet (checked on the cited page) and carries EdgeCoil's distance limit, because sheets say 'as close as possible'. Distances are pad edge to pad edge (or via edge). A board accepts a measured miss only up to its measured value (layout-accept.json)."

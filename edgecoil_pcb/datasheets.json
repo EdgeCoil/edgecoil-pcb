@@ -1543,6 +1543,14 @@
      "page": 19,
      "quote": "Every capacitor (CIN, COUT, CNR/SS, and CFF) must be placed as close as",
      "basis": "CFF and the divider on FB; 3.0 mm pad edge to pad edge is EdgeCoil's limit for support parts, as for every other part; set before this board was measured"
+    },
+    {
+     "rule": "thermal_vias",
+     "pad": "9",
+     "min": 2,
+     "page": 19,
+     "quote": "multiple vias directly under the device",
+     "basis": "the sheet asks for multiple vias in the PowerPAD to the ground planes; 2 is the least that is 'multiple' (EP 9 on the DGN land)"
     }
    ]
   },
@@ -1644,6 +1652,14 @@
      "page": 24,
      "quote": "Every capacitor (CIN, COUT, CNR/SS, and CFF) must be placed as close as",
      "basis": "CFF and the divider on FB; 3.0 mm pad edge to pad edge is EdgeCoil's limit for support parts, as for every other part; set before this board was measured"
+    },
+    {
+     "rule": "thermal_vias",
+     "pad": "9",
+     "min": 2,
+     "page": 24,
+     "quote": "multiple vias directly under the device",
+     "basis": "the sheet asks for multiple vias in the PowerPAD to the ground planes; 2 is the least that is 'multiple' (EP 9 on the DGN land)"
     }
    ]
   },

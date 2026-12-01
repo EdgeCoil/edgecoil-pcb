@@ -1411,6 +1411,30 @@
      "printed_unit": "V",
      "unit": "V",
      "cond": "VIN; both converters stop below it"
+    },
+    "IFBP": {
+     "page": 5,
+     "row": "Positive feedback input bias current",
+     "printed": [
+      null,
+      null,
+      "50"
+     ],
+     "printed_unit": "nA",
+     "unit": "A",
+     "cond": "VFBP = VREF"
+    },
+    "IFBN": {
+     "page": 5,
+     "row": "Negative feedback input bias current",
+     "printed": [
+      null,
+      null,
+      "50"
+     ],
+     "printed_unit": "nA",
+     "unit": "A",
+     "cond": "VFBN = 0.1 VREF"
     }
    },
    "layout": [
@@ -2183,6 +2207,19 @@
       "-0.3",
       null,
       "36"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "glued": true,
+     "cond": "absolute maximum"
+    },
+    "VOUT_ABSMAX": {
+     "page": 3,
+     "row": "VOUT to GND",
+     "printed": [
+      "-0.3",
+      null,
+      "7"
      ],
      "printed_unit": "V",
      "unit": "V",

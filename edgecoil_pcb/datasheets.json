@@ -669,6 +669,42 @@
      "printed_unit": "V",
      "unit": "V",
      "cond": "VOUT(REG), VREG = 4.2 V, IL = 25 mA, VIN = 5.5 V"
+    },
+    "VIN_ABSMAX": {
+     "page": 3,
+     "row": "IN (with respect to VSS)",
+     "printed": [
+      "-0.3",
+      null,
+      "30"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "absolute maximum, IN to VSS"
+    },
+    "VCHG_ABSMAX": {
+     "page": 3,
+     "row": "PRE-TERM, ISET, ISET2, TS, /CHG (with respect to VSS)",
+     "printed": [
+      "-0.3",
+      null,
+      "7"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "absolute maximum, /CHG to VSS"
+    },
+    "ICHG_LEAK": {
+     "page": 6,
+     "row": "Leakage current into IC",
+     "printed": [
+      null,
+      null,
+      "1"
+     ],
+     "printed_unit": "uA",
+     "unit": "A",
+     "cond": "/CHG off, V(CHG) = 5 V"
     }
    },
    "layout": [
@@ -728,6 +764,19 @@
      "printed_unit": "%",
      "unit": "%",
      "cond": "accuracy over temperature, TJ -40 to 125 C, VOUT >= 1.5 V"
+    },
+    "VDO": {
+     "page": 6,
+     "row": "3.3 V ≤ VOUT ≤ 5.0 V",
+     "printed": [
+      null,
+      null,
+      "270"
+     ],
+     "printed_unit": "mV",
+     "unit": "V",
+     "unit_in_header": true,
+     "cond": "IOUT = 200 mA, TJ -40 to +85 C, 3.3 V <= VOUT <= 5.0 V"
     }
    },
    "layout": [
@@ -2251,6 +2300,97 @@
      "printed_unit": "us",
      "unit": "s",
      "cond": "typical only; VDD = 24 V, 10 mV overdrive"
+    }
+   }
+  },
+  "ESP32-H2-MINI-1": {
+   "doc": {
+    "file": "ESP32-H2-MINI-1_MINI-1U_datasheet_en.pdf",
+    "sha256": "33f21dd6428aa34814616caea8af18805372deac724fb99c984aa34d1bca7965",
+    "id": "Espressif ESP32-H2-MINI-1/1U datasheet"
+   },
+   "constants": {
+    "VDD": {
+     "page": 24,
+     "row": "Power supply voltage",
+     "printed": [
+      "3.0",
+      "3.3",
+      "3.6"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "recommended operating, VDD33"
+    }
+   }
+  },
+  "SMF6.0A": {
+   "doc": {
+    "file": "SMF6.0A_C123790.pdf",
+    "sha256": "a25eff3c49c148330430af495f4120020aac2273a4b9bd6d1baad6ee5560d049",
+    "id": "LCSC C123790"
+   },
+   "constants": {
+    "VBR": {
+     "page": 2,
+     "row": "SMF6.0A",
+     "printed": [
+      "6.67",
+      null,
+      "7.37"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "unit_in_header": true,
+     "cond": "breakdown voltage at IT = 10 mA"
+    },
+    "VC": {
+     "page": 2,
+     "row": "SMF6.0A",
+     "printed": [
+      null,
+      null,
+      "10.3"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "unit_in_header": true,
+     "cond": "maximum clamping voltage at IPP"
+    },
+    "IPP": {
+     "page": 2,
+     "row": "SMF6.0A",
+     "printed": [
+      null,
+      null,
+      "19.4"
+     ],
+     "printed_unit": "A",
+     "unit": "A",
+     "unit_in_header": true,
+     "cond": "peak pulse current, 10/1000 us"
+    }
+   }
+  },
+  "BZT52C6V2": {
+   "doc": {
+    "file": "BZT52C6V2_C173405.pdf",
+    "sha256": "08e6b35c15019212ad07755560542157b65da781130b575d7d10c2ae6e875c1a",
+    "id": "MDD BZT52 series, LCSC C173405"
+   },
+   "constants": {
+    "VZ": {
+     "page": 3,
+     "row": "BZT52C6V2",
+     "printed": [
+      "5.89",
+      "6.2",
+      "6.51"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "unit_in_header": true,
+     "cond": "IZT = 5 mA"
     }
    }
   }

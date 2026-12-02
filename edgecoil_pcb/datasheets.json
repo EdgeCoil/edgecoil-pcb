@@ -2448,6 +2448,30 @@
      "printed_unit": "uA",
      "unit": "A",
      "cond": "VSS supply current, dual +-15 V supplies, TA -40..+125 C"
+    },
+    "VIH": {
+     "page": 6,
+     "row": "Logic voltage high",
+     "printed": [
+      "1.3",
+      null,
+      "44"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "SEL/EN logic high, -40..125 C (dual-supply table)"
+    },
+    "VIL": {
+     "page": 6,
+     "row": "Logic voltage low",
+     "printed": [
+      "0",
+      null,
+      "0.8"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "SEL/EN logic low, -40..125 C"
     }
    }
   },
@@ -2521,6 +2545,19 @@
      "printed_unit": "us",
      "unit": "s",
      "cond": "typical only; VDD = 24 V, 10 mV overdrive"
+    },
+    "VOL": {
+     "page": 5,
+     "row": "VDD = 5 V, IOUT = 5 mA",
+     "printed": [
+      null,
+      "150",
+      "250"
+     ],
+     "printed_unit": "mV",
+     "unit": "V",
+     "cond": "OUTA/OUTB low level; 250 mV max also at VDD 1.8 V, 3 mA",
+     "unit_in_header": true
     }
    }
   },
@@ -2949,6 +2986,201 @@
      "unit": "V",
      "unit_in_header": true,
      "cond": "VOH >= VCC - 0.1 V at IOH = -20 uA, VCC 1.65-5.5 V (printed 'VCC – 0.1'; the drop is stored)"
+    },
+    "VIL_3V6": {
+     "page": 6,
+     "row": "VCC = 3 V to 3.6 V",
+     "printed": [
+      null,
+      null,
+      "0.65"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "VIL max, -40..125 C column (0.8 V at 25 C); the lower of the bands either side of a ~4.4 V supply is 0.65 V at 3-3.6 V vs 0.8 V at 4.5-5.5 V",
+     "unit_in_header": true
+    },
+    "VOL_20UA": {
+     "page": 6,
+     "row": "IOL = 20",
+     "printed": [
+      null,
+      null,
+      "0.1"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "VOL max at IOL = 20 uA, VCC 1.65-5.5 V",
+     "unit_in_header": true
+    }
+   }
+  },
+  "AO3400A": {
+   "doc": {
+    "file": "ao3400a.pdf",
+    "sha256": "9c60d0b6c1ddc7609a4b788a91181468d8ffe6c3e9ba425c3d8ffc5ba88c5033",
+    "id": "Alpha & Omega AO3400A",
+    "url": "https://www.aosmd.com/res/datasheets/AO3400A.pdf"
+   },
+   "aliases": [
+    "AO3400"
+   ],
+   "role": "other",
+   "constants": {
+    "VGS_TH": {
+     "page": 2,
+     "row": "Gate Threshold Voltage",
+     "printed": [
+      "0.65",
+      "1.05",
+      "1.45"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "VDS = VGS, ID = 250 uA"
+    },
+    "RDSON_2V5": {
+     "page": 2,
+     "row": "VGS=2.5V, ID=3A",
+     "printed": [
+      null,
+      "24",
+      "48"
+     ],
+     "printed_unit": "mOhm",
+     "unit": "Ohm",
+     "cond": "printed 'mW' for mOhm (the sheet's font)",
+     "unit_in_header": true
+    }
+   }
+  },
+  "ESP32-S3-WROOM-1-N16R8": {
+   "doc": {
+    "file": "esp32-s3-wroom-1.pdf",
+    "sha256": "27d71971da07c280c6068d08c74720d1a25b8f20cf8494dc1765bdd28d40d435",
+    "id": "Espressif ESP32-S3-WROOM-1/1U datasheet v1.8",
+    "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf"
+   },
+   "aliases": [
+    "ESP32-S3-WROOM-1"
+   ],
+   "role": "other",
+   "constants": {
+    "VDD": {
+     "page": 27,
+     "row": "Power supply voltage",
+     "printed": [
+      "3.0",
+      "3.3",
+      "3.6"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "recommended operating"
+    },
+    "VIH": {
+     "page": 27,
+     "row": "High-level input voltage",
+     "printed": [
+      "0.75",
+      null,
+      null
+     ],
+     "printed_unit": "VDD",
+     "unit": "VDD",
+     "cond": "fraction of VDD (printed '0.75 × VDD'); Table 6-3 is at 3.3 V, 25 C",
+     "unit_in_header": true
+    },
+    "VIL": {
+     "page": 27,
+     "row": "Low-level input voltage",
+     "printed": [
+      null,
+      null,
+      "0.25"
+     ],
+     "printed_unit": "VDD",
+     "unit": "VDD",
+     "cond": "fraction of VDD (printed '0.25 × VDD'; the -0.3 V min is in volts)",
+     "unit_in_header": true
+    },
+    "VOH": {
+     "page": 27,
+     "row": "High-level output voltage",
+     "printed": [
+      "0.8",
+      null,
+      null
+     ],
+     "printed_unit": "VDD",
+     "unit": "VDD",
+     "cond": "fraction of VDD; Table 6-3 is at 3.3 V, 25 C",
+     "unit_in_header": true
+    },
+    "VOL": {
+     "page": 27,
+     "row": "Low-level output voltage",
+     "printed": [
+      null,
+      null,
+      "0.1"
+     ],
+     "printed_unit": "VDD",
+     "unit": "VDD",
+     "cond": "fraction of VDD",
+     "unit_in_header": true
+    }
+   }
+  },
+  "SK6812MINI-HS": {
+   "doc": {
+    "file": "sk6812mini-hs.pdf",
+    "sha256": "49ff40f3a7b2c13acf4d770ecd56ccaff819d4ddfe5f1d9a1e9177de72d05197",
+    "id": "OPSCO SK6812MINI-HS datasheet (LCSC C2922787)",
+    "url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304101800_OPSCO-Optoelectronics-SK6812MINI-HS_C2922787.pdf"
+   },
+   "aliases": [
+    "SK6812MINI"
+   ],
+   "role": "other",
+   "constants": {
+    "VDD": {
+     "page": 6,
+     "row": "VDD",
+     "printed": [
+      "3.7",
+      "5.0",
+      "5.5"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "recommended"
+    },
+    "VIH": {
+     "page": 6,
+     "row": "VIH",
+     "printed": [
+      "0.7*VDD",
+      null,
+      null
+     ],
+     "printed_unit": "VDD",
+     "unit": "VDD",
+     "cond": "fraction of VDD",
+     "unit_in_header": true
+    },
+    "VIL": {
+     "page": 6,
+     "row": "VIL",
+     "printed": [
+      null,
+      null,
+      "0.3*VDD"
+     ],
+     "printed_unit": "VDD",
+     "unit": "VDD",
+     "cond": "fraction of VDD",
+     "unit_in_header": true
     }
    }
   }

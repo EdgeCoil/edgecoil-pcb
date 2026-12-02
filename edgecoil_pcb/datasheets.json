@@ -1854,6 +1854,18 @@
      "unit": "A",
      "cond": "ID+ quiescent current",
      "unit_in_header": true
+    },
+    "IA_NEG": {
+     "page": 5,
+     "row": "Quiescent Current",
+     "printed": [
+      null,
+      "7.7",
+      "10"
+     ],
+     "printed_unit": "mA",
+     "unit": "A",
+     "cond": "IA- quiescent current (magnitude)"
     }
    }
   },

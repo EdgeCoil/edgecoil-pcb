@@ -3181,6 +3181,18 @@
      "unit": "VDD",
      "cond": "fraction of VDD",
      "unit_in_header": true
+    },
+    "IDOUT": {
+     "page": 6,
+     "row": "IDOUT",
+     "printed": [
+      "10",
+      "12",
+      "14.5"
+     ],
+     "printed_unit": "mA",
+     "unit": "A",
+     "cond": "B/G/R output drive current per channel, VDS = 1 V"
     }
    }
   },

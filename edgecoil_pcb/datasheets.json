@@ -2002,6 +2002,18 @@
      "printed_unit": "mA",
      "unit": "A",
      "cond": "per channel, IOUT = 0"
+    },
+    "IQ_TEMP": {
+     "page": 6,
+     "row": "IQ over Temperature",
+     "printed": [
+      null,
+      null,
+      "5.5"
+     ],
+     "printed_unit": "mA",
+     "unit": "A",
+     "cond": "per channel, TA -40..+85 C (specified by design and characterization)"
     }
    }
   },
@@ -2412,6 +2424,30 @@
      ],
      "printed_unit": "V",
      "unit": "V"
+    },
+    "IDD": {
+     "page": 6,
+     "row": "C to +125",
+     "printed": [
+      null,
+      null,
+      "62"
+     ],
+     "printed_unit": "uA",
+     "unit": "A",
+     "cond": "VDD supply current, dual +-15 V supplies, TA -40..+125 C (first such row, IDD)"
+    },
+    "ISS": {
+     "page": 6,
+     "row": "C to +125",
+     "printed": [
+      null,
+      null,
+      "25"
+     ],
+     "printed_unit": "uA",
+     "unit": "A",
+     "cond": "VSS supply current, dual +-15 V supplies, TA -40..+125 C"
     }
    }
   },
@@ -2711,6 +2747,18 @@
      "unit": "°C/W",
      "cond": "DBV column (first); the WSON's 73.1 follows",
      "unit_in_header": true
+    },
+    "IGND": {
+     "page": 5,
+     "row": "IOUT = 0 mA, VOUT > 3.3 V",
+     "printed": [
+      null,
+      "1.4",
+      "2.25"
+     ],
+     "printed_unit": "uA",
+     "unit": "A",
+     "cond": "ground pin current at no load only; 350 uA typical at 150 mA"
     }
    }
   },

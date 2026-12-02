@@ -93,8 +93,8 @@ PROVENANCE = {
         "C2651274", "C2652878", "C2862901", "C2890118", "C2905622", "C2913202", "C2922787", "C19193719", "C20182907", "C51928212",)},
     # line-tap DFM round 12: the TPS70950 (LCSC's footprint, passes at 0) and a 10 uF 25 V 0603 (KiCad's land).
     "C96028": "jlc_verify 2026-12-02 (line-tap)", "C96446": "jlc_verify 2026-12-02 (line-tap)",
-    "C473338": "jlc_verify 2026-12-02 (line-tap)",
-    "C43307": "jlc_verify 2026-12-02 (line-tap)",    # AO3416 (Q1, relay driver) on KiCad's SOT-23, ROTATE_FP 180   # SN74LV1T125DBVR on KiCad's SOT-23-5, ROTATE_FP 270
+    "C473338": "jlc_verify 2026-12-02 (line-tap)",   # SN74LV1T125DBVR on KiCad's SOT-23-5, ROTATE_FP 270
+    "C43307": "jlc_verify 2026-12-02 (line-tap)",    # AO3416 (Q1, relay driver) on KiCad's SOT-23, ROTATE_FP 180
 }
 
 
@@ -112,8 +112,8 @@ ROTATE_FP = {("C435835", "SOT-223-3_TabPin2"): 180,
              ("C19726", "SOT-23"): 180,                               # BAT54SLT1G
              ("C2890118", "SOT-23"): 180,                             # NUP2105LT1G
              ("C7484", "SOT-23-5"): 180,                              # SN74AHCT1G125DBVR
-             ("C473338", "SOT-23-5"): 270,
-             ("C43307", "SOT-23"): 180}                               # AO3416 (line-tap Q1; the only rotation that passes)                            # SN74LV1T125DBVR (line-tap DFM round 14; the only rotation that passes)
+             ("C473338", "SOT-23-5"): 270,                            # SN74LV1T125DBVR (line-tap DFM round 14)
+             ("C43307", "SOT-23"): 180}                               # AO3416 (line-tap Q1)
 # B3B-XH-A: KiCad's origin is pin 1, JLC's the middle of the row.
 OFFSET_FP = {("C144394", "JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical"): (2.5, 0.0)}
 

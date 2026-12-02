@@ -1828,6 +1828,32 @@
      ],
      "printed_unit": "V",
      "unit": "V"
+    },
+    "IA": {
+     "page": 5,
+     "row": "VA+ = 15 V",
+     "printed": [
+      null,
+      "7.5",
+      "10"
+     ],
+     "printed_unit": "mA",
+     "unit": "A",
+     "cond": "IA+ quiescent current",
+     "unit_in_header": true
+    },
+    "ID": {
+     "page": 5,
+     "row": "VD+ = 5 V",
+     "printed": [
+      null,
+      "0.8",
+      "1.5"
+     ],
+     "printed_unit": "mA",
+     "unit": "A",
+     "cond": "ID+ quiescent current",
+     "unit_in_header": true
     }
    }
   },
@@ -1901,6 +1927,19 @@
      "printed_unit": "V",
      "unit": "V",
      "cond": "specified supply range, each rail (magnitude stored)"
+    },
+    "IQ": {
+     "page": 2,
+     "row": "Quiescent Current (per",
+     "printed": [
+      null,
+      "±2.4",
+      "±2.9"
+     ],
+     "printed_unit": "mA",
+     "unit": "A",
+     "cond": "printed +/-: each supply, IO = 0",
+     "unit_in_header": true
     }
    }
   },
@@ -1939,6 +1978,18 @@
      "printed_unit": "V",
      "unit": "V",
      "cond": "headroom to each rail, guaranteed: the output swings (V-) + 0.6 ... (V+) - 0.6 V, RL = 2 kOhm"
+    },
+    "IQ": {
+     "page": 6,
+     "row": "Quiescent current (per channel)",
+     "printed": [
+      null,
+      "3.6",
+      "4.5"
+     ],
+     "printed_unit": "mA",
+     "unit": "A",
+     "cond": "per channel, IOUT = 0"
     }
    }
   },
@@ -2513,6 +2564,219 @@
      "unit": "V",
      "unit_in_header": true,
      "cond": "IZT = 5 mA"
+    }
+   }
+  },
+  "TPS70950DBVR": {
+   "doc": {
+    "file": "tps709.pdf",
+    "sha256": "8ac3e060d3902febc8f87c9bdd4ce8948f3d18d9d0a9ef723b343802cce67163",
+    "id": "TI SBVS186H",
+    "url": "https://www.ti.com/lit/ds/symlink/tps709.pdf"
+   },
+   "aliases": [
+    "TPS70950",
+    "TPS709"
+   ],
+   "role": "ldo",
+   "pins": {
+    "page": 3,
+    "IN": "1",
+    "GND": "2",
+    "EN": "3",
+    "NC": "4",
+    "OUT": "5"
+   },
+   "layout": [
+    {
+     "rule": "cap_at_pins",
+     "pins": [
+      "IN",
+      "GND"
+     ],
+     "max_mm": 2.0,
+     "page": 16,
+     "quote": "Place input and output capacitors as close to the device pins as possible.",
+     "basis": "2.0 mm pad edge to pad edge is EdgeCoil's limit for a cap at its pins (one 0603 body of gap), as for every other part"
+    },
+    {
+     "rule": "cap_at_pins",
+     "pins": [
+      "OUT",
+      "GND"
+     ],
+     "max_mm": 2.0,
+     "page": 16,
+     "quote": "Place input and output capacitors as close to the device pins as possible.",
+     "basis": "2.0 mm pad edge to pad edge is EdgeCoil's limit for a cap at its pins (one 0603 body of gap), as for every other part"
+    }
+   ],
+   "constants": {
+    "VIN": {
+     "page": 5,
+     "row": "Input voltage range",
+     "printed": [
+      "2.7",
+      null,
+      "30"
+     ],
+     "printed_unit": "V",
+     "unit": "V"
+    },
+    "VOUT_ACC": {
+     "page": 5,
+     "row": "VOUT ≥ 3.3 V",
+     "printed": [
+      "–1",
+      null,
+      "1"
+     ],
+     "printed_unit": "%",
+     "unit": "%",
+     "cond": "DC output accuracy, VOUT >= 3.3 V, TA -40..85 C, IOUT = 1 mA",
+     "glued": true
+    },
+    "LINE_REG": {
+     "page": 5,
+     "row": "Line regulation",
+     "printed": [
+      null,
+      "3",
+      "10"
+     ],
+     "printed_unit": "mV",
+     "unit": "V",
+     "cond": "(VOUT(nom) + 1 V, 2.7 V) <= VIN <= 30 V",
+     "unit_in_header": true
+    },
+    "LOAD_REG": {
+     "page": 5,
+     "row": "Load regulation",
+     "printed": [
+      null,
+      "20",
+      "50"
+     ],
+     "printed_unit": "mV",
+     "unit": "V",
+     "cond": "100 uA <= IOUT <= 150 mA",
+     "unit_in_header": true
+    },
+    "VDO_50MA": {
+     "page": 5,
+     "row": "TPS70950, IOUT = 50 mA",
+     "printed": [
+      null,
+      "245",
+      "500"
+     ],
+     "printed_unit": "mV",
+     "unit": "V",
+     "cond": "VIN = 0.98 x VOUT(nom)",
+     "unit_in_header": true
+    },
+    "VEN": {
+     "page": 4,
+     "row": "Enable voltage",
+     "printed": [
+      "0",
+      null,
+      "6.5"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "recommended operating"
+    },
+    "RTHJA": {
+     "page": 4,
+     "row": "Junction-to-ambient",
+     "printed": [
+      null,
+      "212.1",
+      null
+     ],
+     "printed_unit": "°C/W",
+     "unit": "°C/W",
+     "cond": "DBV column (first); the WSON's 73.1 follows",
+     "unit_in_header": true
+    }
+   }
+  },
+  "PCM1808PWR": {
+   "doc": {
+    "file": "pcm1808.pdf",
+    "sha256": "4ac1a7ec0c05ee972ba52ad8ebbd7cc661ce1c4dff59cf33429b684ca0595547",
+    "id": "TI SLES177B",
+    "url": "https://www.ti.com/lit/ds/symlink/pcm1808.pdf"
+   },
+   "aliases": [
+    "PCM1808"
+   ],
+   "role": "other",
+   "constants": {
+    "VCC": {
+     "page": 4,
+     "row": "Analog supply voltage (see Power Supply Recommendations)",
+     "printed": [
+      "4.5",
+      "5",
+      "5.5"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "recommended operating"
+    },
+    "ICC": {
+     "page": 6,
+     "row": "fS = 48 kHz, 96 kHz",
+     "printed": [
+      null,
+      "8.6",
+      "11"
+     ],
+     "printed_unit": "mA",
+     "unit": "A",
+     "cond": "analog supply current, VCC = 5 V"
+    },
+    "DR": {
+     "page": 6,
+     "row": "fS = 48 kHz, A-weighted",
+     "printed": [
+      "95",
+      "99",
+      null
+     ],
+     "printed_unit": "dB",
+     "unit": "dB",
+     "cond": "dynamic range (the first of two such rows; S/N has the same figures)",
+     "unit_in_header": true
+    }
+   }
+  },
+  "LM4562MAX/NOPB": {
+   "doc": {
+    "file": "lm4562.pdf",
+    "sha256": "7ee3c8e4db613e3d3b0a7b6be559ec36dc642106a325ca27a84dcc677949a627",
+    "id": "TI SNAS326K",
+    "url": "https://www.ti.com/lit/ds/symlink/lm4562.pdf"
+   },
+   "aliases": [
+    "LM4562MAX",
+    "LM4562"
+   ],
+   "role": "other",
+   "constants": {
+    "IS": {
+     "page": 4,
+     "row": "Total Quiescent Current",
+     "printed": [
+      null,
+      "10",
+      "12"
+     ],
+     "printed_unit": "mA",
+     "unit": "A",
+     "cond": "both amplifiers, IOUT = 0, VS = +-15 V"
     }
    }
   }

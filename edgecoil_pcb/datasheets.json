@@ -2759,6 +2759,18 @@
      "printed_unit": "uA",
      "unit": "A",
      "cond": "ground pin current at no load only; 350 uA typical at 150 mA"
+    },
+    "TJ": {
+     "page": 4,
+     "row": "Operating junction temperature",
+     "printed": [
+      "–40",
+      null,
+      "125"
+     ],
+     "printed_unit": "°C",
+     "unit": "°C",
+     "cond": "recommended operating (the abs-max row is -55..150)"
     }
    }
   },
@@ -2837,6 +2849,80 @@
      "printed_unit": "mA",
      "unit": "A",
      "cond": "both amplifiers, IOUT = 0, VS = +-15 V"
+    },
+    "VS": {
+     "page": 2,
+     "row": "Supply Voltage Range",
+     "printed": [
+      "±2.5",
+      null,
+      "17"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "each rail (magnitude stored); printed glued with its unit, '±2.5V <= VS <= ± 17V' (the maximum's sign set apart)",
+     "glued": true
+    }
+   }
+  },
+  "SN74LV1T125DBVR": {
+   "doc": {
+    "file": "sn74lv1t125.pdf",
+    "sha256": "17c3db37ec5c91981d7b0f6746ccb7529cbee0f8e3470e7668e98a9caa093126",
+    "id": "TI SCLS745D",
+    "url": "https://www.ti.com/lit/ds/symlink/sn74lv1t125.pdf"
+   },
+   "aliases": [
+    "SN74LV1T125",
+    "74LV1T125"
+   ],
+   "role": "other",
+   "pins": {
+    "page": 4,
+    "OE": "1",
+    "A": "2",
+    "GND": "3",
+    "Y": "4",
+    "VCC": "5"
+   },
+   "constants": {
+    "VCC": {
+     "page": 5,
+     "row": "Supply voltage",
+     "printed": [
+      "1.6",
+      null,
+      "5.5"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "recommended operating"
+    },
+    "VIH_3V6": {
+     "page": 6,
+     "row": "VCC = 3.6 V",
+     "printed": [
+      "1.47",
+      null,
+      "1.48"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "VIH: the 25 C column then -40..125 C (stored as min/max: the higher is the guaranteed threshold)",
+     "unit_in_header": true
+    },
+    "VIH_4V5": {
+     "page": 6,
+     "row": "VCC = 4.5 V to 5.0 V",
+     "printed": [
+      "2.02",
+      null,
+      "2.03"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "VIH: the 25 C column then -40..125 C (stored as min/max: the higher is the guaranteed threshold)",
+     "unit_in_header": true
     }
    }
   }

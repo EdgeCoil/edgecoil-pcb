@@ -3183,6 +3183,67 @@
      "unit_in_header": true
     }
    }
+  },
+  "AO3416": {
+   "doc": {
+    "file": "ao3416.pdf",
+    "sha256": "8b5186eb6fdc7f2281cd94086859946bbe930a0f274ff4e3fe07d0b5bb6489c1",
+    "id": "Alpha & Omega AO3416",
+    "url": "https://www.aosmd.com/res/datasheets/AO3416.pdf"
+   },
+   "aliases": [],
+   "role": "other",
+   "constants": {
+    "VDS_MAX": {
+     "page": 1,
+     "row": "Drain-Source Voltage",
+     "printed": [
+      null,
+      null,
+      "20"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "absolute maximum"
+    },
+    "VGS_MAX": {
+     "page": 1,
+     "row": "Gate-Source Voltage",
+     "printed": [
+      null,
+      null,
+      "±8"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "absolute maximum (magnitude)"
+    },
+    "VGS_TH": {
+     "page": 2,
+     "row": "Gate Threshold Voltage",
+     "printed": [
+      "0.4",
+      "0.7",
+      "1.1"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "VDS = VGS, ID = 250 uA"
+    },
+    "RDSON_1V8": {
+     "page": 2,
+     "row": "VGS=1.8V, ID=5A",
+     "printed": [
+      null,
+      "21",
+      "34"
+     ],
+     "printed_unit": "mOhm",
+     "unit": "Ohm",
+     "cond": "printed 'mW' for mOhm (the sheet's font)",
+     "unit_in_header": true
+    }
+   }
   }
  },
  "_layout": "Layout rules: each quotes its sheet (checked on the cited page) and carries EdgeCoil's distance limit, because sheets say 'as close as possible'. Distances are pad edge to pad edge (or via edge). A board accepts a measured miss only up to its measured value (layout-accept.json)."

@@ -2923,6 +2923,32 @@
      "unit": "V",
      "cond": "VIH: the 25 C column then -40..125 C (stored as min/max: the higher is the guaranteed threshold)",
      "unit_in_header": true
+    },
+    "VIH_5V5": {
+     "page": 6,
+     "row": "VCC = 5.5 V",
+     "printed": [
+      "2.1",
+      null,
+      "2.11"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "unit_in_header": true,
+     "cond": "VIH at VCC 5.5 V: the 25 C column then -40..125 C (stored as min/max: the higher is the guaranteed threshold)"
+    },
+    "VOH_DROP": {
+     "page": 6,
+     "row": "1.65 V to 5.5 V",
+     "printed": [
+      null,
+      null,
+      "0.1"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "unit_in_header": true,
+     "cond": "VOH >= VCC - 0.1 V at IOH = -20 uA, VCC 1.65-5.5 V (printed 'VCC – 0.1'; the drop is stored)"
     }
    }
   }

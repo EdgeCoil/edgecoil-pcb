@@ -49,6 +49,11 @@ def _at(p):
     return f"{p.GetParentFootprint().GetReference()}.{p.GetNumber()} ({_mm(p.GetPosition().x):.1f}, {_mm(p.GetPosition().y):.1f})"
 
 
+def _ibias(key, const, r, table):
+    """Volts the feedback pin's bias current (either sign) puts on the output through the top resistor r."""
+    return abs(ds.get(key, const, table).max) * r if const in table[key].get("constants", {}) else 0.0
+
+
 def _divider(key, e, fb, netpads, table, const="VFB"):
     """(window, how, output net) from the resistor divider on an FB net and the part's VFB."""
     vfb = ds.get(key, const, table)
@@ -67,8 +72,11 @@ def _divider(key, e, fb, netpads, table, const="VFB"):
     t = _tol(top, bot)
     lo = vfb.min * (1 + rt * (1 - t) / (rb * (1 + t)))
     hi = vfb.max * (1 + rt * (1 + t) / (rb * (1 - t)))
+    b = _ibias(key, const.replace("V", "I", 1), rt, table)
+    lo, hi = lo - b, hi + b
     how = (f"{top.GetReference()} {top.GetValue()} / {bot.GetReference()} {bot.GetValue()} on {fb}, "
-           f"{const} {vfb.min:g}-{vfb.max:g} V ({key}, datasheets.json), {t * 100:g} % resistors")
+           f"{const} {vfb.min:g}-{vfb.max:g} V ({key}, datasheets.json), {t * 100:g} % resistors"
+           + (f", {b * 1e3:.0f} mV for the pin's bias current" if b else ""))
     return (lo, hi), how, out
 
 
@@ -88,8 +96,10 @@ def _ref_divider(key, fb, netpads, table):
     ref, acc = ds.get(key, "VREF", table).typ, ds.get(key, "VOUT_ACC", table)
     t = _tol(top, bot)
     ends = [ref * (1 + rt * (1 + s * t) / (rb * (1 - s * t))) * (1 + a / 100) for s, a in ((-1, acc.min), (1, acc.max))]
-    return (min(ends), max(ends)), (f"{top.GetReference()} {top.GetValue()} / {bot.GetReference()} {bot.GetValue()} on {fb}, "
-            f"VREF {ref:g} V, accuracy {acc.min:g}..{acc.max:g} % ({key}, datasheets.json), {t * 100:g} % resistors"), out
+    b = _ibias(key, "IFB", rt, table)
+    return (min(ends) - b, max(ends) + b), (f"{top.GetReference()} {top.GetValue()} / {bot.GetReference()} {bot.GetValue()} on {fb}, "
+            f"VREF {ref:g} V, accuracy {acc.min:g}..{acc.max:g} % ({key}, datasheets.json), {t * 100:g} % resistors"
+            + (f", {b * 1e3:.0f} mV for the pin's bias current" if b else "")), out
 
 
 def _walk(f, net, netpads):
@@ -124,7 +134,10 @@ def _inverter(key, net, netpads, table):
     k = top / bot
     hi = f.max - (r.min - f.max) * k * (1 - tol) / (1 + tol)
     lo = f.min - (r.max - f.min) * k * (1 + tol) / (1 - tol)
-    return (lo, hi), f"{top / 1e3:g}k / {bot / 1e3:g}k on {fbn}, VREF {r.min:g}-{r.max:g} V ({key}, datasheets.json), {tol * 100:g} % resistors", out
+    b = _ibias(key, "IFBN", top, table)
+    return (lo - b, hi + b), (f"{top / 1e3:g}k / {bot / 1e3:g}k on {fbn}, VREF {r.min:g}-{r.max:g} V, VFBN {f.min * 1e3:g} to "
+            f"{f.max * 1e3:g} mV ({key}, datasheets.json), {tol * 100:g} % resistors"
+            + (f", {b * 1e3:.0f} mV for the pin's bias current" if b else "")), out
 
 
 def build(pcb, table=None, ilimit=100):
@@ -253,8 +266,10 @@ def build(pcb, table=None, ilimit=100):
     for ref, key, supply, v in mcu:
         if supply and supply not in seen:
             seen.append(supply)
+    neg = {net for net, _, window, _, _ in rails if window and window[1] < 0}
     for n in seen:
-        L.append(f"- [ ] {n} to GND at {probe(n)}: ____ ohm")
+        L.append(f"- [ ] {n} to GND at {probe(n)}: ____ ohm" + (" (a negative rail: red lead on GND, black on the rail, "
+                 "or the meter turns its diodes on)" if n in neg else ""))
     L += ["", "## 2. First power, current limited", "",
           "Bench supply at the board's lowest input (5 V for a USB-C board, no PD contract yet), current limit",
           f"{ilimit} mA. Record the current. A board that hits the limit or warms anywhere: power off, find why.",
@@ -270,7 +285,8 @@ def build(pcb, table=None, ilimit=100):
         if supply and v:
             L.append(f"- [ ] {supply} at {ref} ({key}): must be inside the MCU's {v.min:.1f}-{v.max:.1f} V (datasheets.json). ____ V")
     if sw:
-        L += ["", "## 4. Switching regulators (oscilloscope, short ground spring, not the long lead)", ""]
+        L += ["", "## 4. Switching regulators (oscilloscope, short ground spring, not the long lead)", "",
+              f"Full load can draw more than section 2's {ilimit} mA: raise the supply's current limit first, once section 3 has passed.", ""]
         for ref, key, swn, vin in sw:
             sp = next((p for f, p in netpads.get(swn, []) if f.GetReference().startswith("L")), None)
             L.append(f"- [ ] {ref} {key}: switch node {swn} at {_at(sp) if sp else '?'}: clean edges, ringing "

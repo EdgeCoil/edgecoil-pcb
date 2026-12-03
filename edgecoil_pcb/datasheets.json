@@ -30,6 +30,31 @@
      "unit": "V",
      "cond": "CCM",
      "printed_unit": "mV"
+    },
+    "VIN_ABSMAX": {
+     "page": 5,
+     "row": "(DC)",
+     "printed": [
+      "-0.3",
+      null,
+      "+35.0"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "absolute maximum, DC (40 V for 400 ms); the row's name is on the next line",
+     "unit_in_header": true
+    },
+    "IPEAK_LIMIT": {
+     "page": 6,
+     "row": "HS Peak Current Limit",
+     "printed": [
+      "4.1",
+      "4.5",
+      "4.9"
+     ],
+     "printed_unit": "A",
+     "unit": "A",
+     "cond": "Note 8 (by design or characterization)"
     }
    },
    "layout": [
@@ -2153,6 +2178,19 @@
      "unit": "s",
      "cond": "release time with a diode across the coil; a faster clamp (zener, or none) releases no later",
      "glued": true
+    },
+    "RTH": {
+     "page": 2,
+     "row": "Thermal resistance",
+     "printed": [
+      null,
+      null,
+      "<150"
+     ],
+     "printed_unit": "K/W",
+     "unit": "K/W",
+     "cond": "coil to ambient (printed <150K/W)",
+     "glued": true
     }
    }
   },
@@ -2347,6 +2385,18 @@
      "unit": "V",
      "glued": true,
      "cond": "absolute maximum"
+    },
+    "TOCP_QUAL": {
+     "page": 4,
+     "row": "OCP qualification time",
+     "printed": [
+      null,
+      "150",
+      null
+     ],
+     "printed_unit": "us",
+     "unit": "s",
+     "cond": "typical only"
     }
    },
    "pins": {
@@ -3138,6 +3188,19 @@
      "unit": "VDD",
      "cond": "fraction of VDD",
      "unit_in_header": true
+    },
+    "T_AMB": {
+     "page": 3,
+     "row": "ESP32-S3-WROOM-1-N16R8",
+     "printed": [
+      null,
+      null,
+      "65"
+     ],
+     "printed_unit": "C",
+     "unit": "C",
+     "cond": "ambient just outside the module; 85 C with PSRAM ECC on (same page), 1/16 of the PSRAM lost",
+     "unit_in_header": true
     }
    }
   },
@@ -3202,6 +3265,19 @@
      "printed_unit": "mA",
      "unit": "A",
      "cond": "B/G/R output drive current per channel, VDS = 1 V"
+    },
+    "FPWM": {
+     "page": 6,
+     "row": "FPWM",
+     "printed": [
+      null,
+      "1.0",
+      null
+     ],
+     "printed_unit": "KHz",
+     "unit": "KHz",
+     "cond": "typical only",
+     "unit_in_header": true
     }
    }
   },

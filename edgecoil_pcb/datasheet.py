@@ -59,7 +59,7 @@ def load(path=TABLE):
         return json.load(fh)["parts"]
 
 
-# A printed bound may be "±0.1" (a symmetric limit: the magnitude is stored) or rail-relative, "(V+)-2" /
+# A printed bound may be "±0.1" (a symmetric limit: the magnitude is stored), "<150" (an upper limit) or rail-relative, "(V+)-2" /
 # "(V-)+2" (the headroom to that rail is stored); `cond` says which. The verifier matches the token as printed.
 # A level printed as a fraction of the supply, "0.7*VDD", is stored as the fraction with unit "VDD".
 _RAIL = re.compile(r"^\([^)]*\)[+-]")
@@ -70,7 +70,7 @@ def _num(s):
     if s is None:
         return None
     s = s.translate(_DASH)
-    return float(_OF_SUPPLY.sub("", _RAIL.sub("", s)).lstrip("±"))
+    return float(_OF_SUPPLY.sub("", _RAIL.sub("", s)).lstrip("±<"))
 
 
 _PREFIX = {"": 1.0, "m": 1e-3, "u": 1e-6, "n": 1e-9, "p": 1e-12, "k": 1e3, "M": 1e6}

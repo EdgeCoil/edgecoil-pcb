@@ -3073,7 +3073,7 @@
    "aliases": [
     "ESP32-S3-WROOM-1"
    ],
-   "role": "other",
+   "role": "mcu",
    "constants": {
     "VDD": {
      "page": 27,

@@ -1460,6 +1460,45 @@
      "printed_unit": "nA",
      "unit": "A",
      "cond": "VFBN = 0.1 VREF"
+    },
+    "RON_N": {
+     "page": 5,
+     "row": "VIN = 3.6 V",
+     "printed": [
+      null,
+      "440",
+      "620"
+     ],
+     "printed_unit": "mΩ",
+     "unit": "Ω",
+     "cond": "inverter switch, VIN = 3.6 V",
+     "unit_in_header": true
+    },
+    "RON_P": {
+     "page": 5,
+     "row": "VPOS = 10 V",
+     "printed": [
+      null,
+      "170",
+      "200"
+     ],
+     "printed_unit": "mΩ",
+     "unit": "Ω",
+     "cond": "boost switch, VPOS = 10 V",
+     "unit_in_header": true
+    },
+    "DMAX": {
+     "page": 6,
+     "row": "Maximum duty cycle boost converter",
+     "printed": [
+      null,
+      "87.5",
+      null
+     ],
+     "printed_unit": "%",
+     "unit": "%",
+     "cond": "typical only; the inverter's is the same",
+     "glued": true
     }
    },
    "layout": [
@@ -1727,6 +1766,45 @@
      "printed_unit": "nA",
      "unit": "A",
      "cond": "VFBN = 0.1 VREF"
+    },
+    "RON_N": {
+     "page": 5,
+     "row": "VIN = 3.6 V",
+     "printed": [
+      null,
+      "440",
+      "620"
+     ],
+     "printed_unit": "mΩ",
+     "unit": "Ω",
+     "cond": "inverter switch, VIN = 3.6 V",
+     "unit_in_header": true
+    },
+    "RON_P": {
+     "page": 5,
+     "row": "VPOS = 10 V",
+     "printed": [
+      null,
+      "170",
+      "200"
+     ],
+     "printed_unit": "mΩ",
+     "unit": "Ω",
+     "cond": "boost switch, VPOS = 10 V",
+     "unit_in_header": true
+    },
+    "DMAX": {
+     "page": 6,
+     "row": "Maximum duty cycle boost converter",
+     "printed": [
+      null,
+      "87.5",
+      null
+     ],
+     "printed_unit": "%",
+     "unit": "%",
+     "cond": "typical only; the inverter's is the same",
+     "glued": true
     }
    },
    "layout": [
@@ -2664,6 +2742,30 @@
      "printed_unit": "us",
      "unit": "s",
      "cond": "typical only"
+    },
+    "ISHORT": {
+     "page": 4,
+     "row": "Short circuit protection level",
+     "printed": [
+      null,
+      "5",
+      null
+     ],
+     "printed_unit": "A",
+     "unit": "A",
+     "cond": "typical only, TA = 25 C"
+    },
+    "TR": {
+     "page": 4,
+     "row": "Output rising time",
+     "printed": [
+      null,
+      "450",
+      null
+     ],
+     "printed_unit": "us",
+     "unit": "s",
+     "cond": "typical only; 10 to 90 % with 100 ohm and 22 uF"
     }
    },
    "pins": {

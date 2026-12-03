@@ -55,6 +55,42 @@
      "printed_unit": "A",
      "unit": "A",
      "cond": "Note 8 (by design or characterization)"
+    },
+    "UVLO": {
+     "page": 6,
+     "row": "VIN Undervoltage Rising Threshold",
+     "printed": [
+      null,
+      "3.5",
+      "3.7"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "rising"
+    },
+    "UVLO_HYST": {
+     "page": 6,
+     "row": "VIN Undervoltage Hysteresis",
+     "printed": [
+      null,
+      "440",
+      null
+     ],
+     "printed_unit": "mV",
+     "unit": "V",
+     "cond": "typical only"
+    },
+    "TSS": {
+     "page": 6,
+     "row": "Soft-Start Time",
+     "printed": [
+      null,
+      "4",
+      null
+     ],
+     "printed_unit": "ms",
+     "unit": "s",
+     "cond": "typical only"
     }
    },
    "layout": [
@@ -2826,6 +2862,18 @@
      "printed_unit": "us",
      "unit": "s",
      "cond": "typical only; 10 to 90 % with 100 ohm and 22 uF"
+    },
+    "VUVLO_F": {
+     "page": 4,
+     "row": "VUVLO_F VIN voltage falling",
+     "printed": [
+      "2.6",
+      "2.7",
+      "2.8"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "TA -40..85 C"
     }
    },
    "pins": {

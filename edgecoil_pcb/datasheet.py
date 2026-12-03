@@ -95,7 +95,7 @@ def get(mpn, name, table=None):
 def pins(mpn, table=None):
     """{function: [pad numbers]} from the part's pin table."""
     p = (table or load())[mpn].get("pins", {})
-    return {k: (v if isinstance(v, list) else [v]) for k, v in p.items() if k != "page"}
+    return {k: (v if isinstance(v, list) else [v]) for k, v in p.items() if k not in ("page", "drawn")}
 
 
 def _page_text(pdf, page, mode="layout"):
@@ -163,7 +163,7 @@ def verify(mpns=None, table=None, where=None):
             if not r.get("basis"):
                 probs.append(f"{mpn} layout rule {i + 1} ({r['rule']}): no basis for its limit")
         pt = e.get("pins")
-        if pt:
+        if pt and not pt.get("drawn"):   # "drawn": the pin map is a picture, read by a person; no text to match
             lines = page(pt["page"])
             for fn, nums in pins(mpn, table).items():
                 for n in nums:

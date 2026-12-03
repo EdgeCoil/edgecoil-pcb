@@ -2258,8 +2258,7 @@
     "url": "https://www.lcsc.com/product-detail/C19193719.html"
    },
    "aliases": [
-    "LP5308",
-    "LP5308B6F"
+    "LP5308"
    ],
    "role": "efuse",
    "constants": {
@@ -2349,6 +2348,15 @@
      "glued": true,
      "cond": "absolute maximum"
     }
+   },
+   "pins": {
+    "page": 2,
+    "drawn": true,
+    "IN": "1",
+    "GND": "2",
+    "ENB": "5",
+    "ISET": "7",
+    "OUT": "8"
    }
   },
   "TLV803SDBZR": {
@@ -2809,7 +2817,8 @@
      "unit": "°C",
      "cond": "recommended operating (the abs-max row is -55..150)"
     }
-   }
+   },
+   "nominal_v": 5.0
   },
   "PCM1808PWR": {
    "doc": {

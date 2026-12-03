@@ -24,7 +24,13 @@ import sys
 
 from . import datasheet as ds
 
-TOL = 0.01  # resistor tolerance assumed for divider windows (the boards use 1 %)
+TOL = 0.01  # resistor tolerance assumed for divider windows where the value names none (the boards use 1 %)
+
+
+def _tol(*fps):
+    """The worst tolerance among these resistors: "113k 0.1%" names its own."""
+    t = [re.search(r"([\d.]+)\s*%", f.GetValue() or "") for f in fps]
+    return max(float(m.group(1)) / 100 if m else TOL for m in t)
 
 
 def _mm(v):
@@ -43,9 +49,9 @@ def _at(p):
     return f"{p.GetParentFootprint().GetReference()}.{p.GetNumber()} ({_mm(p.GetPosition().x):.1f}, {_mm(p.GetPosition().y):.1f})"
 
 
-def _divider(key, e, fb, netpads, table):
+def _divider(key, e, fb, netpads, table, const="VFB"):
     """(window, how, output net) from the resistor divider on an FB net and the part's VFB."""
-    vfb = ds.get(key, "VFB", table)
+    vfb = ds.get(key, const, table)
     top = bot = out = None
     for f, p in netpads.get(fb, []):
         if not f.GetReference().startswith("R"):
@@ -58,14 +64,70 @@ def _divider(key, e, fb, netpads, table):
     if not (top and bot and _ohms(top.GetValue()) and _ohms(bot.GetValue())):
         return None, f"no two-resistor divider found on {fb}: check the output by hand", out
     rt, rb = _ohms(top.GetValue()), _ohms(bot.GetValue())
-    lo = vfb.min * (1 + rt * (1 - TOL) / (rb * (1 + TOL)))
-    hi = vfb.max * (1 + rt * (1 + TOL) / (rb * (1 - TOL)))
+    t = _tol(top, bot)
+    lo = vfb.min * (1 + rt * (1 - t) / (rb * (1 + t)))
+    hi = vfb.max * (1 + rt * (1 + t) / (rb * (1 - t)))
     how = (f"{top.GetReference()} {top.GetValue()} / {bot.GetReference()} {bot.GetValue()} on {fb}, "
-           f"VFB {vfb.min:g}-{vfb.max:g} V ({key}, datasheets.json), 1 % resistors")
+           f"{const} {vfb.min:g}-{vfb.max:g} V ({key}, datasheets.json), {t * 100:g} % resistors")
     return (lo, hi), how, out
 
 
-def build(pcb, table=None):
+def _ref_divider(key, fb, netpads, table):
+    """An adjustable LDO, either polarity: |VOUT| = |VREF| (1 + top/bottom), within its overall output accuracy."""
+    top = bot = out = None
+    for f, p in netpads.get(fb, []):
+        if f.GetReference().startswith("R"):
+            other = next((q.GetNetname() for q in f.Pads() if q.GetNetname() != fb), None)
+            if other == "GND":
+                bot = f
+            elif other:
+                top, out = f, other
+    if not (top and bot and _ohms(top.GetValue()) and _ohms(bot.GetValue())):
+        return None, f"no two-resistor divider found on {fb}: check the output by hand", out
+    rt, rb = _ohms(top.GetValue()), _ohms(bot.GetValue())
+    ref, acc = ds.get(key, "VREF", table).typ, ds.get(key, "VOUT_ACC", table)
+    t = _tol(top, bot)
+    ends = [ref * (1 + rt * (1 + s * t) / (rb * (1 - s * t))) * (1 + a / 100) for s, a in ((-1, acc.min), (1, acc.max))]
+    return (min(ends), max(ends)), (f"{top.GetReference()} {top.GetValue()} / {bot.GetReference()} {bot.GetValue()} on {fb}, "
+            f"VREF {ref:g} V, accuracy {acc.min:g}..{acc.max:g} % ({key}, datasheets.json), {t * 100:g} % resistors"), out
+
+
+def _walk(f, net, netpads):
+    """(resistance, far net, worst tolerance) from resistor f away from `net`, through nets that only join two resistors."""
+    total, t = 0.0, 0.0
+    while True:
+        total, t = total + (_ohms(f.GetValue()) or 0.0), max(t, _tol(f))
+        net = next(q.GetNetname() for q in f.Pads() if q.GetNetname() != net)
+        pads = netpads.get(net, [])
+        nxt = [g for g, _ in pads if g is not f and g.GetReference().startswith("R")]
+        if len(pads) != 2 or len(nxt) != 1:
+            return total, net, t
+        f = nxt[0]
+
+
+def _inverter(key, net, netpads, table):
+    """A boost-inverter's negative output: VNEG = VFBN - (VREF - VFBN) x (FBN to output) / (FBN to VREF)."""
+    fbn, vref = net("FBN"), net("VREF")
+    top = bot = out = None
+    tol = 0.0
+    for f, _ in netpads.get(fbn, []):
+        if f.GetReference().startswith("R"):
+            r, far, t = _walk(f, fbn, netpads)
+            tol = max(tol, t)
+            if far == vref:
+                bot = r
+            else:
+                top, out = r, far
+    if not (top and bot):
+        return None, f"no divider found on {fbn}: check the output by hand", out
+    r, f = ds.get(key, "VREF", table), ds.get(key, "VFBN", table)
+    k = top / bot
+    hi = f.max - (r.min - f.max) * k * (1 - tol) / (1 + tol)
+    lo = f.min - (r.max - f.min) * k * (1 + tol) / (1 - tol)
+    return (lo, hi), f"{top / 1e3:g}k / {bot / 1e3:g}k on {fbn}, VREF {r.min:g}-{r.max:g} V ({key}, datasheets.json), {tol * 100:g} % resistors", out
+
+
+def build(pcb, table=None, ilimit=100):
     import pcbnew
     from .gndvia import resolve
     from .layoutrules import load_accept
@@ -105,6 +167,14 @@ def build(pcb, table=None):
             window, how, out = _divider(key, e, fb, netpads, table)
             rails.append((out or "?", f"{ref} {key} output", window, how, probe(out) if out else "?"))
             continue
+        if role == "boost-inverter":
+            fbp = net("FBP")
+            window, how, out = _divider(key, e, fbp, netpads, table, "VFBP")
+            rails.append((out or "?", f"{ref} {key} positive output", window, how, probe(out) if out else "?"))
+            window, how, out = _inverter(key, net, netpads, table)
+            rails.append((out or "?", f"{ref} {key} negative output", window, how, probe(out) if out else "?"))
+            sw += [(ref, key, net("INP"), None), (ref, key, net("OUTN"), net("INN"))]
+            continue
         if role in ("buck", "boost", "buck-boost"):
             swn = net("SW") or net("L1")
             vin = net("VIN")
@@ -136,6 +206,13 @@ def build(pcb, table=None):
                 nom = e["nominal_v"]
                 window = (nom * (1 + (w.min or -abs(w.max)) / 100), nom * (1 + (w.max or abs(w.min)) / 100))
                 how = f"{nom:g} V nominal, accuracy {w.min:g}..{w.max:g} % ({key}, datasheets.json)"
+                reg = sum(ds.get(key, n, table).max for n in ("LOAD_REG", "LINE_REG") if c.get(n, {}).get("unit") == "V")
+                if reg:   # the accuracy is at a light load: a good part under load may sit this much off it
+                    window = (window[0] - reg, window[1] + reg)
+                    how += f", widened {reg * 1e3:g} mV for load and line regulation"
+            elif role == "ldo" and "VREF" in c and "VOUT_ACC" in c and net("FB"):
+                window, how, o2 = _ref_divider(key, net("FB"), netpads, table)
+                out = out or o2
             what = f"{ref} {key} {'output' if role == 'ldo' else 'battery regulation (with a battery fitted, at end of charge)'}"
             rails.append((out or "?", what, window, how or "no guaranteed output row in datasheets.json: record it",
                           probe(out) if out else "?"))
@@ -180,11 +257,12 @@ def build(pcb, table=None):
         L.append(f"- [ ] {n} to GND at {probe(n)}: ____ ohm")
     L += ["", "## 2. First power, current limited", "",
           "Bench supply at the board's lowest input (5 V for a USB-C board, no PD contract yet), current limit",
-          "100 mA. Record the current. A board that hits the limit or warms anywhere: power off, find why.",
+          f"{ilimit} mA. Record the current. A board that hits the limit or warms anywhere: power off, find why.",
           "", "- [ ] input current at 5 V: ____ mA", ""]
     L += ["## 3. Rails", ""]
     for net, what, window, how, at in rails:
-        w = f"expect **{window[0]:.3f}-{window[1]:.3f} V**" if window else "record the reading"
+        sep = " to " if window and window[0] < 0 else "-"
+        w = f"expect **{window[0]:.3f}{sep}{window[1]:.3f} V**" if window else "record the reading"
         L.append(f"- [ ] {net} ({what}) at {at}: {w}. ____ V")
         if how:
             L.append(f"  - {'window from ' if window else ''}{how}")
@@ -217,8 +295,10 @@ def main(argv=None):
     ap.add_argument("pcb")
     ap.add_argument("--out")
     ap.add_argument("--check", help="fail if this committed file differs from what the board generates")
+    ap.add_argument("--ilimit", type=int, default=100, metavar="MA",
+                    help="first-power current limit, above what the board draws at rest (default 100)")
     a = ap.parse_args(argv)
-    text, errors = build(a.pcb)
+    text, errors = build(a.pcb, ilimit=a.ilimit)
     for x in errors:
         print("FAIL:", x, file=sys.stderr)
     if a.check:

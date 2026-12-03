@@ -2755,6 +2755,42 @@
      "glued": true,
      "cond": "absolute maximum"
     },
+    "VENB_H": {
+     "page": 4,
+     "row": "Enable logic high voltage level VIH",
+     "printed": [
+      "1.4",
+      null,
+      null
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "VIN = 2.4 to 6 V; the switch is off"
+    },
+    "VENB_L": {
+     "page": 4,
+     "row": "Enable logic high voltage level VIL",
+     "printed": [
+      null,
+      null,
+      "0.4"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "VIN = 2.4 to 6 V (the sheet's row name says high); the switch is on"
+    },
+    "TDON": {
+     "page": 4,
+     "row": "Load switch turned on delay",
+     "printed": [
+      null,
+      "10",
+      null
+     ],
+     "printed_unit": "ms",
+     "unit": "s",
+     "cond": "typical only; from enabled to VOUT = 0.5 V"
+    },
     "TOCP_QUAL": {
      "page": 4,
      "row": "OCP qualification time",

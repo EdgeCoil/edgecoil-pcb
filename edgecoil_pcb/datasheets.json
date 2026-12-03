@@ -2914,6 +2914,30 @@
    ],
    "role": "other",
    "constants": {
+    "VIT_INB_R": {
+     "page": 5,
+     "row": "INB pin positive input threshold voltage",
+     "printed": [
+      "397",
+      "400",
+      "403"
+     ],
+     "printed_unit": "mV",
+     "unit": "V",
+     "cond": "OUTB goes low above it; VDD 1.8-36 V, TJ -40..125 C"
+    },
+    "VIT_INB_F": {
+     "page": 5,
+     "row": "INB pin negative input threshold voltage",
+     "printed": [
+      "387",
+      "394.5",
+      "400"
+     ],
+     "printed_unit": "mV",
+     "unit": "V",
+     "cond": "OUTB goes high below it; VDD 1.8-36 V, TJ -40..125 C"
+    },
     "VIT_INA_F": {
      "page": 5,
      "row": "INA pin negative input threshold voltage",

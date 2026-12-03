@@ -95,6 +95,8 @@ PROVENANCE = {
     "C96028": "jlc_verify 2026-12-02 (line-tap)", "C96446": "jlc_verify 2026-12-02 (line-tap)",
     "C473338": "jlc_verify 2026-12-02 (line-tap)",   # SN74LV1T125DBVR on KiCad's SOT-23-5, ROTATE_FP 270
     "C43307": "jlc_verify 2026-12-02 (line-tap)",    # AO3416 (Q1, relay driver) on KiCad's SOT-23, ROTATE_FP 180
+    "C54989": "jlc_verify 2026-12-03 (line-tap)",    # TPS65130RGER: the TPS65131's package
+    "C62684": "jlc_verify 2026-12-03 (line-tap)",    # Sunlord SWPA4030S6R8MT, 6.8 uH
 }
 
 

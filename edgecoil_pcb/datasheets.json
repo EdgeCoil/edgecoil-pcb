@@ -1265,6 +1265,273 @@
     }
    }
   },
+  "TPS65130RGER": {
+   "doc": {
+    "file": "tps65131.pdf",
+    "sha256": "e8360b9509047317416cfd9163a09d8cdf5c8accbd4e702ad6a43292ef48e0ed",
+    "id": "TI SLVS493E",
+    "url": "https://www.ti.com/lit/ds/symlink/tps65131.pdf"
+   },
+   "aliases": [
+    "TPS65130"
+   ],
+   "role": "boost-inverter",
+   "pins": {
+    "page": 3,
+    "INP": [
+     "1",
+     "24"
+    ],
+    "PGND": [
+     "2",
+     "3"
+    ],
+    "VIN": "4",
+    "INN": [
+     "5",
+     "6"
+    ],
+    "BSW": "7",
+    "ENP": "8",
+    "PSP": "9",
+    "ENN": "10",
+    "PSN": "11",
+    "OUTN": [
+     "13",
+     "14"
+    ],
+    "VNEG": "15",
+    "FBN": "16",
+    "VREF": "17",
+    "CN": "18",
+    "AGND": "19",
+    "CP": "21",
+    "FBP": "22",
+    "VPOS": "23"
+   },
+   "constants": {
+    "VIN_ABSMAX": {
+     "page": 4,
+     "row": "VIN, INN Input voltage at pins",
+     "printed": [
+      "-0.3",
+      null,
+      "6"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "absolute maximum"
+    },
+    "VIN": {
+     "page": 5,
+     "row": "Input voltage range",
+     "printed": [
+      "2.7",
+      null,
+      "5.5"
+     ],
+     "printed_unit": "V",
+     "unit": "V"
+    },
+    "VPOS_MAX": {
+     "page": 5,
+     "row": "VPOS Adjustable output voltage range",
+     "printed": [
+      null,
+      null,
+      "15"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "recommended maximum positive output"
+    },
+    "VNEG_MIN": {
+     "page": 5,
+     "row": "VNEG Adjustable output voltage range",
+     "printed": [
+      "-15",
+      null,
+      "-2"
+     ],
+     "printed_unit": "V",
+     "unit": "V"
+    },
+    "VREF": {
+     "page": 5,
+     "row": "Reference voltage",
+     "printed": [
+      "1.2",
+      "1.213",
+      "1.225"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "IREF = 10 uA"
+    },
+    "VFBP": {
+     "page": 5,
+     "row": "Positive feedback regulation voltage",
+     "printed": [
+      "1.189",
+      "1.213",
+      "1.237"
+     ],
+     "printed_unit": "V",
+     "unit": "V"
+    },
+    "VFBN": {
+     "page": 5,
+     "row": "Negative feedback regulation voltage",
+     "printed": [
+      "-0.024",
+      "0",
+      "0.024"
+     ],
+     "printed_unit": "V",
+     "unit": "V"
+    },
+    "ILIMP": {
+     "page": 5,
+     "row": "TPS65130 Boost switch current limit",
+     "printed": [
+      "700",
+      "800",
+      "900"
+     ],
+     "printed_unit": "mA",
+     "unit": "A",
+     "cond": "2.7 V < VIN < 5.5 V, VPOS = 8 V"
+    },
+    "ILIMN": {
+     "page": 5,
+     "row": "TPS65130 Inverter switch current limit",
+     "printed": [
+      "700",
+      "800",
+      "900"
+     ],
+     "printed_unit": "mA",
+     "unit": "A",
+     "cond": "2.7 V < VIN < 5.5 V"
+    },
+    "FS": {
+     "page": 6,
+     "row": "Oscillator frequency",
+     "printed": [
+      "1250",
+      "1380",
+      "1500"
+     ],
+     "printed_unit": "kHz",
+     "unit": "Hz"
+    },
+    "VUVLO": {
+     "page": 5,
+     "row": "Undervoltage lockout threshold",
+     "printed": [
+      "2.1",
+      "2.35",
+      "2.7"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "VIN; both converters stop below it"
+    },
+    "IFBP": {
+     "page": 5,
+     "row": "Positive feedback input bias current",
+     "printed": [
+      null,
+      null,
+      "50"
+     ],
+     "printed_unit": "nA",
+     "unit": "A",
+     "cond": "VFBP = VREF"
+    },
+    "IFBN": {
+     "page": 5,
+     "row": "Negative feedback input bias current",
+     "printed": [
+      null,
+      null,
+      "50"
+     ],
+     "printed_unit": "nA",
+     "unit": "A",
+     "cond": "VFBN = 0.1 VREF"
+    }
+   },
+   "layout": [
+    {
+     "rule": "cap_at_pins",
+     "pins": [
+      "INN",
+      "PGND"
+     ],
+     "max_mm": 2.0,
+     "page": 26,
+     "quote": "placed as close as possible to the IC to keep parasitic inductances low",
+     "basis": "the input capacitors; 2.0 mm pad edge to pad edge is EdgeCoil's limit for a cap at its pins (one 0603 body of gap), as for every other part; set before this board was measured"
+    },
+    {
+     "rule": "cap_at_pins",
+     "pins": [
+      "VIN",
+      "PGND"
+     ],
+     "max_mm": 2.0,
+     "page": 26,
+     "quote": "placed as close as possible to the IC to keep parasitic inductances low",
+     "basis": "the control supply's bypass (TI's C3); 2.0 mm pad edge to pad edge is EdgeCoil's limit for a cap at its pins (one 0603 body of gap), as for every other part; set before this board was measured"
+    },
+    {
+     "rule": "parts_near_pin",
+     "pin": "INP",
+     "kinds": "LD",
+     "max_mm": 3.0,
+     "page": 26,
+     "quote": "placed as close as possible to the IC to keep parasitic inductances low",
+     "basis": "the boost inductor and diode on the switch node; 3.0 mm pad edge to pad edge is EdgeCoil's limit for support parts, as for every other part; set before this board was measured"
+    },
+    {
+     "rule": "parts_near_pin",
+     "pin": "OUTN",
+     "kinds": "LD",
+     "max_mm": 3.0,
+     "page": 26,
+     "quote": "placed as close as possible to the IC to keep parasitic inductances low",
+     "basis": "the inverter's inductor and diode on its switch node; 3.0 mm pad edge to pad edge is EdgeCoil's limit for support parts, as for every other part; set before this board was measured"
+    },
+    {
+     "rule": "parts_near_pin",
+     "pin": "FBP",
+     "kinds": "RC",
+     "max_mm": 3.0,
+     "page": 26,
+     "quote": "Place the feedback dividers as close as possible to the control pin",
+     "basis": "3.0 mm pad edge to pad edge is EdgeCoil's limit for support parts, as for every other part; set before this board was measured"
+    },
+    {
+     "rule": "parts_near_pin",
+     "pin": "FBN",
+     "kinds": "RC",
+     "max_mm": 3.0,
+     "page": 26,
+     "quote": "Place the feedback dividers as close as possible to the control pin",
+     "basis": "the inverter's divider meets FBN and VREF; 3.0 mm pad edge to pad edge is EdgeCoil's limit for support parts, as for every other part; set before this board was measured"
+    },
+    {
+     "rule": "parts_near_pin",
+     "pin": "VREF",
+     "kinds": "RC",
+     "max_mm": 3.0,
+     "page": 26,
+     "quote": "pin (inverting converter) of the IC",
+     "basis": "3.0 mm pad edge to pad edge is EdgeCoil's limit for support parts, as for every other part; set before this board was measured"
+    }
+   ]
+  },
   "TPS65131RGER": {
    "doc": {
     "file": "tps65131.pdf",

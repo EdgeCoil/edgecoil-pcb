@@ -3201,6 +3201,19 @@
      "unit": "C",
      "cond": "ambient just outside the module; 85 C with PSRAM ECC on (same page), 1/16 of the PSRAM lost",
      "unit_in_header": true
+    },
+    "T_AMB_ECC": {
+     "page": 3,
+     "row": "temperature can be improved to",
+     "printed": [
+      null,
+      null,
+      "85"
+     ],
+     "printed_unit": "C",
+     "unit": "C",
+     "cond": "ambient with PSRAM ECC on; 1/16 of the PSRAM lost",
+     "unit_in_header": true
     }
    }
   },

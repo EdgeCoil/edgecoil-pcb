@@ -3167,6 +3167,18 @@
      "unit": "V",
      "cond": "absolute maximum; the unit is printed once for the Voltage rows",
      "unit_in_header": true
+    },
+    "VIT_INA_R": {
+     "page": 5,
+     "row": "INA pin positive input threshold voltage",
+     "printed": [
+      "400",
+      "405.5",
+      "413"
+     ],
+     "printed_unit": "mV",
+     "unit": "V",
+     "cond": "OUTA goes high above it; VDD 1.8-36 V, TJ -40..125 C"
     }
    }
   },

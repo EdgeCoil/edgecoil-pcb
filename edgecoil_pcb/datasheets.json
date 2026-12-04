@@ -3154,6 +3154,19 @@
      "printed_unit": "nA",
      "unit": "A",
      "cond": "INA, INB input current"
+    },
+    "VIN_ABS": {
+     "page": 4,
+     "row": "VINA, VINB",
+     "printed": [
+      "-0.3",
+      null,
+      "+7"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "absolute maximum; the unit is printed once for the Voltage rows",
+     "unit_in_header": true
     }
    }
   },
@@ -3752,6 +3765,18 @@
      "unit": "C",
      "cond": "ambient with PSRAM ECC on; 1/16 of the PSRAM lost",
      "unit_in_header": true
+    },
+    "VCC_FLASH": {
+     "page": 30,
+     "row": "Power supply voltage (3.3 V)",
+     "printed": [
+      "2.7",
+      "3.3",
+      "3.6"
+     ],
+     "printed_unit": "V",
+     "unit": "V",
+     "cond": "the module's 3.3 V flash; the 3.3 V PSRAM on page 31 has the same limits"
     }
    }
   },

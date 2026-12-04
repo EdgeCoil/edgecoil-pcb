@@ -99,6 +99,7 @@ PROVENANCE = {
     "C311616": "jlc_verify 2026-12-03 (line-tap)",   # VZH680M1VTR-0607, 68 uF 35 V, KiCad's CP_Elec_6.3x7.7
     "C88980": "jlc_verify 2026-12-04 (line-tap)",   # BLM18KG221SN1D, 0603 bead
     "C62684": "jlc_verify 2026-12-03 (line-tap)",    # Sunlord SWPA4030S6R8MT, 6.8 uH
+    "C702124": "jlc_verify 2026-12-04 (line-tap)",   # TLV803RDBZR on KiCad's SOT-23, ROTATE_FP 180
 }
 
 
@@ -117,7 +118,8 @@ ROTATE_FP = {("C435835", "SOT-223-3_TabPin2"): 180,
              ("C2890118", "SOT-23"): 180,                             # NUP2105LT1G
              ("C7484", "SOT-23-5"): 180,                              # SN74AHCT1G125DBVR
              ("C473338", "SOT-23-5"): 270,                            # SN74LV1T125DBVR (line-tap DFM round 14)
-             ("C43307", "SOT-23"): 180}                               # AO3416 (line-tap Q1)
+             ("C43307", "SOT-23"): 180,                               # AO3416 (line-tap Q1)
+             ("C702124", "SOT-23"): 180}                              # TLV803RDBZR (line-tap U23)
 # B3B-XH-A: KiCad's origin is pin 1, JLC's the middle of the row.
 OFFSET_FP = {("C144394", "JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical"): (2.5, 0.0)}
 

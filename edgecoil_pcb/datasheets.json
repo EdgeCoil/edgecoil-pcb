@@ -2911,6 +2911,31 @@
      "cond": "negative-going threshold, TJ -40..125 C; the unit is printed once on the VIT- row above",
      "unit_in_header": true
     },
+    "TD": {
+     "page": 6,
+     "row": "Delay time",
+     "printed": [
+      "120",
+      "200",
+      "280"
+     ],
+     "printed_unit": "ms",
+     "unit": "s",
+     "cond": "VDD >= VIT- + 0.2 V"
+    },
+    "IOL_MAX": {
+     "page": 5,
+     "row": "Maximum low output current",
+     "printed": [
+      null,
+      null,
+      "5"
+     ],
+     "printed_unit": "mA",
+     "unit": "A",
+     "cond": "absolute maximum; the unit is printed once for the Current rows",
+     "unit_in_header": true
+    },
     "VPOR": {
      "page": 6,
      "row": "Power-up reset voltage",

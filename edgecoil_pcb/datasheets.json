@@ -3186,8 +3186,10 @@
    "doc": {
     "file": "ESP32-H2-MINI-1_MINI-1U_datasheet_en.pdf",
     "sha256": "33f21dd6428aa34814616caea8af18805372deac724fb99c984aa34d1bca7965",
-    "id": "Espressif ESP32-H2-MINI-1/1U datasheet"
+    "id": "Espressif ESP32-H2-MINI-1/1U datasheet",
+    "url": "https://www.espressif.com/sites/default/files/documentation/esp32-h2-mini-1_mini-1u_datasheet_en.pdf"
    },
+   "role": "mcu",
    "constants": {
     "VDD": {
      "page": 24,
@@ -3207,8 +3209,10 @@
    "doc": {
     "file": "SMF6.0A_C123790.pdf",
     "sha256": "a25eff3c49c148330430af495f4120020aac2273a4b9bd6d1baad6ee5560d049",
-    "id": "LCSC C123790"
+    "id": "LCSC C123790",
+    "url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2401290830_MDD-Microdiode-Semiconductor-SMF6-0A_C123790.pdf"
    },
+   "role": "other",
    "constants": {
     "VBR": {
      "page": 2,
@@ -3255,8 +3259,10 @@
    "doc": {
     "file": "BZT52C6V2_C173405.pdf",
     "sha256": "08e6b35c15019212ad07755560542157b65da781130b575d7d10c2ae6e875c1a",
-    "id": "MDD BZT52 series, LCSC C173405"
+    "id": "MDD BZT52 series, LCSC C173405",
+    "url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2407261727_MDD-Microdiode-Semiconductor-BZT52C6V2_C173405.pdf"
    },
+   "role": "other",
    "constants": {
     "VZ": {
      "page": 3,
